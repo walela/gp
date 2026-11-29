@@ -173,7 +173,7 @@ function NextOutcome({ outcome, label, children, className }: {
 }
 
 // Before the last round each result shows the TPR it leaves; in the last round, the odds it leaves,
-// under the Odds column.
+// under the Odds column. Phones have no room around the TPR column, so the line always sits under Odds there.
 function NextRound({ next, outcomes, open, className }: {
   next: LiveNextGame
   outcomes: Record<Outcome, OutcomeOdds> | null
@@ -207,22 +207,17 @@ function NextRound({ next, outcomes, open, className }: {
         </span>
       </RoundCell>
       <td className="hidden sm:table-cell" />
-      {outcomes && <td />}
-      <RoundCell bleed cellClassName="hidden sm:table-cell" className="tabular-nums">
+      <td className={cn(!outcomes && 'sm:hidden')} />
+      <RoundCell bleed className="tabular-nums">
         <span className="relative block h-4">
           <span className="absolute left-1/2 -translate-x-1/2">
-            <NextOutcome outcome={win} label={label} className="absolute right-full mr-3">{value(win)}</NextOutcome>
+            <NextOutcome outcome={win} label={label} className="absolute right-full mr-2 sm:mr-3">{value(win)}</NextOutcome>
             <NextOutcome outcome={draw} label={label}>{value(draw)}</NextOutcome>
-            <NextOutcome outcome={loss} label={label} className="absolute left-full ml-3">{value(loss)}</NextOutcome>
+            <NextOutcome outcome={loss} label={label} className="absolute left-full ml-2 sm:ml-3">{value(loss)}</NextOutcome>
           </span>
         </span>
       </RoundCell>
-      <RoundCell cellClassName="sm:hidden" className="flex flex-col items-end tabular-nums whitespace-nowrap">
-        {NEXT_OUTCOMES.map(outcome => (
-          <NextOutcome key={outcome.key} outcome={outcome} label={label}>{value(outcome)}</NextOutcome>
-        ))}
-      </RoundCell>
-      {!outcomes && <td />}
+      {!outcomes && <td className="hidden sm:table-cell" />}
       <td />
       <td />
     </tr>
