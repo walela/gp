@@ -251,6 +251,25 @@ def _next_game(games: List[Dict], players: Dict[int, Dict], board: Dict, round_n
     }
 
 
+def _field(players: Dict[int, Dict], games: Dict[int, List[Dict]], pending: Dict[int, Dict], round_number: int) -> List[Dict]:
+    """Every player's results in the section, with games still being played as a null score."""
+    return [
+        {
+            "snr": snr,
+            "fide_id": player["fide_id"],
+            "rating": player["rating"] or None,
+            "results": [
+                {"round": game["round"], "kind": game["kind"], "score": game["score"], "opponent": game.get("opponent")}
+                for game in games.get(snr, [])
+            ] + (
+                [{"round": round_number, "kind": "game", "score": None, "opponent": pending[snr]["opponent"]}]
+                if snr in pending else []
+            ),
+        }
+        for snr, player in players.items()
+    ]
+
+
 def _known_players(db: Database, fide_ids: List[str]) -> Dict[str, Dict]:
     if not fide_ids:
         return {}
@@ -280,7 +299,12 @@ def standings(event: Dict, db: Database) -> Dict:
         players, games, pending, paired, completed_round, paired_round = _section_games(
             tournament_id, event["rounds"]
         )
-        sections[section] = {"id": tournament_id, "completed_round": completed_round, "paired_round": paired_round}
+        sections[section] = {
+            "id": tournament_id,
+            "completed_round": completed_round,
+            "paired_round": paired_round,
+            "field": _field(players, games, pending, completed_round + 1),
+        }
         for snr, player in players.items():
             if player["federation"] == "KEN" and player["fide_id"] and snr in paired:
                 live = _live_result(games[snr], players, completed_round)
