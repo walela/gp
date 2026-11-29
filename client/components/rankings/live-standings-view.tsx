@@ -37,6 +37,8 @@ export interface LiveRow {
   voided: boolean
   odds: number | null
   before: number | null
+  // Once round 1 was paired, so round 1's change shows only its result, not who turned up.
+  start: number | null
   rounds: LiveRoundRow[]
   next: LiveNextGame | null
 }
@@ -194,7 +196,7 @@ function NextRound({ next, open, className }: { next: LiveNextGame, open: boolea
 
 function PlayerRounds({ row, open, className }: { row: LiveRow, open: boolean, className: string }) {
   const played = row.rounds.map((round, index) => {
-    const previous = index === 0 ? row.before : row.rounds[index - 1].odds
+    const previous = index === 0 ? row.start ?? row.before : row.rounds[index - 1].odds
     return (
       <tr
         key={index}

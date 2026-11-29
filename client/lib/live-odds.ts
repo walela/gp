@@ -52,6 +52,8 @@ export type OddsByCategory = Record<LiveCategory, Record<string, number>>
 
 export interface LiveOdds {
   current: OddsByCategory
+  // Odds once round 1 was paired, before any results: everyone playing is known to be there.
+  start: OddsByCategory
   // Odds after each completed round, starting with round 1.
   rounds: OddsByCategory[]
 }
@@ -162,7 +164,9 @@ function fields(data: LiveStandings): Field[] {
         field.contenders.push({
           id: player.fide_id,
           index,
-          snapshot: round => round === null ? live : history[Math.min(round, history.length) - 1] ?? null,
+          snapshot: round => round === null ? live
+            : round === 0 ? { points: 0, games: 0, tpr: null, status: 'valid' }
+            : history[Math.min(round, history.length) - 1] ?? null,
           walkover: factors.walkover,
         })
       }
@@ -472,29 +476,42 @@ function simulate(data: LiveStandings, sections: Field[], round: number | null):
   return odds
 }
 
-const cache = new Map<string, LiveOdds>()
+// The odds only change when a result does, not every time the standings are refreshed, and the odds
+// after a round only depend on the results up to it and the next round's pairings.
+let cache: { key: string; odds: LiveOdds } | null = null
+let roundCache = new Map<string, OddsByCategory>()
 
-// The odds only change when a result does, not every time the standings are refreshed.
-function resultsKey(data: LiveStandings): string {
-  return JSON.stringify(data.sections)
+function resultsKey(data: LiveStandings, round: number | null): string {
+  return JSON.stringify(CATEGORY_ORDER.map(section => data.sections[section]?.field?.map(player =>
+    player.results
+      .filter(result => round === null || result.round <= round + 1)
+      .map(result => round === null || result.round <= round ? result : { ...result, score: null })
+  )))
 }
 
 export function getLiveOdds(data: LiveStandings): LiveOdds | null {
   if (forecast.season !== Number(data.updated_at.slice(0, 4))) return null
-  const key = resultsKey(data)
-  const cached = cache.get(key)
-  if (cached) return cached
+  const key = resultsKey(data, null)
+  if (cache?.key === key) return cache.odds
 
   try {
     const sections = fields(data)
     if (sections.length === 0) return null
     const completed = Math.max(...Object.values(data.sections).map(section => section?.completed_round ?? 0))
+    const rounds = new Map<string, OddsByCategory>()
+    const afterRound = (round: number) => {
+      const roundKey = `${round}:${resultsKey(data, round)}`
+      const odds = roundCache.get(roundKey) ?? simulate(data, sections, round)
+      rounds.set(roundKey, odds)
+      return odds
+    }
     const odds: LiveOdds = {
       current: simulate(data, sections, null),
-      rounds: Array.from({ length: completed }, (_, index) => simulate(data, sections, index + 1)),
+      start: afterRound(0),
+      rounds: Array.from({ length: completed }, (_, index) => afterRound(index + 1)),
     }
-    cache.clear()
-    cache.set(key, odds)
+    roundCache = rounds
+    cache = { key, odds }
     return odds
   } catch (error) {
     console.error('live_odds_failed', error)
