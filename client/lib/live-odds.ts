@@ -48,7 +48,20 @@ const VOID = 3
 const KENYA1 = 4
 const JUNIOR = 5
 
+export type Outcome = 'win' | 'draw' | 'loss'
+// A game's results and the points each is worth, best first.
+const OUTCOMES: Array<[Outcome, number]> = [['win', 1], ['draw', 0.5], ['loss', 0]]
+// Sure to qualify, or sure to miss out, however the games still being played go.
+export type Settled = 'in' | 'out'
+
+export interface OutcomeOdds {
+  odds: number
+  settled: Settled | null
+}
+
 export type OddsByCategory = Record<LiveCategory, Record<string, number>>
+export type SettledByCategory = Record<LiveCategory, Record<string, Settled>>
+export type OutcomesByCategory = Record<LiveCategory, Record<string, Record<Outcome, OutcomeOdds>>>
 
 export interface LiveOdds {
   current: OddsByCategory
@@ -56,6 +69,10 @@ export interface LiveOdds {
   start: OddsByCategory
   // Odds after each completed round, starting with round 1.
   rounds: OddsByCategory[]
+  // Once the last round is paired: who is settled, and each contender's odds after each result of
+  // their last game. Settled assumes the games are played, so a walkover can still undo it.
+  settled: SettledByCategory
+  outcomes: OutcomesByCategory
 }
 
 function mix(hash: number, value: number): number {
@@ -95,6 +112,24 @@ function pick(random: number, options: Array<[string, number]>): string | null {
     if (random < total) return id
   }
   return null
+}
+
+// Everyone `pick` can return.
+function possible(options: Array<[string, number]>): Array<string | null> {
+  const ids: Array<string | null> = options.filter(([, p]) => p > 0).map(([id]) => id)
+  return options.reduce((total, [, p]) => total + p, 0) < 1 - 1e-9 ? [...ids, null] : ids
+}
+
+// How many of the first `count` sorted keys are below `key`.
+function lowerBound(keys: Int32Array, count: number, key: number): number {
+  let low = 0
+  let high = count
+  while (low < high) {
+    const middle = (low + high) >> 1
+    if (keys[middle] < key) low = middle + 1
+    else high = middle
+  }
+  return low
 }
 
 interface Contender {
@@ -360,8 +395,317 @@ function playOut(run: SectionRun, sim: number, total: number) {
   }
 }
 
+interface Result {
+  tpr: number
+  section: LiveCategory
+}
+
+interface Category {
+  category: LiveCategory
+  tag: number
+  ids: string[]
+  best: Array<{ count: number; sum: number; lowest: number }>
+  baseKeys: Int32Array
+  // 0 for players excluded from the standings places.
+  allowed: Uint8Array
+  indexOf: Map<string, number>
+  kenya1Options: Array<[string, number]> | null
+  kenya1Fixed: string | null
+  juniorOptions: Array<[string, number]>
+  juniorFixed: string | null
+  qualified: Map<string, number>
+  // The sim's standings: keys by contender, who can take a place, and their keys in order.
+  keys: Int32Array
+  sorted: Int32Array
+  eligible: Uint8Array
+  ahead: Int32Array
+  eligibleCount: number
+  open: number
+}
+
+function categoryStates(): Category[] {
+  return CATEGORY_ORDER.map((category, tag) => {
+    const { players: entries, kenya1 } = forecast.categories[category]
+    const config = getQualifierConfig(forecast.season, category)
+    const excluded = new Set(config?.excluded ?? [])
+    const contenders = Object.entries(entries)
+      .filter(([, entry]) => entry.status === 'forecast' && entry.tprs)
+      .sort(([a], [b]) => a.localeCompare(b))
+    const best = contenders.map(([, entry]) => {
+      const top = [...entry.tprs!].sort((a, b) => b - a).slice(0, 4)
+      return { count: top.length, sum: top.reduce((sum, tpr) => sum + tpr, 0), lowest: top[3] ?? 0 }
+    })
+    const n = contenders.length
+    return {
+      category,
+      tag,
+      ids: contenders.map(([id]) => id),
+      best,
+      baseKeys: Int32Array.from(best, ({ count, sum }, index) => standingsKey(count, sum, index, n)),
+      allowed: Uint8Array.from(contenders, ([id]) => excluded.has(id) ? 0 : 1),
+      indexOf: new Map(contenders.map(([id], index) => [id, index])),
+      kenya1Options: kenya1 ? kenya1.candidates.map(c => [c.fide_id, c.p] as [string, number]) : null,
+      kenya1Fixed: config?.kenyaNumber1 ?? null,
+      juniorOptions: contenders.map(([id, entry]) => [id, entry.p_junior_title ?? 0] as [string, number]),
+      juniorFixed: config?.juniorChampion ?? null,
+      qualified: new Map<string, number>(),
+      keys: new Int32Array(n),
+      sorted: new Int32Array(n),
+      eligible: new Uint8Array(n),
+      ahead: new Int32Array(n),
+      eligibleCount: 0,
+      open: SPOTS,
+    }
+  })
+}
+
+// The Open standings only count Open games; the Ladies standings count women's games in either section.
+function countsIn(category: Category, section: LiveCategory): boolean {
+  return category.category === 'ladies' || section === 'open'
+}
+
+function keyWith(category: Category, index: number, tpr: number): number {
+  const { count, sum, lowest } = category.best[index]
+  const n = category.best.length
+  return count < 4
+    ? standingsKey(count + 1, sum + tpr, index, n)
+    : standingsKey(4, sum + Math.max(tpr - lowest, 0), index, n)
+}
+
+// Ranks the category on a sim's results and returns who qualifies, leaving the standings on the
+// category. Kenya #1 and the junior champion go first, then the standings, skipping anyone `taken`.
+function qualify(
+  category: Category,
+  results: Map<string, Result>,
+  kenya1: string | null,
+  junior: string | null,
+  taken: Set<string>
+): Set<string> {
+  const { ids, keys, sorted, eligible, ahead } = category
+  keys.set(category.baseKeys)
+  for (const [id, result] of results) {
+    const index = category.indexOf.get(id)
+    if (index !== undefined && countsIn(category, result.section)) keys[index] = keyWith(category, index, result.tpr)
+  }
+  sorted.set(keys)
+  sorted.sort()
+  eligible.set(category.allowed)
+  for (const id of [kenya1, junior, ...taken]) {
+    const index = id === null ? undefined : category.indexOf.get(id)
+    if (index !== undefined) eligible[index] = 0
+  }
+  const qualified = new Set([kenya1, junior].filter((id): id is string => id !== null))
+  category.open = SPOTS + (kenya1 !== null && kenya1 === junior ? 1 : 0)
+  category.eligibleCount = 0
+  for (const key of sorted) {
+    const index = key % ids.length
+    if (!eligible[index]) continue
+    if (category.eligibleCount < category.open) qualified.add(ids[index])
+    ahead[category.eligibleCount++] = key
+  }
+  return qualified
+}
+
+// A contender's game in the last round: their TPR after a win, draw or loss, the opponent's TPR after
+// each of those results when the opponent is a contender too, and the sims they qualify in after each
+// result, by category.
+interface LastGame {
+  id: string
+  section: LiveCategory
+  tprs: number[]
+  opponent: string | null
+  opponentTprs: number[]
+  qualified: Int32Array[]
+}
+
+function lastGames(runs: SectionRun[]): LastGame[] {
+  const games: LastGame[] = []
+  for (const { field, start, playing } of runs) {
+    const tprs = (i: number, j: number, flip: boolean) => OUTCOMES.map(([, points]) => performance(
+      start.opponents[i] + field.tprRating[j],
+      start.games[i] + 1,
+      start.gamePoints[i] + (flip ? 1 - points : points)
+    ))
+    const contender = new Map(playing.map(({ index, id }) => [index, id]))
+    for (let k = 0; k < start.boards.length; k += 2) {
+      const [a, b] = [start.boards[k], start.boards[k + 1]]
+      for (const [i, j] of [[a, b], [b, a]]) {
+        const id = contender.get(i)
+        if (id === undefined) continue
+        const opponent = contender.get(j) ?? null
+        games.push({
+          id,
+          section: field.section,
+          tprs: tprs(i, j, false),
+          opponent,
+          opponentTprs: opponent === null ? [] : tprs(j, i, true),
+          qualified: CATEGORY_ORDER.map(() => new Int32Array(OUTCOMES.length)),
+        })
+      }
+    }
+  }
+  return games
+}
+
+// Whether a contender qualifies in the sim after the given result of their last game, from the
+// standings `qualify` left: only their own and their opponent's places change.
+function qualifiesAfter(
+  category: Category,
+  game: LastGame,
+  outcome: number,
+  results: Map<string, Result>,
+  [kenya1, junior]: [string | null, string | null]
+): boolean {
+  if (game.id === kenya1 || game.id === junior) return true
+  const x = category.indexOf.get(game.id)!
+  if (!category.eligible[x]) return false
+  const key = keyWith(category, x, game.tprs[outcome])
+  let ahead = lowerBound(category.ahead, category.eligibleCount, key) - (category.keys[x] < key ? 1 : 0)
+  const z = game.opponent !== null && results.has(game.opponent) ? category.indexOf.get(game.opponent) : undefined
+  if (z !== undefined && category.eligible[z]) {
+    if (category.keys[z] < key) ahead--
+    if (keyWith(category, z, game.opponentTprs[outcome]) < key) ahead++
+  }
+  return ahead < category.open
+}
+
+function countOutcomes(
+  games: LastGame[],
+  categories: Category[],
+  results: Map<string, Result>,
+  named: Array<[string | null, string | null]>
+) {
+  const [ladies, open] = categories
+  const rerank: Array<[LastGame, number]> = []
+  for (const game of games) {
+    for (const category of categories) {
+      if (!category.indexOf.has(game.id) || !countsIn(category, game.section)) continue
+      // A woman's result can change who the Ladies take, and so who is left for the Open places.
+      const viaLadies = category === open && [game.id, game.opponent].some(id => id !== null && ladies.indexOf.has(id))
+      for (let outcome = 0; outcome < OUTCOMES.length; outcome++) {
+        if (viaLadies) rerank.push([game, outcome])
+        else if (qualifiesAfter(category, game, outcome, results, named[category.tag])) game.qualified[category.tag][outcome]++
+      }
+    }
+  }
+  for (const [game, outcome] of rerank) {
+    const changed = new Map(results)
+    changed.set(game.id, { tpr: game.tprs[outcome], section: game.section })
+    if (game.opponent !== null && results.has(game.opponent)) {
+      changed.set(game.opponent, { tpr: game.opponentTprs[outcome], section: game.section })
+    }
+    const taken = qualify(ladies, changed, ...named[ladies.tag], new Set())
+    if (qualify(open, changed, ...named[open.tag], taken).has(game.id)) game.qualified[open.tag][outcome]++
+  }
+}
+
+// The last round's standings: each contender's key with their result so far, or after each result of
+// the game they're playing, and that game's opponent when the opponent is a contender too.
+interface LastStandings {
+  key: Int32Array
+  outcomeKeys: Int32Array
+  playing: Uint8Array
+  opponent: Int32Array
+}
+
+function lastStandings(category: Category, runs: SectionRun[], games: LastGame[]): LastStandings {
+  const n = category.ids.length
+  const standings: LastStandings = {
+    key: Int32Array.from(category.baseKeys),
+    outcomeKeys: new Int32Array(n * OUTCOMES.length),
+    playing: new Uint8Array(n),
+    opponent: new Int32Array(n).fill(-1),
+  }
+  for (const { field, start, playing } of runs) {
+    if (!countsIn(category, field.section)) continue
+    for (const { id, index: i } of playing) {
+      const index = category.indexOf.get(id)
+      if (index === undefined || start.games[i] === 0) continue
+      standings.key[index] = keyWith(category, index, performance(start.opponents[i], start.games[i], start.gamePoints[i]))
+    }
+  }
+  for (const game of games) {
+    const index = category.indexOf.get(game.id)
+    if (index === undefined || !countsIn(category, game.section)) continue
+    standings.playing[index] = 1
+    game.tprs.forEach((tpr, outcome) => { standings.outcomeKeys[index * OUTCOMES.length + outcome] = keyWith(category, index, tpr) })
+    standings.opponent[index] = (game.opponent !== null ? category.indexOf.get(game.opponent) : undefined) ?? -1
+  }
+  return standings
+}
+
+// Whether contender x, with `key`, is sure to qualify or sure to miss out over every result still to
+// come and everyone who could still be Kenya #1 or junior champion. `outcome` is x's own last result
+// (-1 when it's in), which also fixes their opponent's. `mayLeave` marks women who might take a Ladies
+// place instead: they can finish ahead of x but can't be relied on to.
+function settle(
+  category: Category,
+  standings: LastStandings,
+  x: number,
+  key: number,
+  outcome: number,
+  mayLeave: Uint8Array,
+  kenya1s: Array<string | null>,
+  juniors: Array<string | null>
+): Settled | null {
+  const { ids } = category
+  const results = OUTCOMES.length
+  let always = true
+  let never = true
+  for (const kenya1 of kenya1s) {
+    for (const junior of juniors) {
+      if (ids[x] === kenya1 || ids[x] === junior) {
+        never = false
+        continue
+      }
+      if (!category.allowed[x]) {
+        always = false
+        continue
+      }
+      const ahead = (y: number, result: number, worst: boolean) =>
+        category.allowed[y] === 1 && ids[y] !== kenya1 && ids[y] !== junior && (worst || !mayLeave[y]) &&
+        (result < 0 ? standings.key[y] : standings.outcomeKeys[y * results + result]) < key ? 1 : 0
+      let most = 0
+      let least = 0
+      for (let y = 0; y < ids.length; y++) {
+        if (y === x) continue
+        const z = standings.playing[y] ? standings.opponent[y] : -1
+        if (!standings.playing[y]) {
+          most += ahead(y, -1, true)
+          least += ahead(y, -1, false)
+        } else if (z === x) {
+          most += ahead(y, results - 1 - outcome, true)
+          least += ahead(y, results - 1 - outcome, false)
+        } else if (z < 0) {
+          most += ahead(y, 0, true)
+          least += ahead(y, results - 1, false)
+        } else if (y < z) {
+          let high = 0
+          let low = 2
+          for (let result = 0; result < results; result++) {
+            high = Math.max(high, ahead(y, result, true) + ahead(z, results - 1 - result, true))
+            low = Math.min(low, ahead(y, result, false) + ahead(z, results - 1 - result, false))
+          }
+          most += high
+          least += low
+        }
+      }
+      const open = SPOTS + (kenya1 !== null && kenya1 === junior ? 1 : 0)
+      if (most >= open) always = false
+      if (least < open) never = false
+    }
+  }
+  return always ? 'in' : never ? 'out' : null
+}
+
+interface Simulation {
+  odds: OddsByCategory
+  settled: SettledByCategory
+  outcomes: OutcomesByCategory
+}
+
 // round null uses every game played so far, including the round in progress.
-function simulate(data: LiveStandings, sections: Field[], round: number | null): OddsByCategory {
+function simulate(data: LiveStandings, sections: Field[], round: number | null): Simulation {
   const total = data.rounds
   const runs: SectionRun[] = sections.map(field => {
     const n = field.players.length
@@ -392,35 +736,12 @@ function simulate(data: LiveStandings, sections: Field[], round: number | null):
     }
   })
 
-  const categories = CATEGORY_ORDER.map((category, categoryTag) => {
-    const { players: entries, kenya1 } = forecast.categories[category]
-    const config = getQualifierConfig(forecast.season, category)
-    const contenders = Object.entries(entries)
-      .filter(([, entry]) => entry.status === 'forecast' && entry.tprs)
-      .sort(([a], [b]) => a.localeCompare(b))
-    const best = contenders.map(([, entry]) => {
-      const top = [...entry.tprs!].sort((a, b) => b - a).slice(0, 4)
-      return { count: top.length, sum: top.reduce((sum, tpr) => sum + tpr, 0), lowest: top[3] ?? 0 }
-    })
-    return {
-      category,
-      categoryTag,
-      contenders,
-      best,
-      baseKeys: Int32Array.from(best, ({ count, sum }, index) => standingsKey(count, sum, index, best.length)),
-      keys: new Int32Array(best.length),
-      indexOf: new Map(contenders.map(([id], index) => [id, index])),
-      excluded: new Set(config?.excluded ?? []),
-      kenya1Options: kenya1 ? kenya1.candidates.map(c => [c.fide_id, c.p] as [string, number]) : null,
-      kenya1Fixed: config?.kenyaNumber1 ?? null,
-      juniorFixed: config?.juniorChampion ?? null,
-      juniorOptions: contenders.map(([id, entry]) => [id, entry.p_junior_title ?? 0] as [string, number]),
-      counts: new Map<string, number>(),
-    }
-  })
+  const categories = categoryStates()
+  const last = round === null && runs.every(run => run.start.firstRound > total) ? lastGames(runs) : null
+  const nobody = new Set<string>()
 
   for (let sim = 0; sim < SIMS; sim++) {
-    const results = new Map<string, { tpr: number; section: LiveCategory }>()
+    const results = new Map<string, Result>()
     for (const run of runs) {
       playOut(run, sim, total)
       const { field } = run
@@ -431,49 +752,59 @@ function simulate(data: LiveStandings, sections: Field[], round: number | null):
       }
     }
 
-    const takenByLadies = new Set<string>()
+    let taken = nobody
+    const named: Array<[string | null, string | null]> = []
     for (const category of categories) {
-      const kenya1Draw = uniform(sim, (KENYA1 << 8) | category.categoryTag, 0, 0)
-      const juniorDraw = uniform(sim, (JUNIOR << 8) | category.categoryTag, 0, 0)
+      const kenya1Draw = uniform(sim, (KENYA1 << 8) | category.tag, 0, 0)
+      const juniorDraw = uniform(sim, (JUNIOR << 8) | category.tag, 0, 0)
       const kenya1 = category.kenya1Options ? pick(kenya1Draw, category.kenya1Options) : category.kenya1Fixed
       const junior = category.juniorFixed ?? pick(juniorDraw, category.juniorOptions)
-
-      const { best, keys } = category
-      keys.set(category.baseKeys)
-      for (const [id, result] of results) {
-        const index = category.indexOf.get(id)
-        if (index === undefined || (category.category === 'open' && result.section !== 'open')) continue
-        const { count, sum, lowest } = best[index]
-        keys[index] = count < 4
-          ? standingsKey(count + 1, sum + result.tpr, index, best.length)
-          : standingsKey(4, sum + Math.max(result.tpr - lowest, 0), index, best.length)
-      }
-      keys.sort()
-
-      const qualified = new Set([kenya1, junior].filter((id): id is string => id !== null))
-      let open = SPOTS + (kenya1 !== null && kenya1 === junior ? 1 : 0)
-      for (const key of keys) {
-        const id = category.contenders[key % best.length][0]
-        if (open === 0) break
-        if (qualified.has(id) || category.excluded.has(id)) continue
-        if (category.category === 'open' && takenByLadies.has(id)) continue
-        qualified.add(id)
-        open--
-      }
-      for (const id of qualified) {
-        category.counts.set(id, (category.counts.get(id) ?? 0) + 1)
-        if (category.category === 'ladies') takenByLadies.add(id)
-      }
+      named.push([kenya1, junior])
+      const qualified = qualify(category, results, kenya1, junior, taken)
+      for (const id of qualified) category.qualified.set(id, (category.qualified.get(id) ?? 0) + 1)
+      if (category.category === 'ladies') taken = qualified
     }
+    if (last) countOutcomes(last, categories, results, named)
   }
 
   const odds = { open: {}, ladies: {} } as OddsByCategory
+  const settled = { open: {}, ladies: {} } as SettledByCategory
+  const outcomes = { open: {}, ladies: {} } as OutcomesByCategory
   for (const category of categories) {
-    for (const [id] of category.contenders) {
-      odds[category.category][id] = (category.counts.get(id) ?? 0) / SIMS
+    for (const id of category.ids) odds[category.category][id] = (category.qualified.get(id) ?? 0) / SIMS
+  }
+  if (!last) return { odds, settled, outcomes }
+
+  const [ladies] = categories
+  for (const category of categories) {
+    const standings = lastStandings(category, runs, last)
+    const kenya1s = category.kenya1Options ? possible(category.kenya1Options) : [category.kenya1Fixed]
+    const juniors = category.juniorFixed ? [category.juniorFixed] : possible(category.juniorOptions)
+    const mayLeave = Uint8Array.from(category.ids, id => category !== ladies && ladies.indexOf.has(id) ? 1 : 0)
+    // For each contender, settled after each result of their last game, or with their result as it is.
+    const byOutcome = category.ids.map((_, x) => {
+      if (mayLeave[x]) return null
+      return standings.playing[x]
+        ? OUTCOMES.map((_, outcome) =>
+          settle(category, standings, x, standings.outcomeKeys[x * OUTCOMES.length + outcome], outcome, mayLeave, kenya1s, juniors))
+        : [settle(category, standings, x, standings.key[x], -1, mayLeave, kenya1s, juniors)]
+    })
+    category.ids.forEach((id, x) => {
+      const states = byOutcome[x]
+      if (!states || states[0] === null || states.some(state => state !== states[0])) return
+      settled[category.category][id] = states[0]
+      odds[category.category][id] = states[0] === 'in' ? 1 : 0
+    })
+    for (const game of last) {
+      const x = category.indexOf.get(game.id)
+      if (x === undefined || !countsIn(category, game.section)) continue
+      outcomes[category.category][game.id] = Object.fromEntries(OUTCOMES.map(([name], outcome) => [name, {
+        odds: game.qualified[category.tag][outcome] / SIMS,
+        settled: byOutcome[x]?.[outcome] ?? null,
+      }])) as Record<Outcome, OutcomeOdds>
     }
   }
-  return odds
+  return { odds, settled, outcomes }
 }
 
 // The odds only change when a result does, not every time the standings are refreshed, and the odds
@@ -501,14 +832,17 @@ export function getLiveOdds(data: LiveStandings): LiveOdds | null {
     const rounds = new Map<string, OddsByCategory>()
     const afterRound = (round: number) => {
       const roundKey = `${round}:${resultsKey(data, round)}`
-      const odds = roundCache.get(roundKey) ?? simulate(data, sections, round)
+      const odds = roundCache.get(roundKey) ?? simulate(data, sections, round).odds
       rounds.set(roundKey, odds)
       return odds
     }
+    const current = simulate(data, sections, null)
     const odds: LiveOdds = {
-      current: simulate(data, sections, null),
+      current: current.odds,
       start: afterRound(0),
       rounds: Array.from({ length: completed }, (_, index) => afterRound(index + 1)),
+      settled: current.settled,
+      outcomes: current.outcomes,
     }
     roundCache = rounds
     cache = { key, odds }

@@ -13,6 +13,7 @@ import {
   CustomTableCell
 } from '@/components/ui/custom-table'
 import { getDisplayName } from '@/components/rankings/utils'
+import type { Outcome, OutcomeOdds, Settled } from '@/lib/live-odds'
 import { formatChance } from '@/lib/qualification-odds'
 import { cn } from '@/lib/utils'
 import type { LiveCategory, LiveGame, LiveNextGame } from '@/services/api'
@@ -41,6 +42,9 @@ export interface LiveRow {
   start: number | null
   rounds: LiveRoundRow[]
   next: LiveNextGame | null
+  // Last round only: whether they're sure to qualify or miss out, and the odds after each result of their game.
+  settled: Settled | null
+  outcomes: Record<Outcome, OutcomeOdds> | null
 }
 
 export interface LiveCategoryView {
@@ -73,6 +77,10 @@ function OddsChange({ now, before }: { now: number | null, before: number | null
 
 function Dash() {
   return <span className="text-gray-400">—</span>
+}
+
+function formatOdds(odds: number, settled: Settled | null): string {
+  return settled === 'in' ? 'Q' : settled === 'out' ? 'Out' : formatChance(odds)
 }
 
 // Names are stored surname first, e.g. "Shile, Lenny Mataiga" -> "Shile L."
@@ -149,22 +157,34 @@ const NEXT_OUTCOMES = [
   { key: 'loss', letter: 'L', label: 'loss', tone: 'text-red-600' },
 ] as const
 
-function NextOutcome({ next, outcome, className }: {
-  next: LiveNextGame
+function NextOutcome({ outcome, label, children, className }: {
   outcome: typeof NEXT_OUTCOMES[number]
+  label: string
+  children: ReactNode
   className?: string
 }) {
   return (
     <span className={cn('whitespace-nowrap', className)}>
-      <span className="sr-only">TPR after a {outcome.label}: </span>
+      <span className="sr-only">{label} after a {outcome.label}: </span>
       <span className="text-gray-400" aria-hidden="true">{outcome.letter} </span>
-      <span className={cn('font-medium', outcome.tone)}>{next.tpr[outcome.key]}</span>
+      <span className={cn('font-medium', outcome.tone)}>{children}</span>
     </span>
   )
 }
 
-function NextRound({ next, open, className }: { next: LiveNextGame, open: boolean, className: string }) {
+// Before the last round each result shows the TPR it leaves; in the last round, the odds it leaves,
+// under the Odds column.
+function NextRound({ next, outcomes, open, className }: {
+  next: LiveNextGame
+  outcomes: Record<Outcome, OutcomeOdds> | null
+  open: boolean
+  className: string
+}) {
   const [win, draw, loss] = NEXT_OUTCOMES
+  const label = outcomes ? 'Odds' : 'TPR'
+  const value = (outcome: typeof NEXT_OUTCOMES[number]) => outcomes
+    ? formatOdds(outcomes[outcome.key].odds, outcomes[outcome.key].settled)
+    : next.tpr[outcome.key]
   return (
     <tr
       data-open={open}
@@ -187,19 +207,22 @@ function NextRound({ next, open, className }: { next: LiveNextGame, open: boolea
         </span>
       </RoundCell>
       <td className="hidden sm:table-cell" />
+      {outcomes && <td />}
       <RoundCell bleed cellClassName="hidden sm:table-cell" className="tabular-nums">
         <span className="relative block h-4">
           <span className="absolute left-1/2 -translate-x-1/2">
-            <NextOutcome next={next} outcome={win} className="absolute right-full mr-3" />
-            <NextOutcome next={next} outcome={draw} />
-            <NextOutcome next={next} outcome={loss} className="absolute left-full ml-3" />
+            <NextOutcome outcome={win} label={label} className="absolute right-full mr-3">{value(win)}</NextOutcome>
+            <NextOutcome outcome={draw} label={label}>{value(draw)}</NextOutcome>
+            <NextOutcome outcome={loss} label={label} className="absolute left-full ml-3">{value(loss)}</NextOutcome>
           </span>
         </span>
       </RoundCell>
-      <RoundCell cellClassName="sm:hidden" className="flex flex-col items-end tabular-nums">
-        {NEXT_OUTCOMES.map(outcome => <NextOutcome key={outcome.key} next={next} outcome={outcome} />)}
+      <RoundCell cellClassName="sm:hidden" className="flex flex-col items-end tabular-nums whitespace-nowrap">
+        {NEXT_OUTCOMES.map(outcome => (
+          <NextOutcome key={outcome.key} outcome={outcome} label={label}>{value(outcome)}</NextOutcome>
+        ))}
       </RoundCell>
-      <td />
+      {!outcomes && <td />}
       <td />
       <td />
     </tr>
@@ -247,7 +270,7 @@ function PlayerRounds({ row, open, className }: { row: LiveRow, open: boolean, c
     )
   })
   if (!row.next) return played
-  return [...played, <NextRound key="next" next={row.next} open={open} className={className} />]
+  return [...played, <NextRound key="next" next={row.next} outcomes={row.outcomes} open={open} className={className} />]
 }
 
 // Table rows can't animate their height, so each cell's content collapses instead.
@@ -390,7 +413,7 @@ export function LiveStandingsView({ event, rounds, views, initialCategory }: Liv
                       ) : <Dash />}
                     </CustomTableCell>
                     <CustomTableCell className="text-right tabular-nums whitespace-nowrap font-medium text-gray-900">
-                      {row.odds !== null ? formatChance(row.odds) : <Dash />}
+                      {row.odds !== null ? formatOdds(row.odds, row.settled) : <Dash />}
                     </CustomTableCell>
                     <CustomTableCell className="text-right tabular-nums whitespace-nowrap">
                       <OddsChange now={row.odds} before={row.before} />
