@@ -18,13 +18,9 @@ import { Card } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import { trackEvent } from '@/lib/analytics'
 import { SeasonSelector } from '@/components/season-selector'
-import { QualificationForecastCard } from '@/components/player/qualification-forecast-card'
-import type { PlayerForecast } from '@/lib/qualification-odds'
-
 interface PlayerClientContentProps {
   player: PlayerDetails
   playerRanking: (PlayerRanking & { currentRank?: number }) | null
-  qualificationForecast: PlayerForecast | null
   seasons: number[]
   currentSeason: number
 }
@@ -34,7 +30,6 @@ type SortField = 'date' | 'tournament' | 'start_rank' | 'rating' | 'points' | 't
 export default function PlayerClientContent({
   player,
   playerRanking,
-  qualificationForecast,
   seasons,
   currentSeason,
 }: PlayerClientContentProps) {
@@ -220,8 +215,6 @@ export default function PlayerClientContent({
           </div>
         </div>
       </div>
-
-      {qualificationForecast && <QualificationForecastCard forecast={qualificationForecast} />}
 
       {/* Tournament History */}
       <div className="space-y-2">

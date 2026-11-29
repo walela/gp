@@ -38,6 +38,11 @@ export async function forecastMatchesResults(season: number): Promise<boolean> {
   }
 }
 
+// The standings are final once the season's last event is in.
+export function seasonFinished(season: number): boolean {
+  return season === forecast.season && forecast.remaining.length === 0
+}
+
 export function getCategoryForecast(
   category: ForecastCategory,
   season: number,

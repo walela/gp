@@ -13,9 +13,9 @@ import { SortableHeader } from '@/components/rankings/sortable-header'
 import { Baby, ChevronRight, Crown } from 'lucide-react'
 import { getLiveStandings, getRankings, getSeasons, type PlayerRanking } from '@/services/api'
 import { LiveLink } from '@/components/rankings/live-link'
-import { cn } from '@/lib/utils'
+import { cn, formatAverage } from '@/lib/utils'
 import { getDisplayName, getRankMovement } from '@/components/rankings/utils'
-import { forecastMatchesResults, getCategoryForecast } from '@/lib/qualification-forecast'
+import { forecastMatchesResults, getCategoryForecast, seasonFinished } from '@/lib/qualification-forecast'
 import { TIER_LABEL, chanceTier, formatChance, type ForecastEntry } from '@/lib/qualification-odds'
 import { ViewSelector } from '@/components/rankings/view-selector'
 import { SearchForm } from '@/components/rankings/search-form'
@@ -65,6 +65,25 @@ function QualifyingOdds({ entry, excluded }: { entry?: ForecastEntry, excluded: 
 
 const PAGE_SIZE = 25
 
+type AverageColumn = 'best_2' | 'best_3' | 'best_4'
+
+// The average a player is ranked by: best 4, or best 3 or 2 with fewer events (best 1 is a whole TPR).
+function rankingAverage(player: PlayerRanking): AverageColumn | null {
+  const played = Math.min(player.tournaments_played, 4)
+  return played >= 2 ? `best_${played}` as AverageColumn : null
+}
+
+// A whole-point tie across the qualifying line, as `column:points`; only that tie gets a decimal.
+function qualifyingTies(players: PlayerRanking[], line: number): Set<string> {
+  const above = players[line - 1]
+  const below = players[line]
+  const column = above && below ? rankingAverage(above) : null
+  if (!column || column !== rankingAverage(below)) return new Set()
+  const points = Math.round(above[column])
+  const tied = above.tied?.includes(column) && below.tied?.includes(column) && points === Math.round(below[column])
+  return new Set(tied ? [`${column}:${points}`] : [])
+}
+
 // Players without odds stay last in either direction, in the order they arrived (Best 4).
 function sortByOdds(
   players: PlayerRanking[],
@@ -111,6 +130,7 @@ export async function RankingsPageContent({ searchParams }: RankingsPageProps) {
   const currentYear = new Date().getFullYear()
   const season = params.season ? Number(params.season) : (seasons[0] || currentYear)
   const isCurrentSeason = season === currentYear
+  const showQualified = !isCurrentSeason || seasonFinished(season)
 
   const defaultSort = 'best_4'
   const qualifierSort = 'best_4'
@@ -180,12 +200,12 @@ export async function RankingsPageContent({ searchParams }: RankingsPageProps) {
     eligibleTopPlayers.slice(0, effectiveHighlightCount).map(player => player.fide_id || player.name)
   )
 
-  // For past seasons, no provisional - results are final
-  const provisionalQualifierId = null
+  const highlightedQualifierIds = automaticQualifierIds
 
-  const highlightedQualifierIds = new Set(automaticQualifierIds)
-  if (provisionalQualifierId) {
-    highlightedQualifierIds.add(provisionalQualifierId)
+  const ties = qualifyingTies(eligibleTopPlayers, effectiveHighlightCount)
+  const decimalColumns = (player: PlayerRanking): string[] => {
+    const column = rankingAverage(player)
+    return column && ties.has(`${column}:${Math.round(player[column])}`) ? [column] : []
   }
 
   return (
@@ -233,10 +253,10 @@ export async function RankingsPageContent({ searchParams }: RankingsPageProps) {
                 <SortableHeader column="name" label="Name" basePath={rankingsBasePath} className="w-full" />
               </CustomTableHead>
               <CustomTableHead className="w-[40px] text-center sm:hidden">
-                <span className="sr-only">{isCurrentSeason ? 'Change' : 'Qualified'}</span>
+                <span className="sr-only">{showQualified ? 'Qualified' : 'Change'}</span>
               </CustomTableHead>
               <CustomTableHead className="w-[40px] text-center hidden sm:table-cell">
-                {isCurrentSeason ? 'Change' : 'Qualified'}
+                {showQualified ? 'Qualified' : 'Change'}
               </CustomTableHead>
               <CustomTableHead className="hidden sm:table-cell text-right">
                 <SortableHeader
@@ -292,15 +312,15 @@ export async function RankingsPageContent({ searchParams }: RankingsPageProps) {
                 const playerId = player.fide_id || player.name
                 const isKenyaNumber1 = kenyaNumber1Id ? playerId === kenyaNumber1Id : false
                 const isAutomaticQualifier = automaticQualifierIds.has(playerId)
-                const isProvisionalQualifier = provisionalQualifierId === playerId
                 const isHighlightedQualifier = highlightedQualifierIds.has(playerId)
                 const isJuniorChampion = juniorChampionId !== null && player.fide_id === juniorChampionId
                 const tableRank = (page - 1) * 25 + index + 1
 
                 const isDefinitelyQualified = isKenyaNumber1 || isJuniorChampion
                 const hasQualified = isHighlightedQualifier || isDefinitelyQualified
+                const decimals = decimalColumns(player)
                 const movement = view === 'best_4' ? getRankMovement(player) : null
-                const movementBadge = (isCurrentSeason || !hasQualified) && movement ? (
+                const movementBadge = (!showQualified || !hasQualified) && movement ? (
                   <span
                     data-rank-movement
                     aria-label={movement.ariaLabel}
@@ -312,26 +332,14 @@ export async function RankingsPageContent({ searchParams }: RankingsPageProps) {
                   </span>
                 ) : null
                 const qualifierBadgeMobile = hasQualified ? (
-                  <span
-                    className={cn(
-                      'inline-block rounded-sm px-1.5 py-0.5 text-[10px] font-semibold uppercase',
-                      isProvisionalQualifier && !isDefinitelyQualified
-                        ? 'bg-teal-100 text-teal-700'
-                        : 'bg-green-100 text-green-700'
-                    )}>
-                    {isProvisionalQualifier && !isDefinitelyQualified ? '?' : 'Q'}
+                  <span className="inline-block rounded-sm bg-green-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-green-700">
+                    Q
                   </span>
                 ) : null
                 const qualifierBadgeDesktop = hasQualified ? (
-                  isProvisionalQualifier && !isDefinitelyQualified ? (
-                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-teal-600 bg-teal-50 text-[11px] font-semibold text-teal-700">
-                      ?
-                    </span>
-                  ) : (
-                    <span className="inline-flex h-5 items-center justify-center rounded-full border border-green-600 bg-green-50 px-2 text-[11px] font-semibold leading-tight text-green-700">
-                      Q
-                    </span>
-                  )
+                  <span className="inline-flex h-5 items-center justify-center rounded-full border border-green-600 bg-green-50 px-2 text-[11px] font-semibold leading-tight text-green-700">
+                    Q
+                  </span>
                 ) : null
 
                 return (
@@ -342,13 +350,11 @@ export async function RankingsPageContent({ searchParams }: RankingsPageProps) {
                         ? 'bg-amber-50/50 border-l-2 border-l-amber-500 hover:bg-amber-100/50'
                         : isJuniorChampion
                           ? 'bg-cyan-50/70 border-l-2 border-l-cyan-500 hover:bg-cyan-100'
-                          : isProvisionalQualifier
-                            ? 'bg-teal-50/80 border-l-2 border-l-teal-600 hover:bg-teal-100'
-                            : isAutomaticQualifier
-                              ? 'bg-blue-50/70 border-l-2 border-l-blue-600 hover:bg-blue-100'
-                              : index % 2 === 0
-                                ? 'bg-gray-50/50 hover:bg-gray-100/50'
-                                : 'bg-white hover:bg-gray-50/50'
+                          : isAutomaticQualifier
+                            ? 'bg-blue-50/70 border-l-2 border-l-blue-600 hover:bg-blue-100'
+                            : index % 2 === 0
+                              ? 'bg-gray-50/50 hover:bg-gray-100/50'
+                              : 'bg-white hover:bg-gray-50/50'
                     )}>
                     <CustomTableCell isHeader className="text-right">
                       {isKenyaNumber1 ? (
@@ -361,8 +367,6 @@ export async function RankingsPageContent({ searchParams }: RankingsPageProps) {
                           <Baby className="h-3.5 w-3.5 text-cyan-600" aria-hidden="true" />
                           <span className="font-semibold text-cyan-700">{tableRank}</span>
                         </div>
-                      ) : isProvisionalQualifier ? (
-                        <span className="font-semibold text-teal-700">{tableRank}</span>
                       ) : isAutomaticQualifier ? (
                         <span className="font-semibold text-blue-700">{tableRank}</span>
                       ) : (
@@ -380,11 +384,9 @@ export async function RankingsPageContent({ searchParams }: RankingsPageProps) {
                                 ? 'text-amber-700 hover:text-amber-800'
                                 : isJuniorChampion
                                   ? 'text-cyan-700 hover:text-cyan-800'
-                                  : isProvisionalQualifier
-                                    ? 'text-teal-700 hover:text-teal-800'
-                                    : isAutomaticQualifier
-                                      ? 'text-blue-700 hover:text-blue-800'
-                                      : 'text-blue-600 hover:text-blue-700'
+                                  : isAutomaticQualifier
+                                    ? 'text-blue-700 hover:text-blue-800'
+                                    : 'text-blue-600 hover:text-blue-700'
                             )}
                             title={player.name}>
                             <span className="flex items-center gap-1 sm:gap-2 sm:group-hover:underline">
@@ -403,11 +405,9 @@ export async function RankingsPageContent({ searchParams }: RankingsPageProps) {
                                 ? 'text-amber-700'
                                 : isJuniorChampion
                                   ? 'text-cyan-700'
-                                  : isProvisionalQualifier
-                                    ? 'text-teal-700'
-                                    : isAutomaticQualifier
-                                      ? 'text-blue-700'
-                                      : ''
+                                  : isAutomaticQualifier
+                                    ? 'text-blue-700'
+                                    : ''
                             )}
                             title={player.name}>
                             {getDisplayName(player.name)}
@@ -415,7 +415,7 @@ export async function RankingsPageContent({ searchParams }: RankingsPageProps) {
                         )}
                       </div>
                     </CustomTableCell>
-                    {isCurrentSeason ? (
+                    {!showQualified ? (
                       <>
                         <CustomTableCell className="text-center sm:hidden">
                           {movementBadge}
@@ -451,21 +451,25 @@ export async function RankingsPageContent({ searchParams }: RankingsPageProps) {
                     </CustomTableCell>
                     <CustomTableCell
                       className={cn('text-right tabular-nums', view === 'best_2' ? 'table-cell' : 'hidden md:table-cell')}>
-                      {player.tournaments_played >= 2 ? player.best_2 : <span className="text-gray-400">—</span>}
+                      {player.tournaments_played >= 2
+                        ? formatAverage(player.best_2, 'best_2', decimals)
+                        : <span className="text-gray-400">—</span>}
                     </CustomTableCell>
                     <CustomTableCell
                       className={cn('text-right tabular-nums', view === 'best_3' ? 'table-cell' : 'hidden md:table-cell')}>
-                      {player.tournaments_played >= 3 ? player.best_3 : <span className="text-gray-400">—</span>}
+                      {player.tournaments_played >= 3
+                        ? formatAverage(player.best_3, 'best_3', decimals)
+                        : <span className="text-gray-400">—</span>}
                     </CustomTableCell>
                     <CustomTableCell
                       className={cn('text-right tabular-nums', view === 'best_4' ? 'table-cell' : 'hidden md:table-cell')}>
                       {player.tournaments_played >= 4 ? (
                         isHighlightedQualifier ? (
-                          <span className={cn('font-semibold', isProvisionalQualifier ? 'text-teal-700' : 'text-blue-700')}>
-                            {player.best_4}
+                          <span className="font-semibold text-blue-700">
+                            {formatAverage(player.best_4, 'best_4', decimals)}
                           </span>
                         ) : (
-                          player.best_4
+                          formatAverage(player.best_4, 'best_4', decimals)
                         )
                       ) : (
                         <span className="text-gray-400">—</span>
@@ -486,7 +490,7 @@ export async function RankingsPageContent({ searchParams }: RankingsPageProps) {
           </CustomTableBody>
         </CustomTable>
 
-        {season !== currentYear && (
+        {showQualified && (
           <div className="border-t border-gray-200 bg-gray-50/80">
             <div className="px-3 py-2.5 flex items-center gap-2 text-xs font-medium overflow-x-auto">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-amber-700 whitespace-nowrap">

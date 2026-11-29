@@ -3,7 +3,7 @@ from flask_compress import Compress
 from flask_cors import CORS
 from chess_results import ChessResultsScraper
 from result_validator import ResultValidator
-from db import Database
+from db import Database, show_averages, tied_averages
 from live_tracker import live_payload
 import sqlite3
 import os
@@ -364,6 +364,7 @@ def rankings():
     gender = request.args.get("gender")
 
     player_rankings = db.get_all_player_rankings(season=season, gender=gender)
+    tied = tied_averages(player_rankings)
     reverse = dir == "desc"
 
     def cascading_best_4_sort_key(player):
@@ -387,7 +388,7 @@ def rankings():
     top_rankings = None
     if include_top:
         top_rankings = [
-            dict(player)
+            show_averages(player, tied)
             for player in sorted(
                 player_rankings,
                 key=cascading_best_4_sort_key,
@@ -428,7 +429,7 @@ def rankings():
     total_pages = (len(player_rankings) + per_page - 1) // per_page
     start = (page - 1) * per_page
     end = start + per_page
-    current_page_rankings = player_rankings[start:end]
+    current_page_rankings = [show_averages(player, tied) for player in player_rankings[start:end]]
 
     for player in current_page_rankings:
         rank = player.get("rank")
@@ -565,7 +566,7 @@ def player(fide_id):
         )
         ranking_row = c.fetchone()
         if ranking_row:
-            player_ranking = dict(ranking_row)
+            player_ranking = show_averages(dict(ranking_row))
             player_ranking.pop("player_id", None)
 
     if player_ranking:
@@ -739,6 +740,7 @@ def export_rankings():
         csv_writer.writerow(["Rank", "Name", "FIDE ID", "Rating", "Tournaments Played", "Best 1 TPR", "Tournament (Best 1)", "Best 2 Avg", "Best 3 Avg", "Best 4 Avg"])
 
         for idx, ranking in enumerate(player_rankings, 1):
+            ranking = show_averages(ranking)
             csv_writer.writerow([
                 idx,
                 ranking["name"],
@@ -866,6 +868,7 @@ def season_insights(season):
             ORDER BY rank
         """, (season,))
         all_rankings = [dict(r) for r in c.fetchall()]
+        all_rankings = [show_averages(r) for r in all_rankings]
         if not all_rankings:
             return jsonify({"error": "No data for this season"}), 404
 

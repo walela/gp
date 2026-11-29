@@ -17,6 +17,36 @@ def round_half_up(value: float) -> int:
     return math.floor(value + 0.5)
 
 
+AVERAGE_COLUMNS = ("best_2", "best_3", "best_4")
+
+
+def tied_averages(rankings: List[Dict]) -> Dict[str, set]:
+    """Whole-point averages shared by players whose exact averages differ, per column."""
+    tied = {}
+    for column in AVERAGE_COLUMNS:
+        exact = {}
+        for row in rankings:
+            if row[column]:
+                exact.setdefault(round_half_up(row[column]), set()).add(row[column])
+        tied[column] = {point for point, values in exact.items() if len(values) > 1}
+    return tied
+
+
+def show_averages(row: Dict, tied: Optional[Dict[str, set]] = None) -> Dict:
+    """A ranking row with averages in whole points, or to one decimal where `tied` says that breaks a tie.
+    The row's `tied` lists the columns given a decimal, since JSON drops a trailing .0."""
+    row = dict(row, tied=[])
+    for column in AVERAGE_COLUMNS:
+        if row[column]:
+            point = round_half_up(row[column])
+            if tied and point in tied[column]:
+                row[column] = math.floor(row[column] * 10 + 0.5) / 10
+                row["tied"].append(column)
+            else:
+                row[column] = point
+    return row
+
+
 class Database:
     def __init__(self, db_file: str = None):
         # Use DB_PATH env var if set (for Fly.io), otherwise use default
@@ -737,9 +767,9 @@ class Database:
                     len(valid_results),
                     round_half_up(best_1),
                     tournament_1,
-                    round_half_up(best_2),
-                    round_half_up(best_3),
-                    round_half_up(best_4),
+                    round(best_2, 2),
+                    round(best_3, 2),
+                    round(best_4, 2),
                     season,
                     stored_gender,
                 )

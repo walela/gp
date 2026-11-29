@@ -98,9 +98,10 @@ function performance(opponents: number, games: number, points: number): number {
 
 // Standings order (most events counted, then the best average up to 4, then FIDE ID) packed into one
 // number to sort, ending in the player's index.
+// Averages in twelfths of a point, so best 2, 3 and 4 of whole TPRs compare exactly.
 function standingsKey(count: number, sum: number, index: number, players: number): number {
-  const average = count === 0 ? 0 : Math.floor(sum / count + 0.5)
-  return ((4 - count) * 4096 + 4095 - average) * players + index
+  const average = count === 0 ? 0 : Math.round(sum * 12 / count)
+  return ((4 - count) * 65536 + 65535 - average) * players + index
 }
 
 function pick(random: number, options: Array<[string, number]>): string | null {

@@ -1,6 +1,4 @@
 import { getPlayer, PlayerDetails, getRankings, PlayerRanking, getSeasons } from '@/services/api'
-import { forecastMatchesResults, getPlayerForecast } from '@/lib/qualification-forecast'
-import type { PlayerForecast } from '@/lib/qualification-odds'
 import Link from 'next/link'
 import PlayerClientContent from './player-client-content'
 import { Metadata } from 'next'
@@ -71,16 +69,12 @@ export default async function PlayerPage({ params, searchParams }: PlayerPagePro
 
   let player: PlayerDetails | null = null
   let playerRanking: DisplayRanking | null = null
-  let qualificationForecast: PlayerForecast | null = null
   let error: Error | null = null
 
   try {
     // generateMetadata uses this same URL, allowing Next to memoize the request
     // across metadata and page rendering.
-    const [loadedPlayer, forecastCurrent] = await Promise.all([
-      getPlayer(id, { season, gender }),
-      forecastMatchesResults(season),
-    ])
+    const loadedPlayer = await getPlayer(id, { season, gender })
     if (!loadedPlayer) {
       // Optionally handle 'player not found' scenario specifically if API returns null/undefined
       throw new Error('Player not found')
@@ -111,8 +105,6 @@ export default async function PlayerPage({ params, searchParams }: PlayerPagePro
         // Continue without ranking data
       }
     }
-
-    qualificationForecast = getPlayerForecast(loadedPlayer.fide_id, season, forecastCurrent)
   } catch (err) {
     console.error('Error fetching player:', err)
     error = err instanceof Error ? err : new Error('An unknown error occurred')
@@ -178,7 +170,6 @@ export default async function PlayerPage({ params, searchParams }: PlayerPagePro
       <PlayerClientContent
         player={player}
         playerRanking={playerRanking}
-        qualificationForecast={qualificationForecast}
         seasons={seasons}
         currentSeason={season}
       />

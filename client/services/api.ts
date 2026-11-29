@@ -95,6 +95,8 @@ export interface PlayerRanking {
   best_2: number
   best_3: number
   best_4: number
+  // Average columns given to one decimal because they tie with another player's on whole points.
+  tied?: string[]
   player_id?: number
   rank_change?: number | null
   previous_rank?: number | null

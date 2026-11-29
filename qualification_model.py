@@ -31,7 +31,7 @@ import re
 import sqlite3
 import statistics
 
-from db import Database
+from db import Database, round_half_up
 from player_eligibility import is_gp_eligible_player
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -898,7 +898,7 @@ def category_ranks(con, season, category):
            WHERE season = ? AND COALESCE(gender, '') = ? AND fide_id IS NOT NULL""",
         (season, gender),
     ).fetchall()
-    return {fid: (rank, round(best4) if best4 else None) for fid, rank, best4 in rows}
+    return {fid: (rank, round_half_up(best4) if best4 else None) for fid, rank, best4 in rows}
 
 
 def player_factors(p, events, season, by_new, skips=None):
