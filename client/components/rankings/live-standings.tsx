@@ -65,7 +65,7 @@ function categoryView(
         before: id !== null ? published?.[id]?.p ?? null : null,
         start: id !== null && odds && id in odds.start[category] ? odds.start[category][id] : null,
         next: live?.next ?? null,
-        settled: id !== null ? odds?.settled[category][id] ?? null : null,
+        sure: id !== null && (odds?.sure[category][id] ?? false),
         outcomes: id !== null && live?.next ? odds?.outcomes[category][id] ?? null : null,
         rounds: (odds?.rounds ?? []).map((round, index) => {
           const snapshot = live?.rounds?.[index]

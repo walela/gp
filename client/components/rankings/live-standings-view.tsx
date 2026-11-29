@@ -13,7 +13,7 @@ import {
   CustomTableCell
 } from '@/components/ui/custom-table'
 import { getDisplayName } from '@/components/rankings/utils'
-import type { Outcome, OutcomeOdds, Settled } from '@/lib/live-odds'
+import type { Outcome, OutcomeOdds } from '@/lib/live-odds'
 import { formatChance } from '@/lib/qualification-odds'
 import { cn } from '@/lib/utils'
 import type { LiveCategory, LiveGame, LiveNextGame } from '@/services/api'
@@ -42,8 +42,8 @@ export interface LiveRow {
   start: number | null
   rounds: LiveRoundRow[]
   next: LiveNextGame | null
-  // Last round only: whether they're sure to qualify or miss out, and the odds after each result of their game.
-  settled: Settled | null
+  // Last round only: whether they're sure to qualify, and the odds after each result of their game.
+  sure: boolean
   outcomes: Record<Outcome, OutcomeOdds> | null
 }
 
@@ -79,8 +79,8 @@ function Dash() {
   return <span className="text-gray-400">—</span>
 }
 
-function formatOdds(odds: number, settled: Settled | null): string {
-  return settled === 'in' ? 'Q' : settled === 'out' ? 'Out' : formatChance(odds)
+function formatOdds(odds: number, sure: boolean): string {
+  return sure ? 'Q' : formatChance(odds)
 }
 
 // Names are stored surname first, e.g. "Shile, Lenny Mataiga" -> "Shile L."
@@ -183,7 +183,7 @@ function NextRound({ next, outcomes, open, className }: {
   const [win, draw, loss] = NEXT_OUTCOMES
   const label = outcomes ? 'Odds' : 'TPR'
   const value = (outcome: typeof NEXT_OUTCOMES[number]) => outcomes
-    ? formatOdds(outcomes[outcome.key].odds, outcomes[outcome.key].settled)
+    ? formatOdds(outcomes[outcome.key].odds, outcomes[outcome.key].sure)
     : next.tpr[outcome.key]
   return (
     <tr
@@ -413,7 +413,7 @@ export function LiveStandingsView({ event, rounds, views, initialCategory }: Liv
                       ) : <Dash />}
                     </CustomTableCell>
                     <CustomTableCell className="text-right tabular-nums whitespace-nowrap font-medium text-gray-900">
-                      {row.odds !== null ? formatOdds(row.odds, row.settled) : <Dash />}
+                      {row.odds !== null ? formatOdds(row.odds, row.sure) : <Dash />}
                     </CustomTableCell>
                     <CustomTableCell className="text-right tabular-nums whitespace-nowrap">
                       <OddsChange now={row.odds} before={row.before} />

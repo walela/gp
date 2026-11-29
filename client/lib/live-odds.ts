@@ -51,16 +51,14 @@ const JUNIOR = 5
 export type Outcome = 'win' | 'draw' | 'loss'
 // A game's results and the points each is worth, best first.
 const OUTCOMES: Array<[Outcome, number]> = [['win', 1], ['draw', 0.5], ['loss', 0]]
-// Sure to qualify, or sure to miss out, however the games still being played go.
-export type Settled = 'in' | 'out'
-
 export interface OutcomeOdds {
   odds: number
-  settled: Settled | null
+  // Sure to qualify however the games still being played go.
+  sure: boolean
 }
 
 export type OddsByCategory = Record<LiveCategory, Record<string, number>>
-export type SettledByCategory = Record<LiveCategory, Record<string, Settled>>
+export type SureByCategory = Record<LiveCategory, Record<string, boolean>>
 export type OutcomesByCategory = Record<LiveCategory, Record<string, Record<Outcome, OutcomeOdds>>>
 
 export interface LiveOdds {
@@ -69,9 +67,9 @@ export interface LiveOdds {
   start: OddsByCategory
   // Odds after each completed round, starting with round 1.
   rounds: OddsByCategory[]
-  // Once the last round is paired: who is settled, and each contender's odds after each result of
-  // their last game. Settled assumes the games are played, so a walkover can still undo it.
-  settled: SettledByCategory
+  // Once the last round is paired: who is sure to qualify, and each contender's odds after each result
+  // of their last game. Sure assumes the games are played, so a walkover can still undo it.
+  sure: SureByCategory
   outcomes: OutcomesByCategory
 }
 
@@ -634,73 +632,54 @@ function lastStandings(category: Category, runs: SectionRun[], games: LastGame[]
   return standings
 }
 
-// Whether contender x, with `key`, is sure to qualify or sure to miss out over every result still to
-// come and everyone who could still be Kenya #1 or junior champion. `outcome` is x's own last result
-// (-1 when it's in), which also fixes their opponent's. `mayLeave` marks women who might take a Ladies
-// place instead: they can finish ahead of x but can't be relied on to.
-function settle(
+// Whether contender x, with `key`, is sure to qualify over every result still to come and everyone who
+// could still be Kenya #1 or junior champion. `outcome` is x's own last result (-1 when it's in), which
+// also fixes their opponent's. Women who might take a Ladies place instead still count against x.
+function sureToQualify(
   category: Category,
   standings: LastStandings,
   x: number,
   key: number,
   outcome: number,
-  mayLeave: Uint8Array,
   kenya1s: Array<string | null>,
   juniors: Array<string | null>
-): Settled | null {
+): boolean {
   const { ids } = category
   const results = OUTCOMES.length
-  let always = true
-  let never = true
   for (const kenya1 of kenya1s) {
     for (const junior of juniors) {
-      if (ids[x] === kenya1 || ids[x] === junior) {
-        never = false
-        continue
-      }
-      if (!category.allowed[x]) {
-        always = false
-        continue
-      }
-      const ahead = (y: number, result: number, worst: boolean) =>
-        category.allowed[y] === 1 && ids[y] !== kenya1 && ids[y] !== junior && (worst || !mayLeave[y]) &&
+      if (ids[x] === kenya1 || ids[x] === junior) continue
+      if (!category.allowed[x]) return false
+      const ahead = (y: number, result: number) =>
+        category.allowed[y] === 1 && ids[y] !== kenya1 && ids[y] !== junior &&
         (result < 0 ? standings.key[y] : standings.outcomeKeys[y * results + result]) < key ? 1 : 0
       let most = 0
-      let least = 0
       for (let y = 0; y < ids.length; y++) {
         if (y === x) continue
         const z = standings.playing[y] ? standings.opponent[y] : -1
         if (!standings.playing[y]) {
-          most += ahead(y, -1, true)
-          least += ahead(y, -1, false)
+          most += ahead(y, -1)
         } else if (z === x) {
-          most += ahead(y, results - 1 - outcome, true)
-          least += ahead(y, results - 1 - outcome, false)
+          most += ahead(y, results - 1 - outcome)
         } else if (z < 0) {
-          most += ahead(y, 0, true)
-          least += ahead(y, results - 1, false)
+          most += ahead(y, 0)
         } else if (y < z) {
           let high = 0
-          let low = 2
           for (let result = 0; result < results; result++) {
-            high = Math.max(high, ahead(y, result, true) + ahead(z, results - 1 - result, true))
-            low = Math.min(low, ahead(y, result, false) + ahead(z, results - 1 - result, false))
+            high = Math.max(high, ahead(y, result) + ahead(z, results - 1 - result))
           }
           most += high
-          least += low
         }
       }
-      const open = SPOTS + (kenya1 !== null && kenya1 === junior ? 1 : 0)
-      if (most >= open) always = false
-      if (least < open) never = false
+      if (most >= SPOTS + (kenya1 !== null && kenya1 === junior ? 1 : 0)) return false
     }
   }
-  return always ? 'in' : never ? 'out' : null
+  return true
 }
 
 interface Simulation {
   odds: OddsByCategory
-  settled: SettledByCategory
+  sure: SureByCategory
   outcomes: OutcomesByCategory
 }
 
@@ -768,43 +747,42 @@ function simulate(data: LiveStandings, sections: Field[], round: number | null):
   }
 
   const odds = { open: {}, ladies: {} } as OddsByCategory
-  const settled = { open: {}, ladies: {} } as SettledByCategory
+  const sure = { open: {}, ladies: {} } as SureByCategory
   const outcomes = { open: {}, ladies: {} } as OutcomesByCategory
   for (const category of categories) {
     for (const id of category.ids) odds[category.category][id] = (category.qualified.get(id) ?? 0) / SIMS
   }
-  if (!last) return { odds, settled, outcomes }
+  if (!last) return { odds, sure, outcomes }
 
   const [ladies] = categories
   for (const category of categories) {
     const standings = lastStandings(category, runs, last)
     const kenya1s = category.kenya1Options ? possible(category.kenya1Options) : [category.kenya1Fixed]
     const juniors = category.juniorFixed ? [category.juniorFixed] : possible(category.juniorOptions)
-    const mayLeave = Uint8Array.from(category.ids, id => category !== ladies && ladies.indexOf.has(id) ? 1 : 0)
-    // For each contender, settled after each result of their last game, or with their result as it is.
-    const byOutcome = category.ids.map((_, x) => {
-      if (mayLeave[x]) return null
+    // Sure after each result of their last game, or with their result as it is. A woman's Open place
+    // depends on whether the Ladies take her, so it's never sure.
+    const byOutcome = category.ids.map((id, x) => {
+      if (category !== ladies && ladies.indexOf.has(id)) return null
       return standings.playing[x]
         ? OUTCOMES.map((_, outcome) =>
-          settle(category, standings, x, standings.outcomeKeys[x * OUTCOMES.length + outcome], outcome, mayLeave, kenya1s, juniors))
-        : [settle(category, standings, x, standings.key[x], -1, mayLeave, kenya1s, juniors)]
+          sureToQualify(category, standings, x, standings.outcomeKeys[x * OUTCOMES.length + outcome], outcome, kenya1s, juniors))
+        : [sureToQualify(category, standings, x, standings.key[x], -1, kenya1s, juniors)]
     })
     category.ids.forEach((id, x) => {
-      const states = byOutcome[x]
-      if (!states || states[0] === null || states.some(state => state !== states[0])) return
-      settled[category.category][id] = states[0]
-      odds[category.category][id] = states[0] === 'in' ? 1 : 0
+      if (!byOutcome[x]?.every(Boolean)) return
+      sure[category.category][id] = true
+      odds[category.category][id] = 1
     })
     for (const game of last) {
       const x = category.indexOf.get(game.id)
       if (x === undefined || !countsIn(category, game.section)) continue
       outcomes[category.category][game.id] = Object.fromEntries(OUTCOMES.map(([name], outcome) => [name, {
         odds: game.qualified[category.tag][outcome] / SIMS,
-        settled: byOutcome[x]?.[outcome] ?? null,
+        sure: byOutcome[x]?.[outcome] ?? false,
       }])) as Record<Outcome, OutcomeOdds>
     }
   }
-  return { odds, settled, outcomes }
+  return { odds, sure, outcomes }
 }
 
 // The odds only change when a result does, not every time the standings are refreshed, and the odds
@@ -841,7 +819,7 @@ export function getLiveOdds(data: LiveStandings): LiveOdds | null {
       current: current.odds,
       start: afterRound(0),
       rounds: Array.from({ length: completed }, (_, index) => afterRound(index + 1)),
-      settled: current.settled,
+      sure: current.sure,
       outcomes: current.outcomes,
     }
     roundCache = rounds
