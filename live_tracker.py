@@ -20,13 +20,9 @@ from db import Database, round_half_up
 
 logger = logging.getLogger(__name__)
 
-LIVE_EVENT = {
-    "name": "Karen Open",
-    "start_date": "2026-11-28",
-    "end_date": "2026-11-29",
-    "rounds": 6,
-    "sections": {"open": "1552122", "ladies": "1552127"},
-}
+# The next event, e.g. {"name": "Karen Open", "start_date": "2026-11-28", "end_date": "2026-11-29", "rounds": 6,
+# "sections": {"open": "1552122", "ladies": "1552127"}}, with the sections' Chess-Results IDs.
+LIVE_EVENT: Optional[Dict] = None
 
 NAIROBI = dt.timezone(dt.timedelta(hours=3))
 CACHE_SECONDS = 60
@@ -392,7 +388,7 @@ def _is_live(event: Dict, db: Database, now: Optional[dt.datetime] = None) -> bo
 
 
 def live_payload(db: Database) -> Dict:
-    if not _is_live(LIVE_EVENT, db):
+    if LIVE_EVENT is None or not _is_live(LIVE_EVENT, db):
         return {"live": False}
     with _lock:
         if _cache["payload"] is not None and time.time() - _cache["at"] < CACHE_SECONDS:
