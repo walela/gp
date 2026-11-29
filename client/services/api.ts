@@ -284,12 +284,36 @@ export interface LivePlayer {
   live: LiveResult | null
 }
 
+export interface LiveFieldResult {
+  round: number
+  kind: LiveGame['kind']
+  // Null while the game is being played.
+  score: number | null
+  // Start number; null for byes.
+  opponent: number | null
+}
+
+// A player in a section, Kenyan or not, by start number.
+export interface LiveFieldPlayer {
+  snr: number
+  fide_id: string | null
+  rating: number | null
+  results: LiveFieldResult[]
+}
+
+export interface LiveSection {
+  id: string
+  completed_round: number
+  paired_round: number
+  field?: LiveFieldPlayer[]
+}
+
 export interface LiveStandings {
   live: true
   event: string
   rounds: number
   updated_at: string
-  sections: Partial<Record<LiveCategory, { id: string; completed_round: number; paired_round: number }>>
+  sections: Partial<Record<LiveCategory, LiveSection>>
   categories: Record<LiveCategory, LivePlayer[]>
 }
 
