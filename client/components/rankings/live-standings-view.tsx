@@ -149,17 +149,22 @@ const NEXT_OUTCOMES = [
   { key: 'loss', letter: 'L', label: 'loss', tone: 'text-red-600' },
 ] as const
 
-function NextOutcomes({ next }: { next: LiveNextGame }) {
-  return NEXT_OUTCOMES.map(outcome => (
-    <span key={outcome.key} className="whitespace-nowrap">
+function NextOutcome({ next, outcome, className }: {
+  next: LiveNextGame
+  outcome: typeof NEXT_OUTCOMES[number]
+  className?: string
+}) {
+  return (
+    <span className={cn('whitespace-nowrap', className)}>
       <span className="sr-only">TPR after a {outcome.label}: </span>
       <span className="text-gray-400" aria-hidden="true">{outcome.letter} </span>
       <span className={cn('font-medium', outcome.tone)}>{next.tpr[outcome.key]}</span>
     </span>
-  ))
+  )
 }
 
 function NextRound({ next, open, className }: { next: LiveNextGame, open: boolean, className: string }) {
+  const [win, draw, loss] = NEXT_OUTCOMES
   return (
     <tr
       data-open={open}
@@ -181,11 +186,18 @@ function NextRound({ next, open, className }: { next: LiveNextGame, open: boolea
           )}
         </span>
       </RoundCell>
-      <RoundCell cellClassName="hidden sm:table-cell" colSpan={2} className="flex justify-end gap-x-3 tabular-nums">
-        <NextOutcomes next={next} />
+      <td className="hidden sm:table-cell" />
+      <RoundCell bleed cellClassName="hidden sm:table-cell" className="tabular-nums">
+        <span className="relative block h-4">
+          <span className="absolute left-1/2 -translate-x-1/2">
+            <NextOutcome next={next} outcome={win} className="absolute right-full mr-3" />
+            <NextOutcome next={next} outcome={draw} />
+            <NextOutcome next={next} outcome={loss} className="absolute left-full ml-3" />
+          </span>
+        </span>
       </RoundCell>
       <RoundCell cellClassName="sm:hidden" className="flex flex-col items-end tabular-nums">
-        <NextOutcomes next={next} />
+        {NEXT_OUTCOMES.map(outcome => <NextOutcome key={outcome.key} next={next} outcome={outcome} />)}
       </RoundCell>
       <td />
       <td />
@@ -239,16 +251,17 @@ function PlayerRounds({ row, open, className }: { row: LiveRow, open: boolean, c
 }
 
 // Table rows can't animate their height, so each cell's content collapses instead.
-function RoundCell({ children, className, cellClassName, colSpan }: {
+// `bleed` lets content spill sideways into neighbouring cells; it then can't shrink the column below its content.
+function RoundCell({ children, className, cellClassName, bleed = false }: {
   children: ReactNode
   className?: string
   cellClassName?: string
-  colSpan?: number
+  bleed?: boolean
 }) {
   return (
-    <td className={cellClassName} colSpan={colSpan}>
+    <td className={cellClassName}>
       <div className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.25,1,0.5,1)] group-data-[open=true]/round:grid-rows-[1fr] group-data-[open=true]/round:opacity-100 motion-reduce:transition-none">
-        <div className="overflow-hidden">
+        <div className={bleed ? 'min-h-0 overflow-y-clip' : 'overflow-hidden'}>
           <div className={cn('px-2 py-1.5 sm:px-4 lg:px-3 xl:px-6', className)}>{children}</div>
         </div>
       </div>
