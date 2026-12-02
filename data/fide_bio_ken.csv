@@ -1,9 +1,9 @@
 fide_id,name,birth_year,sex,rating,k,inactive
 403903,"Nurmohamed, Sajid",1976,M,1761,20,0
-2004348,"Gilruth, Peter",1953,M,1981,20,0
+2004348,"Gilruth, Peter",1953,M,1995,20,0
 10800018,"Odera, Joab",,M,,0,0
 10800026,"Miheso, Clement Chomu",1953,M,1685,20,0
-10800034,"Mukabi, John",1964,M,1791,20,0
+10800034,"Mukabi, John",1964,M,1791,20,1
 10800042,"Adam, Aslam",1955,M,2205,20,1
 10800050,"Weru, Peniel",1997,M,1696,20,1
 10800069,"Howorth, Aneurin",1994,M,,0,0
@@ -12,11 +12,11 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10800093,"Ochien`g, Paul",,M,,0,0
 10800107,"Andolo, Humphrey",,M,2086,20,1
 10800115,"Kanyingi, Joseph",1966,M,1926,40,1
-10800123,"Omolo, Kenneth",,M,1944,20,0
+10800123,Omolo Kenneth Ajode,1976,M,1965,20,0
 10800131,"Ateka, Nathan",,M,2131,20,1
 10800140,"Ng`ang`a, Christine",,F,,0,0
 10800158,"Umashankar, Abishek",,M,,0,0
-10800166,"Magana, Ben",1977,M,2018,20,0
+10800166,"Magana, Ben",1977,M,2009,20,0
 10800174,"Gateri, Martin",1969,M,2030,20,1
 10800182,"Makatia, Alex",,M,1980,40,1
 10800190,"Kagambi, Lawrence",1964,M,1751,20,0
@@ -24,14 +24,14 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10800212,"Sivaraj, Devisalini",1990,F,,0,0
 10800220,"Mimano, Esther",1991,F,,0,0
 10800239,"Chege, Allan",1995,M,,0,0
-10800247,"Gichuru, Evelyn Wanjiru",1982,F,1524,20,0
+10800247,"Gichuru, Evelyn Wanjiru",1982,F,1514,20,0
 10800255,"Kanegeni, Matthew Kamau",1978,M,1947,20,1
 10800263,"Namale, Ben Nguku",1981,M,2087,20,0
 10800271,"Mohan, Rahul",1994,M,1767,40,1
 10800280,"Mbwaya, Fridah",1999,F,,0,0
 10800298,"Sathyanarayan, Tina",1995,F,,0,0
 10800301,"Asiema, Leona",1997,F,,0,0
-10800310,"Wambugu, Jane Wanjiru",1982,F,1671,20,0
+10800310,"Wambugu, Jane Wanjiru",1982,F,1662,20,0
 10800328,"Wachira, William Wachania",1977,M,1686,20,0
 10800336,"Obillo, Brian Otieno",1993,M,,0,0
 10800344,"Shah, Rivani",1995,F,,0,0
@@ -49,7 +49,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10800468,"Nagda, Ankush",1995,M,1834,40,1
 10800476,"Ringler, Dominic",,M,,0,0
 10800484,"Vigneshwar, Gowtham",1999,M,,0,0
-10800492,"Nyonje, Dominic",,M,1780,20,0
+10800492,"Nyonje, Dominic",,M,1847,20,0
 10800506,"Jumba, Gwenyani",1985,F,,0,0
 10800514,"Maina, Purity",1986,F,1709,20,1
 10800522,"Rosana, Janet",1984,F,,0,0
@@ -57,7 +57,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10800549,"Odiah, Isaac Babu",1966,M,1865,40,0
 10800557,"Odhiambo, P.n.",,M,,0,0
 10800565,"Asiema, Isabelle",1993,F,1686,20,1
-10800573,"Bhari, Kamaljeet Singh",1962,M,1619,20,0
+10800573,"Bhari, Kamaljeet Singh",1962,M,1623,20,0
 10800581,"Rodriguez, Francis Caetano Ave",,M,,0,0
 10800590,"Sharma, M G",,M,,0,0
 10800611,"Kachra, Renee S.",2000,M,,0,0
@@ -94,7 +94,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10800964,"Deshpande, Sanjana Satish",1997,F,1712,20,1
 10800972,"Deshpande, Sumit Satish",2002,M,1714,20,1
 10800980,"Namenya, Thomas Mulamia",,M,,0,0
-10800999,"Gohil, Mehul",1981,M,1907,20,0
+10800999,"Gohil, Mehul",1981,M,1900,20,0
 10801006,"Hinga, Githinji",1978,M,1929,20,0
 10801014,"Muchiri , Evalyne Mugure",1995,M,,0,0
 10801022,"Shah, Dev Bijesh",2002,M,1738,20,1
@@ -111,8 +111,8 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10801138,"Arul, Yuvika",2003,F,,0,0
 10801146,"Rai, Subham Shailesh",1999,M,1720,40,1
 10801154,"Wanjohi, Brian",1996,M,,0,0
-10801162,"Chazima, Terence",1970,M,1726,20,1
-10801170,"Mony, Jacktone",,M,1900,20,1
+10801162,"Chazima, Terence",1970,M,1701,20,0
+10801170,"Mony, Jacktone",,M,1860,20,0
 10801189,"Mutembei, Kevins",,M,,0,0
 10801197,"Ouma,onyango, Philip",,M,,0,0
 10801200,"Kachra, Renee Shashikant",2000,F,1649,40,1
@@ -145,9 +145,9 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10801472,"Varsani, Reanna Paaras",2002,F,1583,20,1
 10801480,"Srungarapu, Bhumija",2000,F,1489,40,1
 10801499,"Chheda, Komal Bharat",1996,F,,0,0
-10801502,"Andiwoh, Moses",1982,M,1795,20,0
+10801502,"Andiwoh, Moses",1982,M,1798,20,0
 10801510,"Wanjala, Benard",1983,M,1713,20,1
-10801529,"Lwanga, Aguda",2006,M,1832,20,0
+10801529,"Lwanga, Aguda",2006,M,1829,20,0
 10801537,"Mohit , Srungarapu",2005,M,,0,0
 10801545,"Subramaniam, Sunil",2004,M,1517,20,1
 10801553,"Waweru, Brian Kariuki",1999,M,1743,20,1
@@ -162,15 +162,15 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10801650,Ouma Makokha,1980,M,,0,0
 10801669,"Mwamburi, Nixon",1974,M,1750,20,1
 10801677,Andrew Syngabo,1980,M,,0,0
-10801685,"Mulaga, Geoffrey",1971,M,1811,20,0
-10801693,"Walela, Austin",1993,M,1840,20,0
+10801685,"Mulaga, Geoffrey",1971,M,1801,20,0
+10801693,"Walela, Austin",1993,M,1800,20,0
 10801707,"Dokoria, Geoffrey",1980,M,1915,20,1
 10801715,Abdinassir Burale,1980,M,,0,0
 10801723,Phillip Buyu,1980,M,,0,0
-10801731,"Ndegwa, Jackson Kamau",1987,M,1895,20,0
+10801731,"Ndegwa, Jackson Kamau",1987,M,1898,20,0
 10801740,Sai Prasanth,1980,M,,0,0
 10801758,"Mowlid, Ahmed",1980,M,1972,20,1
-10801766,"Lwanga, Charles Karoli",1970,M,1679,20,0
+10801766,"Lwanga, Charles Karoli",1970,M,1667,20,0
 10801774,"Nderitu, George",1982,M,1847,40,1
 10801782,Elsie Omondi,2000,F,,0,0
 10801790,"Thitu, Winfred",1984,F,1602,20,1
@@ -183,8 +183,8 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10801910,Sunita Aggarwal Baldev Raj Lekh,1941,F,,0,0
 10801928,Arul Veena,1977,F,,0,0
 10801936,Kinyanjui Patience Judith Wairim,1998,F,,0,0
-10801944,"Gichuguma, Ian Ndugu",1998,M,1609,20,1
-10801952,"Njoroge, Martin",1996,M,1926,20,0
+10801944,"Gichuguma, Ian Ndugu",1998,M,1613,20,0
+10801952,"Njoroge, Martin",1996,M,1930,20,0
 10801960,"Ndonga, Raphael Kibicho",2000,M,1727,40,1
 10801979,Wanderah Gilbert Otieno,1974,M,,0,0
 10801987,Tyson Wachira Kinuthia,1990,M,,0,0
@@ -195,9 +195,9 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10802037,Patrick Mugo,1991,M,,0,0
 10802045,"Langat, Jonah",1982,M,1822,40,1
 10802053,"Ochieng, Jackson Okoth",1972,M,1684,20,0
-10802061,"Akhanyinya, Bryan Toboso",1986,M,1765,20,0
+10802061,"Akhanyinya, Bryan Toboso",1986,M,1753,20,0
 10802070,"Ngeno, Vincent",1986,M,1825,40,1
-10802088,"Ngani, Victor",1979,M,1994,20,0
+10802088,"Ngani, Victor",1979,M,1991,20,0
 10802096,"Maigua, Joseph Ngooro",1987,M,1851,20,1
 10802100,Timothy Arinaitwe,1992,M,,0,0
 10802118,"Kibor, Linsey",1992,M,1522,40,1
@@ -207,7 +207,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10802150,"Sembei, Mutua",1993,M,,0,0
 10802169,"Onditi, Jacob Lusi",1973,M,1855,20,0
 10802177,"Waweru, David Macharia",1991,M,1720,40,0
-10802185,"Sang, Ricky",1983,M,1925,20,0
+10802185,"Sang, Ricky",1983,M,1902,20,0
 10802193,Zahid Javaid,1971,M,,0,0
 10802207,"Rongoey, Allan Victor",1992,M,1691,20,0
 10802215,"Acham, Kevin Mark",1991,M,1812,40,1
@@ -215,19 +215,19 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10802240,"Kirega, Titus Mwangi",1989,M,1779,40,1
 10802258,"Omondi, Morrel",1992,M,1674,20,0
 10802266,Georgina Kamene,1992,F,,0,0
-10802274,"Mwikali, Daphne",1992,F,1644,20,0
+10802274,"Mwikali, Daphne",1992,F,1637,20,0
 10802282,"Wangari, Emma",1992,F,1689,40,1
 10802290,John Mercy,1992,M,,0,0
 10802304,Milka Oyundo,1980,M,,0,0
 10802312,Wal Joseph,1992,M,,0,0
-10802320,"Otieno, George Ochieng",1974,M,1786,20,0
-10802339,"Christie, Karan Renold",1989,M,1745,20,0
+10802320,"Otieno, George Ochieng",1974,M,1787,20,0
+10802339,"Christie, Karan Renold",1989,M,1735,20,0
 10802347,"Mwangi, Njuru",1980,M,1589,40,1
 10802355,"Omega, Kelvin",1992,M,1612,40,1
 10802363,"Mugambi, Dennis",1981,M,1740,40,1
 10802371,Armon Sein,1992,M,1603,40,0
 10802380,Martha Ndiangui,1980,M,,0,0
-10802398,"Arigi, Jackim",1980,M,1624,20,0
+10802398,"Arigi, Jackim",1980,M,1601,20,0
 10802401,"Muchiri, Patrick Murioga",1981,M,1581,40,1
 10802410,Kevin Ochieng,1980,M,,0,0
 10802428,"Mwangi, Ranft",1993,M,,0,0
@@ -258,10 +258,10 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10802681,Sarah Mukhwana,2004,F,1420,40,1
 10802690,"Wanjala, Dorcus",2001,F,1551,20,1
 10802703,Bryan Maranga,1994,M,,0,0
-10802711,"Bolo, Ronald",1994,M,1753,20,0
+10802711,"Bolo, Ronald",1994,M,1733,20,0
 10802720,"Nyairo, Mark",1994,M,1693,20,1
 10802738,Danvin Otiko,1990,M,,0,0
-10802746,"Lwanga, Odongo",2008,M,1763,40,0
+10802746,"Lwanga, Odongo",2008,M,1813,40,0
 10802754,Erick Wilson Kila Wafula,1986,M,,0,0
 10802762,"Atiagaga, Shem Vilembwa",1980,M,1639,40,1
 10802770,Allan Mulandi,1990,M,,0,0
@@ -272,16 +272,16 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10802827,"Masese, Dennis",1990,M,1712,20,1
 10802835,Edgar Kwach,1990,M,,0,0
 10802843,Joseph Wal,1990,M,,0,0
-10802851,"Oyamo, Martin",1960,M,1658,20,0
+10802851,"Oyamo, Martin",1960,M,1696,20,0
 10802860,Peter Nthiga,1990,M,,0,0
 10802878,"Lamba, Tole",1990,M,1735,40,1
-10802886,"Ndirangu, Joyce Nyaruai",1995,F,1877,20,0
+10802886,"Ndirangu, Joyce Nyaruai",1995,F,1866,20,0
 10802894,Martha Njeri,1990,F,,0,0
 10802908,Mercy John,1990,F,,0,0
 10802916,Mercy Wendo,1984,F,,0,0
 10802924,Purity Wangeci,1990,F,,0,0
 10802932,"Wangui, Rahab",1990,F,1545,40,1
-10802940,Edwin Odhiambo,1984,M,1696,20,0
+10802940,Edwin Odhiambo,1984,M,1680,20,0
 10802959,Bernard Kimani,1990,M,,0,0
 10802967,"Kanyutu, Simon",1998,M,1556,40,1
 10802975,Nigel Spencer,2004,M,,0,0
@@ -315,7 +315,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10803254,Jackson Kalemi,1980,M,,0,0
 10803262,"Muchai, James",1989,M,1876,20,1
 10803270,John Musyoka,1980,M,,0,0
-10803289,"Kamadi, Akidiva",1980,M,1792,40,0
+10803289,"Kamadi, Akidiva",1980,M,1804,40,0
 10803297,Kennedy Nyaga,1980,M,,0,0
 10803300,Kevin Mwangi,1980,M,,0,0
 10803319,"Lutomia, Eric",1980,M,1672,20,0
@@ -328,7 +328,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10803386,"Movin, Sato",1980,M,1621,40,1
 10803394,Munga Muchogia,1980,M,,0,0
 10803408,"Ombui, Paul",1988,M,1707,20,0
-10803416,Gathoni Paul Waweru,1997,M,1701,20,0
+10803416,Gathoni Paul Waweru,1997,M,1720,20,0
 10803424,"Ondiek, Peter Ganga",1987,M,1795,40,1
 10803432,Peter Nderitu,1980,M,,0,0
 10803440,Rachel Kisiangani,1980,M,,0,0
@@ -336,14 +336,14 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10803467,Sandra Muthoni Nyaga,1994,F,,0,0
 10803475,"Solomon, Gakonyo",1980,M,,0,0
 10803483,"Stanley, Mwau",1980,M,,0,0
-10803491,"Hongo, Victor Machel",1987,M,1766,20,0
+10803491,"Hongo, Victor Machel",1987,M,1730,20,0
 10803505,"Wangombe, Benard",1996,M,1735,20,0
 10803513,DOUGLAS KURRITO,1980,M,,0,0
 10803530,"Wayuyu, Ann",1980,F,1471,40,1
 10803548,Andrew Okova,1980,M,,0,0
 10803556,"Sudalaimuthu, Abinesh Lakshwin",2008,M,1552,40,1
 10803564,"Chepkonga, Billy",1980,M,1648,40,1
-10803572,"Njoroge, Dadson Rwamba",1997,M,1695,20,0
+10803572,"Njoroge, Dadson Rwamba",1997,M,1647,20,0
 10803580,"Deshpande, Satish Nagraj",1964,M,1485,40,1
 10803599,eric odhiambo,1980,M,,0,0
 10803602,"Kimori, Henry",1980,M,1684,40,1
@@ -353,28 +353,28 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10803645,"Onkendi, Obadiah",1980,M,1665,40,1
 10803653,"Sirat, Omar",1987,M,1772,20,1
 10803661,"Ramesh, Sanjay",2007,M,1526,20,1
-10803670,"Amwai, Tom",1985,M,1768,20,0
+10803670,"Amwai, Tom",1985,M,1771,20,0
 10803688,"Okongo, Tom",1972,M,1794,40,0
-10803696,"Simons, Willy",1963,M,1748,20,0
+10803696,"Simons, Willy",1963,M,1762,20,0
 10803700,"Sidera, Victor",1980,M,1652,40,1
 10803718,Alex Mugo,1980,M,,0,0
 10803726,Allan Tulienge,1980,M,1807,40,1
 10803734,"Kionga, Anthony",1993,M,1783,20,1
 10803742,Benedict Abeke,1980,M,,0,0
 10803750,Benson Njogu,1980,M,,0,0
-10803769,"Mmata, Brian",1980,M,1799,20,1
+10803769,"Mmata, Brian",1980,M,1806,20,0
 10803777,Daniel Ng,1980,M,,0,0
 10803785,Cedric Kimari,1980,M,,0,0
-10803793,"Apiyo, Duncan",1980,M,1765,40,0
+10803793,"Apiyo, Duncan",1980,M,1715,40,0
 10803807,Mike Chege,1980,M,,0,0
-10803815,Peter Munyao,1993,M,1650,40,0
+10803815,Peter Munyao,1993,M,1650,40,1
 10803823,Samuel Murangiri,1980,M,,0,0
 10803831,Silas Odhiambo,1980,M,,0,0
 10803840,Simon Mwangi,1980,M,,0,0
-10803858,"Sang, Solomon",1986,M,1578,40,1
+10803858,"Sang, Solomon",1986,M,1564,40,0
 10803866,"Lwanga, Solomon Lubega",1980,M,1983,20,1
 10803874,"Mghendi, Thomas",1980,M,1767,40,1
-10803882,"Nzioki, Thomas",1985,M,1766,20,0
+10803882,"Nzioki, Thomas",1985,M,1748,20,0
 10803890,Abbas Mohammed,1998,M,,0,0
 10803904,Akshat Karania,1998,M,,0,0
 10803912,Aliyan Njeri,1998,M,,0,0
@@ -440,7 +440,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10804510,Daniel Ngata,1980,M,,0,0
 10804528,Dennis Baru,1980,M,,0,0
 10804536,Dennis Kyalo Nyamai,1980,M,,0,0
-10804544,"Kiburi, Elijah Kamau",1988,M,1814,20,0
+10804544,"Kiburi, Elijah Kamau",1988,M,1804,20,0
 10804552,Elosy K. Arnest,1980,M,,0,0
 10804560,Emmanuel Kibet Kirui,1980,M,,0,0
 10804579,Esther Hotensia Nduta K,1980,F,,0,0
@@ -457,7 +457,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10804684,James Mwangi Kamau,1980,M,,0,0
 10804692,Jim Murangeri,1980,M,,0,0
 10804706,Kimani Joseph,2002,M,,0,0
-10804714,"Methu, Joseph Muragu",1987,M,1938,20,0
+10804714,"Methu, Joseph Muragu",1987,M,1931,20,0
 10804722,"Mutiga, Joseph",1980,M,1829,40,1
 10804730,Josephat Kibiku Murugi,1980,M,,0,0
 10804749,Joyce Gathoni Kagwe,1980,F,,0,0
@@ -536,7 +536,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10805478,William Arogo,1970,M,,0,0
 10805486,Paul Ngonga,1962,M,,0,0
 10805494,Omar Mohamed,1987,M,,0,0
-10805508,Lema Khimulu,1988,M,1717,40,1
+10805508,Lema Khimulu,1988,M,1711,40,0
 10805516,Job Karue,1994,M,,0,0
 10805524,Sarah Mukhwana,2004,F,,0,0
 10805532,"Srikaanth, Rishi",2001,M,,0,0
@@ -550,7 +550,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10805613,Noel Nguma Kasena,1987,F,,0,0
 10805621,Gregory Juma Mwangi,1996,M,,0,0
 10805630,Emmanuel Ganya Lubajo,1979,M,,0,0
-10805648,Zachary Muthinji,1979,M,1772,40,0
+10805648,Zachary Muthinji,1979,M,1772,40,1
 10805656,Brian Odhiambo Owino,1994,M,,0,0
 10805664,Geoffrey Wenani,1984,M,,0,0
 10805672,Vincent Kinyanjui Ndungu,1996,M,,0,0
@@ -560,12 +560,12 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10805710,Solomon Cheluk Ngetich,1996,M,,0,0
 10805729,Alex Kiama,1998,M,1462,40,1
 10805737,Dylan Onyango Brady,2002,M,,0,0
-10805745,"Oruke, Glen Kingoina",1998,M,1785,20,0
+10805745,"Oruke, Glen Kingoina",1998,M,1791,20,0
 10805753,Kenneth Njoroge Ngugi,1998,M,,0,0
 10805761,Kimiti Amina,1998,M,,0,0
 10805770,"Bhandary, Marsh Ashok",2005,M,,0,0
 10805788,Stelvid Telles,1998,M,,0,0
-10805796,"Mwabu, Timothy",2003,M,1872,20,0
+10805796,"Mwabu, Timothy",2003,M,1894,20,0
 10805800,Brian Dio Mdzomba,1992,M,,0,0
 10805818,Brian Kabungo Mararo,1994,M,,0,0
 10805826,"Sheikh, Mukhtar Nur",1972,M,1728,20,0
@@ -588,12 +588,12 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10805990,Jerry Okuom,1992,M,1669,40,1
 10806008,Jackson Mutui,1992,M,,0,0
 10806016,"Odhiambo, Bob Kennedy",1972,M,1672,20,1
-10806024,"Sinoya, Evans",1992,M,1853,20,0
+10806024,"Sinoya, Evans",1992,M,1858,20,0
 10806032,Orondo Rangara Nicholas,1996,M,1663,40,1
 10806040,Amina Kiniti,1999,F,,0,0
 10806059,Geoffrey Adala,1981,M,,0,0
 10806067,"Muriithi, Godfrey",1981,M,1761,40,1
-10806075,"Kabugu, Njagi",1981,M,1682,20,1
+10806075,"Kabugu, Njagi",1981,M,1664,20,0
 10806083,Ajak Abraham Biar,1989,M,,0,0
 10806091,"Bonventure, Alusa",1984,M,1617,40,1
 10806105,Daniel Kiprono,1990,M,,0,0
@@ -602,7 +602,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10806130,Jasper Maina,1990,M,,0,0
 10806148,Jeff Otieno,1990,M,,0,0
 10806156,Mwangi Muriuki,1990,M,,0,0
-10806164,"Mulindi, Trevor",1995,M,1809,20,0
+10806164,"Mulindi, Trevor",1995,M,1830,20,0
 10806172,Sagwe Fred Ondieki,1980,M,1592,40,1
 10806180,COSMAS NJENGA,1990,M,,0,0
 10806199,Devayani A Whavale,1990,F,,0,0
@@ -616,11 +616,11 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10806288,Josephat Muchiri,1990,M,,0,0
 10806296,Kushaal Malde,1990,M,,0,0
 10806300,"Munyi, Mark Nderitu",1990,M,1779,20,1
-10806318,"Mbuya, Martin",1996,M,1617,40,1
+10806318,"Mbuya, Martin",1996,M,1627,40,0
 10806326,Peter Owiti,1990,M,,0,0
 10806334,"Oduor, Shadrak",1980,M,,0,0
 10806342,"Omondi, Timothy",1994,M,1745,20,1
-10806350,Adrian Kariuki,2013,M,1543,40,0
+10806350,Adrian Kariuki,2013,M,1528,40,0
 10806369,Alvin Kinuthia,2000,M,,0,0
 10806377,Arnold Klein Mudidi,2003,M,,0,0
 10806385,Arya Joshi,2000,M,,0,0
@@ -645,7 +645,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10806571,Khushi Patel,2000,M,,0,0
 10806580,Kris Oyo,2000,M,,0,0
 10806598,"Kahoro, Kylin Wangechi",2007,F,,0,0
-10806601,"Ingado, Mercy",2004,F,1733,20,0
+10806601,"Ingado, Mercy",2004,F,1697,20,0
 10806610,Moses Kibet,2000,M,,0,0
 10806628,Naomi Nzisa,2000,F,,0,0
 10806636,Ryan K Matheri,2000,M,,0,0
@@ -657,7 +657,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10806695,Tarun Patel,2000,M,,0,0
 10806709,"Nyaga, Telvin",2003,M,,0,0
 10806717,Tirth J Thakker,2000,M,1574,40,0
-10806725,"Muthoni, Vivian",2005,F,1487,20,0
+10806725,"Muthoni, Vivian",2005,F,1478,20,0
 10806733,Vyom Joshi,2000,M,,0,0
 10806741,Yuvvraj Shah,2000,F,,0,0
 10806750,Saiam Bipin Shah,2000,F,,0,0
@@ -668,11 +668,11 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10806806,Sharon Ngunju,1990,F,,0,0
 10806814,"Waweru, Austin Gathii",2000,M,1660,40,1
 10806822,Bernard Nyakundi,1990,M,,0,0
-10806830,Chege Kairu,1999,M,1870,20,0
+10806830,Chege Kairu,1999,M,1872,20,0
 10806849,David Agot Maleer,1990,M,,0,0
 10806857,Edgar Muheso,1990,M,,0,0
 10806865,"Kanyiri, Eric",1984,M,1691,40,1
-10806873,"Michuki, Francis",1997,M,1813,20,0
+10806873,"Michuki, Francis",1997,M,1835,20,0
 10806881,Francis Waweru,1990,M,,0,0
 10806890,Joel Okindo,1990,M,1726,20,1
 10806903,Tedd Murimu,1990,M,,0,0
@@ -686,7 +686,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10806989,"Gilruth, Mukiri",1990,M,1768,20,1
 10806997,Nehemiah Kiptoo Kibet,1998,M,,0,0
 10807004,Lewis Isaboke,1990,M,,0,0
-10807012,"Kimani, Kimingi",1990,M,1924,20,0
+10807012,"Kimani, Kimingi",1990,M,1940,20,0
 10807020,Kevin Thomas,1990,M,,0,0
 10807039,Kevin Bichanga,1990,M,1774,40,1
 10807047,Justin Kagwi,1990,M,,0,0
@@ -720,7 +720,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10807322,ALLAN LIMO,1990,M,,0,0
 10807330,Phillip Garmie,1990,M,,0,0
 10807349,"Wangari, Hannah Muthoni",1994,F,1568,40,1
-10807357,"Kiunga, Boniface Kathurima",1983,M,2022,40,1
+10807357,"Kiunga, Boniface Kathurima",1983,M,2028,40,0
 10807365,Abdul Adan Roble,1980,M,,0,0
 10807373,Andrew Owino,1990,M,,0,0
 10807381,"Songok, Angelica Chelimo",1996,F,,0,0
@@ -751,7 +751,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10807632,Mwatok Ivy,1990,F,,0,0
 10807640,Washington Opiu,1990,M,,0,0
 10807659,Fredrick Ndung,1990,M,,0,0
-10807667,"Mwangi, John Milton Kihara",1998,M,1834,20,1
+10807667,"Mwangi, John Milton Kihara",1998,M,1824,20,0
 10807675,peris wambui waweru,2001,F,,0,0
 10807683,Suja Subramaniam,1979,F,,0,0
 10807691,santhi Balasubramaniam,1972,F,,0,0
@@ -761,7 +761,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10807730,Davies Misiko Tatuli,2006,M,1414,40,1
 10807748,Naga Sridevi Srungarapu,1969,M,,0,0
 10807756,Sandhya Deshpande,1970,F,,0,0
-10807764,"Gichuhi, Brian Chege",1999,M,1825,20,0
+10807764,"Gichuhi, Brian Chege",1999,M,1836,20,0
 10807772,Tony Bikala,1980,M,,0,0
 10807780,Allan Kavuli,1980,M,,0,0
 10807799,David Gaitho,1992,M,1714,40,1
@@ -770,7 +770,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10807829,Habib Mwalele,1980,M,,0,0
 10807837,Justo Mulosi,1980,M,,0,0
 10807845,Margaret Muthoni,1980,F,,0,0
-10807853,"Njeri, Maureen Kirigo",1992,F,1481,20,0
+10807853,"Njeri, Maureen Kirigo",1992,F,1515,20,0
 10807861,Michael David Randa,1980,M,,0,0
 10807870,Mumbi Mary,1980,F,,0,0
 10807888,Mutua Mwongela,1980,M,,0,0
@@ -817,10 +817,10 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10808299,Ian Adumbo,1980,M,,0,0
 10808302,Cosmas Munyao,1980,M,,0,0
 10808310,Lydia Mahenzo,1980,F,,0,0
-10808329,"Chemnjor, Gideon Kirwa",1995,M,1580,40,0
+10808329,"Chemnjor, Gideon Kirwa",1995,M,1580,40,1
 10808337,Wilson Ndungu,1980,M,,0,0
 10808345,"Sheth, Vihaan Kumar",2003,M,,0,0
-10808353,"Nyaga, James Kabui",1998,M,1790,20,0
+10808353,"Nyaga, James Kabui",1998,M,1735,20,0
 10808361,"Ramesh, Vasanth",1986,M,1825,20,0
 10808388,"Miheso, Edgar",1996,M,1633,40,1
 10808396,"Haria, Savan",1994,M,1611,40,1
@@ -835,8 +835,8 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10808485,John Awino Odondi,1980,M,,0,0
 10808493,Omwenga Robert Moseti,1981,M,,0,0
 10808507,Ramiz Raja,1980,M,,0,0
-10808515,Adhiambo Edna Onyango,1994,F,1472,20,0
-10808523,"Gicheru, Kennedy Muthoni",1997,M,1716,20,0
+10808515,Adhiambo Edna Onyango,1994,F,1486,20,0
+10808523,"Gicheru, Kennedy Muthoni",1997,M,1750,20,0
 10808531,Maina Newton Wambugu,1999,M,,0,0
 10808540,"Mepani, Sachin Gopal",1996,M,1508,40,1
 10808558,"Patel, Raj Harshadkumar",1994,M,,0,0
@@ -849,11 +849,11 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10808620,"Komen, Simion",1962,M,1618,40,1
 10808639,"Buluma, David",1994,M,1723,40,1
 10808647,Tevin Otieno,1995,M,1626,40,1
-10808655,"Okeyo, Steve Austine",1983,M,1950,20,0
+10808655,"Okeyo, Steve Austine",1983,M,1929,20,0
 10808663,"Korir, Edwin",1982,M,1795,40,1
 10808671,Felix Too,1980,M,,0,0
 10808680,Agevi Sagao Clearance,1986,M,,0,0
-10808698,"Mwangi, Samuel Macharia",1991,M,1681,20,0
+10808698,"Mwangi, Samuel Macharia",1991,M,1685,20,0
 10808701,"Garang, Joshua",1988,M,1515,40,1
 10808710,Wilson Nyangweso,1994,M,1665,40,1
 10808728,"Ndeda, Cindy Awuor",1990,F,,0,0
@@ -870,7 +870,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10808833,Imali Esiera,1993,F,,0,0
 10808841,"Mbuthia, Evans",1997,M,1798,40,1
 10808850,"Owino, David Magina",1987,M,1716,40,1
-10808868,"Shile, Lenny Mataiga",1997,M,1982,20,0
+10808868,"Shile, Lenny Mataiga",1997,M,1996,20,0
 10808876,Sunny Maxwell,1992,M,,0,0
 10808884,"Waigwa, Wycliffe",1981,M,,0,0
 10808892,Brian Odari,1980,M,,0,0
@@ -887,19 +887,19 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10809015,"Limo, Vincent Kiprotich",1987,M,,0,0
 10809023,"Muchira, Martin Chomba",1997,M,,0,0
 10809031,Samuel Munene,2006,M,,0,0
-10809040,"Veniamin, Negru",1972,M,1587,20,0
+10809040,"Veniamin, Negru",1972,M,1555,20,0
 10809058,"Warsame, Mohamed",1990,M,,0,0
 10809066,Viral Dodhia,1992,M,,0,0
 10809074,Santina Mucheru,1990,F,1490,40,1
 10809082,Salome Ndunge,1990,F,,0,0
-10809090,Mongeli Sasha Maingi,1996,F,1927,20,0
+10809090,Mongeli Sasha Maingi,1996,F,1930,20,0
 10809104,Cliford Masike,1990,M,,0,0
 10809112,"Maina, Franklin Wanjau",1994,M,,0,0
 10809120,Musiimeta Caroline,1986,M,,0,0
 10809139,Arthur kariuki,1994,M,1731,40,1
 10809147,alvin kathembe,1994,M,,0,0
 10809155,George Lemayain,1994,M,,0,0
-10809163,Martin Mambo,1998,M,1769,20,0
+10809163,Martin Mambo,1998,M,1790,20,0
 10809171,Alvin Mbithi,1999,M,1687,40,1
 10809180,Fred Nabanga,1994,M,,0,0
 10809198,"Cibugu, Julien Ngalo",1994,M,1502,40,1
@@ -928,7 +928,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10809422,"Waweru, Julius",1991,M,1642,40,1
 10809430,"Odhiambo, Harmony",1991,M,1777,20,0
 10809449,Odhiambo Ken,1991,M,,0,0
-10809457,"Chumo, Aurelia Jemutai",1995,F,1476,20,0
+10809457,"Chumo, Aurelia Jemutai",1995,F,1472,20,0
 10809465,Joyce Njeri,1991,F,,0,0
 10809473,Liza Wanjagi Kariuki,1991,F,,0,0
 10809481,Elizabeth Musau,1991,F,,0,0
@@ -937,7 +937,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10809511,Nabangi Fred,1991,M,1659,40,1
 10809520,Alexander Mbuto,1991,M,,0,0
 10809538,Atambo Ombese Kevin,1991,M,,0,0
-10809546,"Muchugu, Christian Nderi",1997,M,1623,20,0
+10809546,"Muchugu, Christian Nderi",1997,M,1624,20,0
 10809554,Edwin Wabwire,1991,M,,0,0
 10809562,Isaac Kibet Kipkorir,1991,M,,0,0
 10809570,Job Samuel Njiru,1991,M,,0,0
@@ -1060,10 +1060,10 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10810749,"Kumawat, Divyansh",2005,M,,0,0
 10810757,"Gichuhi, Vincent Ndegwa",1999,M,,0,0
 10810765,"Odidi, Derrick",1997,M,,0,0
-10810773,"Kimani, Moses",2002,M,1484,20,0
+10810773,"Kimani, Moses",2002,M,1472,20,0
 10810781,"Abdallah, Kemis",2002,M,,0,0
 10810790,"Kariuki, Keith Ndungu",2005,M,1510,40,1
-10810803,"Muchiri, Rocky",2005,M,1981,20,0
+10810803,"Muchiri, Rocky",2005,M,1996,20,0
 10810811,"Kukadia, Alkesh",1975,M,,0,0
 10810820,"Mwatu, Owen Musyoki",1997,M,1635,40,1
 10810838,"Shile, Lily Robi",2002,F,1516,40,0
@@ -1100,14 +1100,14 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10811141,"Kahuru, Allan",1990,M,,0,0
 10811150,"Jemutai, Aurelia",1995,F,1498,40,1
 10811168,"Gitau, Samuel",1990,M,,0,0
-10811176,"Gisore, Daniel",1990,M,1850,20,0
+10811176,"Gisore, Daniel",1990,M,1844,20,0
 10811184,"Danford, Kosi",1990,M,1684,40,0
 10811192,"Collins, Jerry",1990,M,1757,20,1
 10811206,"Chege, Kelvin",1995,M,1816,40,1
 10811214,"Chege, Caleb",1994,M,1711,40,1
 10811222,"Appophia, Mary",1990,F,,0,0
 10811230,"Aloyo, Paul",1990,M,1765,40,1
-10811249,Ian King,1992,M,1739,20,1
+10811249,Ian King,1992,M,1752,20,0
 10811257,"Mwashe, Philip",1976,M,1753,20,0
 10811265,"Karinge, Phyian",1996,F,,0,0
 10811273,"Nyaware, Christopher Emmanuel",1998,M,,0,0
@@ -1115,10 +1115,10 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10811290,"Dawda, Veer",2006,M,,0,0
 10811303,"Muthee, Christine Nyaguthii",1997,F,,0,0
 10811311,"Zuma, Henry",1995,M,,0,0
-10811320,"Njoroge, Billy Timothy",2001,M,1932,20,0
+10811320,"Njoroge, Billy Timothy",2001,M,1862,20,0
 10811338,"Bonthula, Sri Chaitanya Prakash",2002,M,,0,0
 10811346,"Rop, Meshack Kipkemboi",2001,M,1695,40,1
-10811354,"Kariuki, Silvia Wahito",2002,F,1626,20,0
+10811354,"Kariuki, Silvia Wahito",2002,F,1632,20,0
 10811362,"Mwachiro, Jerremmy",1992,M,,0,0
 10811370,"Kibe, Neville Jabali",2009,M,,0,0
 10811389,"Alando, Mark",2006,M,1689,40,1
@@ -1128,7 +1128,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10811427,"Andanje, Lawrence",1995,M,1654,40,0
 10811435,"Macharia, Fredrick",1999,M,,0,0
 10811443,"Kiplongei, Allan",1999,M,1590,40,1
-10811451,"Amunga, Teddy Clinton",1993,M,,0,0
+10811451,"Amunga, Teddy Clinton",1993,M,1602,40,0
 10811460,"Muita, Nathaniel",1976,M,1533,40,1
 10811478,"Shafat, Abdi Nasir Mohamed",1983,M,1891,20,1
 10811486,"Mwimenyi, Samuel",1975,M,,0,0
@@ -1143,7 +1143,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10811575,"Shah, Yash Ritesh",2009,M,,0,0
 10811583,"Shah, Hetansh Keyur",2009,M,,0,0
 10811591,"Gupta, Raghav",2006,M,,0,0
-10811605,"Gwada, James",1985,M,1607,40,0
+10811605,"Gwada, James",1985,M,1655,20,0
 10811613,"Opicha, Fredrick",1997,M,,0,0
 10811621,"Oluka, Robert",2006,M,,0,0
 10811630,"Ojal, Everlyne",1989,F,,0,0
@@ -1151,7 +1151,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10811656,"Ngandi, Kevin",2006,M,,0,0
 10811664,"Ndegwa, Macharia",2006,M,,0,0
 10811672,"Lekopien, David",1995,M,,0,0
-10811680,"Mugwanja, Nathaniel",2006,M,1513,20,0
+10811680,"Mugwanja, Nathaniel",2006,M,1519,20,0
 10811699,"Karanja, Mark",1990,M,,0,0
 10811702,"Mangwana, Andrew",2002,M,,0,0
 10811710,"Shah, Jahnavi",2003,F,,0,0
@@ -1192,7 +1192,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10812067,"Mugambi, Nathan",2007,M,,0,0
 10812075,"Mungai, Eric Shawn",2008,M,,0,0
 10812083,"Mutua, Amy Mumo",2008,F,1499,40,0
-10812091,"Muturi, Erica Mumbi",2008,F,1736,40,0
+10812091,"Muturi, Erica Mumbi",2008,F,1728,40,0
 10812105,"Okongo, Derrick",2008,M,1716,40,1
 10812113,"Omonding, Violynne",2008,F,,0,0
 10812121,"Shah, Shubh Bhavesh",2008,M,,0,0
@@ -1235,7 +1235,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10812490,"Kabogo, Victor",1983,M,1464,40,1
 10812504,"Falor, Prateek",2001,M,,0,0
 10812512,"Falor, Tushar",2003,M,,0,0
-10812520,"Mitei, Cosmas",1997,M,1764,20,0
+10812520,"Mitei, Cosmas",1997,M,1735,20,0
 10812539,"Muteti, Eddie Obinga",1995,M,,0,0
 10812547,"Aseto, Enoch Otieno",1974,M,,0,0
 10812555,"Nderitu, Solomon Ndichu",1997,M,,0,0
@@ -1249,7 +1249,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10812636,"Maina, Brian Ndarwa",1997,M,,0,0
 10812652,Remmy Frank Mwangi,1994,M,1671,40,1
 10812660,Eastmond Mwenda,1998,M,,0,0
-10812679,Mwashe Yvonne Adego,2010,F,1648,40,0
+10812679,Mwashe Yvonne Adego,2010,F,1624,40,0
 10812687,Weswa David Ikhabi,1994,M,,0,0
 10812695,Ngetich Weldon Cheruiyot,2000,M,1650,20,1
 10812709,Collins Otieno Olango,1990,M,,0,0
@@ -1257,7 +1257,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10812725,RANDY K NYAMASAI,2006,M,,0,0
 10812733,Mutinda Jonathan,2005,M,1432,40,1
 10812741,RYAN MAINA,2004,M,1594,40,1
-10812750,NOORMOHAMED SHABBBIR HARUNANY,2003,M,1726,20,0
+10812750,NOORMOHAMED SHABBBIR HARUNANY,2003,M,1732,20,0
 10812768,GIDEON MTANGO,2000,M,,0,0
 10812776,NAIM ABDULHAKIM SALIM,2001,M,1680,20,1
 10812784,PENDO HASSAN PATRICIA,2003,F,,0,0
@@ -1284,7 +1284,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10812997,LUCY NYABOKE MONGARE,2006,F,1475,40,1
 10813004,PETER WAMBUA MUTALA,2005,M,,0,0
 10813012,ESTHER JUMA DEBORAH,2008,F,,0,0
-10813020,ISAIAH OTIENO OLUOCH,2005,M,1773,20,0
+10813020,ISAIAH OTIENO OLUOCH,2005,M,1809,20,0
 10813039,ALEXANDER MUTUNGA,2008,M,,0,0
 10813047,Omwanza Kennedy Nyakundi,2003,M,1465,40,1
 10813055,ESTHER NZILANI,2006,F,,0,0
@@ -1320,11 +1320,11 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10813357,Isaack Motanya,1998,M,,0,0
 10813365,Salim Aleeq,1998,M,,0,0
 10813373,Joseph Kyalo,1994,M,,0,0
-10813381,James Emanikor,1990,M,1868,20,0
+10813381,James Emanikor,1990,M,1846,20,0
 10813390,Ceasar Waweru Kabue,1998,M,,0,0
 10813403,Kelvin Ngatia,1997,M,,0,0
 10813411,COLLINS OWATE OPWOLO,1991,M,,0,0
-10813420,"Okonga, Hugh Misiko",1997,M,1946,20,0
+10813420,"Okonga, Hugh Misiko",1997,M,1947,20,0
 10813438,DENNIS KOIYO,1994,M,,0,0
 10813446,john deng,1993,M,,0,0
 10813454,Sylvester Juma,1996,M,,0,0
@@ -1389,7 +1389,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10814043,"Khush, Jagatiya",2009,M,,0,0
 10814051,"Muriithi, Alexander",2009,M,,0,0
 10814060,"Amani, Cyril",2009,M,,0,0
-10814078,"Olando, Paul Jnr",2009,M,1862,40,0
+10814078,"Olando, Paul Jnr",2009,M,1870,40,0
 10814086,"Karuga, Shali",2008,F,,0,0
 10814094,"Mwangi, Sam",2008,M,,0,0
 10814108,"Osidiana, Colin",2008,M,1479,40,0
@@ -1432,21 +1432,21 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10814477,"Mugo, Ahadi",2011,M,,0,0
 10814485,"Mugo, Myles",2012,M,,0,0
 10814493,Gitau Kayla Imani,2010,F,,0,0
-10814507,"Kaloki, Zuri",2010,F,1861,40,0
+10814507,"Kaloki, Zuri",2010,F,1872,40,0
 10814515,"Kahihu, Daudi",2008,M,1534,40,1
 10814523,"Mwangi, Ryan",2009,M,,0,0
 10814531,"Kahihu, Neema",2006,F,1430,40,1
 10814540,"Dambe, Amy",2007,F,,0,0
 10814558,"Mugi, Joseph",2007,M,,0,0
-10814566,"Muturi, Elsie",2006,F,1442,20,0
+10814566,"Muturi, Elsie",2006,F,1451,20,0
 10814574,"Rao, Aditya",2006,M,,0,0
-10814582,Kaloki Barry Hawi,2007,M,2054,20,0
+10814582,Kaloki Barry Hawi,2007,M,2036,20,0
 10814590,"Rahim, Bagus",2010,M,,0,0
 10814604,Malika Kambo,2009,F,,0,0
 10814612,"Kambo, Kwame",2008,M,,0,0
 10814620,"Muriithi, Ashley",2005,F,,0,0
 10814639,"Adan, Hesham",2010,M,,0,0
-10814647,Oluka Robert Mcligeyo,2005,M,2153,20,0
+10814647,Oluka Robert Mcligeyo,2005,M,2158,20,0
 10814655,"Tioluwani, Henry Xavier",2008,M,,0,0
 10814663,"Khakame, Violet",2008,F,,0,0
 10814671,"Oiriga, Morgan",2006,M,,0,0
@@ -1467,16 +1467,16 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10814825,Carlos Talam,1997,M,,0,0
 10814833,"Kingori, kamau",1990,M,,0,0
 10814841,"Muya, samuel Gitonga",1989,M,,0,0
-10814850,"Sagwa, Hillary",1991,M,1817,20,0
+10814850,"Sagwa, Hillary",1991,M,1845,20,0
 10814868,"Kingora, Kamau",1989,M,1779,20,1
 10814876,"Wairimu, Faith Kamau",1999,F,1492,40,1
 10814884,"Bastian, Loic",1999,M,,0,0
 10814892,"Adan, Abdul Roba",1991,M,1858,20,1
 10814906,"Bett, Gilbert",1990,M,1688,40,1
 10814914,"Kibor, Sheilah",1990,F,,0,0
-10814922,"Mutisya, Jully",1999,F,1860,20,0
+10814922,"Mutisya, Jully",1999,F,1856,20,0
 10814930,"Nyawera, Jemimah",1990,F,,0,0
-10814949,Madelta Glenda,2000,F,1775,20,0
+10814949,Madelta Glenda,2000,F,1743,20,0
 10814957,"Muchai, Sylvia",1998,F,,0,0
 10814965,"Mwendwa, Triza",2000,F,1642,20,1
 10814973,"Mwenjiri, Susan Mumbi",1990,F,,0,0
@@ -1484,12 +1484,12 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10814990,"Ronoh, Ednah",1992,F,1551,40,1
 10815007,"Wambui, Hellen",1992,F,,0,0
 10815015,"Kiarie, Solomon",1990,M,,0,0
-10815023,"Muluda, Chahindi",1990,M,1882,20,0
+10815023,"Muluda, Chahindi",1990,M,1809,20,0
 10815031,"Omwela,Elisha",1993,M,,0,0
 10815058,"Kariuki, Stephen",1996,M,1755,20,1
 10815066,"Khaemba, Abiude Simiyu",1996,M,,0,0
 10815074,"Kogi, Nicholas",1997,M,1582,40,1
-10815082,"Komen, Brian",2001,M,1578,40,1
+10815082,"Komen, Brian",2001,M,1574,40,0
 10815090,"Wanasunia, Elvis Likoko",2000,M,1952,20,1
 10815104,"Munene, Brian",2001,M,1619,40,1
 10815112,"Mwenjiri,Michael Gatimu",1969,M,1527,40,1
@@ -1497,7 +1497,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10815139,Odume Joel,1990,M,,0,0
 10815147,Okioma Gerald,1990,M,,0,0
 10815155,Wangombe Samuel,2001,M,,0,0
-10815163,"Chege, Samuel",1975,M,1515,20,0
+10815163,"Chege, Samuel",1975,M,1515,20,1
 10815171,Ike Collins,1998,M,,0,0
 10815180,Wahome Joe,2001,M,,0,0
 10815198,Maua Dylan,1990,M,,0,0
@@ -1505,7 +1505,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10815210,"Agrawal, Vansh",2008,M,,0,0
 10815228,Gachai Danwillies,2008,M,1523,40,1
 10815236,Kamunya Savannah,2008,M,,0,0
-10815244,Abel Taji,2011,M,1837,40,0
+10815244,Abel Taji,2011,M,1869,40,0
 10815252,Miana Eliana,2011,M,,0,0
 10815260,Munene Joshua,2009,M,,0,0
 10815279,Ramesh Jeevan,2012,M,,0,0
@@ -1521,7 +1521,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10815376,Shah Haimi,2006,F,,0,0
 10815384,Wangui Nathaniel,2006,M,,0,0
 10815392,Bizindavyi Kim Caleb,2005,M,,0,0
-10815406,Irungu Brian Mwangi,2002,M,1890,20,0
+10815406,Irungu Brian Mwangi,2002,M,1897,20,0
 10815414,Kiongo Andrew,2002,M,,0,0
 10815422,Mwangi Maliki,2003,M,1566,40,1
 10815430,Okoth Wesley,2002,M,,0,0
@@ -1541,9 +1541,9 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10815570,Muchoki Eliud,1990,M,,0,0
 10815589,"Macharia, Mwangi Stanley",1997,M,1488,40,1
 10815597,Nyagwanya Caleb,1990,M,1654,40,1
-10815600,Oluoch Michael,1990,M,1815,40,0
+10815600,Oluoch Michael,1990,M,1815,40,1
 10815619,Rari Silvester,1990,M,,0,0
-10815627,Simiyu jimmy,1990,M,1543,40,0
+10815627,Simiyu jimmy,1990,M,1543,40,1
 10815635,Wairimu Dedesky,1983,M,,0,0
 10815643,Itotia Elizabeth Wangari,1991,F,,0,0
 10815651,Gaku David,1990,M,1758,40,1
@@ -1551,7 +1551,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10815678,Dhabo Brighton,1999,M,,0,0
 10815686,Kipchumba Levis,2002,M,,0,0
 10815694,Major John,2000,M,1605,40,1
-10815708,Masaka Andrew,2000,M,,0,0
+10815708,Masaka Andrew,2000,M,1643,40,0
 10815716,Nyambura Kelly Muriuki,2001,F,,0,0
 10815724,Njama Felista Wairimu,2000,F,1512,40,1
 10815732,Njogu Quinton Komu,2007,M,1547,40,1
@@ -1565,7 +1565,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10815813,Mwangi Zipporah Wanjiku,2002,F,,0,0
 10815821,Namwaya Hedwig Mitchelle,2003,F,,0,0
 10815830,Kihiko Grace Wisdom,2002,F,,0,0
-10815848,"Osoro, Samuel Onsongo",1999,M,1819,20,0
+10815848,"Osoro, Samuel Onsongo",1999,M,1852,20,0
 10815856,Andrew Sogomo,1997,M,1653,40,1
 10815864,Bruce Lambaino,1997,M,,0,0
 10815872,"Muthini, Makau Ann",1990,F,,0,0
@@ -1587,13 +1587,13 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10816038,Alvynah Wabwoba,1998,F,1599,40,1
 10816046,John Kamasho,1990,M,1575,40,1
 10816054,Johnson Macharia,1990,M,,0,0
-10816062,Berita Atemo,1990,F,1596,20,1
+10816062,Berita Atemo,1990,F,1572,20,0
 10816070,Haji Jeffa,1990,M,,0,0
 10816089,Dokoria Isaac,1990,M,,0,0
 10816097,Otieno Issa,1990,M,1514,40,1
 10816100,Mary Irene,1990,F,,0,0
 10816119,Kariuki Jeffreys,1990,M,,0,0
-10816127,"Njuki, Gabriel",1997,M,2003,20,0
+10816127,"Njuki, Gabriel",1997,M,1992,20,0
 10816135,Karen Jerono,1990,F,,0,0
 10816143,Joyline Kirwa,1998,F,1446,40,1
 10816151,Lovega Esnas,1990,F,,0,0
@@ -1640,7 +1640,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10816569,Maina Mark,2001,M,,0,0
 10816577,Mogoko Kevin,2001,M,,0,0
 10816585,Mutua Eric,2003,M,,0,0
-10816593,Mutuge Ian,2002,M,1918,20,0
+10816593,Mutuge Ian,2002,M,1915,20,0
 10816607,Mutahi Ian,2000,M,,0,0
 10816615,Mwangi Travis,2003,M,,0,0
 10816623,Mwencha Nehemiah,2000,M,,0,0
@@ -1662,7 +1662,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10816780,Furaha Fred,2008,M,,0,0
 10816798,Kipkoech Brian,2008,M,,0,0
 10816801,Thuranira Mark,2009,M,,0,0
-10816810,Kimani wanjiru,2000,F,1702,20,0
+10816810,Kimani wanjiru,2000,F,1730,20,0
 10816828,Alesta gift,2010,F,,0,0
 10816836,Gitau Edward,2010,M,,0,0
 10816844,Kalomi Farnadis,2010,M,,0,0
@@ -1689,7 +1689,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10817050,Savinda Wairimu Gitu,1997,F,1452,40,1
 10817069,Tonui Kipkorir Benjamin,1994,M,,0,0
 10817077,Erick Mose,1998,M,1672,40,1
-10817085,Francisca Kagwiria,1996,F,1595,20,0
+10817085,Francisca Kagwiria,1996,F,1621,20,0
 10817093,Wekesa Daniel Juma,2000,M,,0,0
 10817107,Kaburu Evans Mwiti,1993,M,,0,0
 10817115,Margaret Njoki Mwangi,1997,F,,0,0
@@ -1713,10 +1713,10 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10817298,Rotiua louis,1990,M,,0,0
 10817301,Kinyanjui Peter Thairu,1998,M,1551,40,1
 10817310,Nganga Philip Kamau,1994,M,,0,0
-10817328,Rishit Ravat,2009,M,1999,40,0
+10817328,Rishit Ravat,2009,M,1974,40,0
 10817336,"Munyao, Gabriel Ray",2008,M,1449,40,1
 10817344,Wanjiku Cassie,2008,F,,0,0
-10817352,"Korir, Vincent Kipkoech",2002,M,1816,20,0
+10817352,"Korir, Vincent Kipkoech",2002,M,1801,20,0
 10817360,"Kathini, Catherine Nzambi",2000,F,,0,0
 10817379,"Kamau, Patience Wangeci",2002,F,,0,0
 10817387,"Nduati, Tyler Kamuru",2010,M,,0,0
@@ -1730,7 +1730,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10817468,"Mutegi, Dennis Mugambi",2002,M,,0,0
 10817476,Gakembu Hiram,1971,M,,0,0
 10817484,Parsayo Cornelius,1990,M,1725,40,1
-10817492,"Munene, Dean Martin",2001,M,1676,20,0
+10817492,"Munene, Dean Martin",2001,M,1693,20,0
 10817506,Kiplangat Clinton,1993,M,1671,40,1
 10817514,"Otieno, Isaac ondeng",1990,M,,0,0
 10817522,"Chege, David Machira",1989,M,1642,40,1
@@ -1771,7 +1771,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10817875,Omanjo Hesborn,1990,M,1718,40,1
 10817883,Sakwa Angie,1990,F,,0,0
 10817891,Sakwa Julie,1990,F,,0,0
-10817905,"Shah, Ruhan Dhruv Paresh",2010,M,1481,40,0
+10817905,"Shah, Ruhan Dhruv Paresh",2010,M,1472,40,0
 10817913,"Mobegi, Brian macheran",2000,M,,0,0
 10817921,Sahli Yassir,1991,M,,0,0
 10817930,"Doshi, Rahul",2003,M,1573,40,1
@@ -1806,7 +1806,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10818227,Githae Arika,2007,M,,0,0
 10818235,Haria Vir,2010,M,,0,0
 10818243,Hira Jaison,2008,M,,0,0
-10818251,Mbaabu Cyprian,2010,M,1875,40,0
+10818251,Mbaabu Cyprian,2010,M,1837,40,0
 10818260,Moosajee Muhammad,2008,M,,0,0
 10818278,Needham Liam Clark,2010,M,,0,0
 10818286,Shah Rheya Tanil,2007,F,,0,0
@@ -1819,7 +1819,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10818359,Natalia Suter,2008,F,,0,0
 10818367,Hannah Wambuku,1999,F,,0,0
 10818375,Mutemi Madge,1990,F,,0,0
-10818383,Brian Gabriel Mwangi,1998,M,1947,20,0
+10818383,Brian Gabriel Mwangi,1998,M,1979,20,0
 10818391,Gichuki James,1990,M,1641,40,1
 10818405,"Dominic, Carlos Kiema",1995,M,1675,20,1
 10818413,Kirwa Brian,1990,M,1522,40,1
@@ -1847,10 +1847,10 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10818642,Wangui Joyce,1987,F,,0,0
 10818650,Abuga John Paul,1985,M,,0,0
 10818669,Harendra Bisht,1982,M,,0,0
-10818677,Boera Felix,2000,M,1959,20,0
+10818677,Boera Felix,2000,M,1981,20,0
 10818685,Eli James,2000,M,,0,0
 10818693,Gitata Steve,1990,M,,0,0
-10818707,"Kamau, Hezron Gichuki",1997,M,1500,40,0
+10818707,"Kamau, Hezron Gichuki",1997,M,1476,40,0
 10818715,Maina James,1994,M,1640,40,1
 10818723,Manyonge Zakayo Matasi,1991,M,,0,0
 10818731,Mitsanze Mark,2001,M,1654,40,1
@@ -1908,7 +1908,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10819258,Kareu Hazel,2005,F,,0,0
 10819266,Gachoki Abigail,2006,F,,0,0
 10819274,Waganda Adassa,2009,F,,0,0
-10819282,"Karanja, Ether",1999,F,1643,20,0
+10819282,"Karanja, Ether",1999,F,1617,20,0
 10819290,Iyayi Raile,2010,F,,0,0
 10819304,Sambo Tamara,2006,F,,0,0
 10819312,Tamara Hope,1990,F,,0,0
@@ -1944,7 +1944,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10819614,Shah Tejas,1990,M,,0,0
 10819622,Tony Lucky Kiprop,2002,M,,0,0
 10819630,Jason Otula Kanango,2006,M,1639,40,1
-10819649,Jamie Obora Kanango,2008,M,1942,40,0
+10819649,Jamie Obora Kanango,2008,M,1932,40,0
 10819657,Njoki Susan,1990,F,,0,0
 10819665,Wut Philip,1990,M,,0,0
 10819673,Koech Edwin,1989,M,1690,20,1
@@ -1957,7 +1957,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10819746,Juma Georgina,1990,M,,0,0
 10819754,Garanga Joshua,1990,M,,0,0
 10819762,Njoroge Frank,1990,M,,0,0
-10819770,Kosgey Sheila Jerop,1999,F,1560,20,0
+10819770,Kosgey Sheila Jerop,1999,F,1570,20,0
 10819789,Njambi Kamau,1990,M,,0,0
 10819797,Muriuki Francis,1990,M,,0,0
 10819800,Kilonzo David,1990,M,1651,40,0
@@ -1974,7 +1974,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10819916,Kathulu Simon Kaseu,1996,M,1594,20,1
 10819924,Munene Lewis Muchai,1990,M,,0,0
 10819932,Gichuru Ibrahim Muchiri,1990,M,,0,0
-10819940,Sadam Ali Sheikh,1990,M,1617,20,0
+10819940,Sadam Ali Sheikh,1990,M,1578,20,0
 10819959,Adhiambo Lydia Ojwang,1999,F,,0,0
 10819967,Albrighter Lucy Wambui,1990,F,,0,0
 10819975,Otula Jaimie,1990,M,,0,0
@@ -1987,7 +1987,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10820043,Gathogo Dennis Mungai,2001,M,,0,0
 10820051,Obae Derrick,2001,M,,0,0
 10820060,Mathaga Edwin,2001,M,,0,0
-10820078,Mwendwa Eric Muteti,2003,M,1771,20,0
+10820078,Mwendwa Eric Muteti,2003,M,1737,20,0
 10820086,Ndaka Erick Wambua,2001,M,,0,0
 10820094,Mule Evans Nzuma,2001,M,,0,0
 10820108,Kitili Jackson,2001,M,,0,0
@@ -1997,7 +1997,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10820140,Kioko Joseph Mutinda,2001,M,,0,0
 10820159,Mwanzia Joshua Mwaka,2001,M,,0,0
 10820167,Kimani Geoffrey Ndungi,2001,M,,0,0
-10820175,"Marani, Caleb",1999,M,1724,20,0
+10820175,"Marani, Caleb",1999,M,1733,20,0
 10820183,Kamau Meshack Mugo,2001,M,,0,0
 10820191,Mutuku Erick,2001,M,,0,0
 10820205,Ngugi Victor,1998,M,,0,0
@@ -2028,9 +2028,9 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10820450,Shaine Shah,1990,M,,0,0
 10820469,Manuj Jaiswaj,1990,M,,0,0
 10820477,Gathigia Angel,1990,F,,0,0
-10820485,Kariuki Erastus,1990,M,1792,40,0
+10820485,Kariuki Erastus,1990,M,1799,40,0
 10820493,Michael David Randa,1990,M,,0,0
-10820507,Nganga Joseph Wairimu,1983,M,1600,40,0
+10820507,Nganga Joseph Wairimu,1983,M,1600,40,1
 10820515,Ligayi Otieno,1990,M,,0,0
 10820523,Mutahi Wycliffe,1990,M,,0,0
 10820531,Ngeno Kobur,1990,M,,0,0
@@ -2050,7 +2050,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10820671,Achieng Julie,1990,F,,0,0
 10820680,Ritiika Pawar,1990,M,,0,0
 10820698,Oloo Walter,1990,M,,0,0
-10820701,Kalati Dennis,2000,M,1837,20,0
+10820701,Kalati Dennis,2000,M,1897,20,0
 10820710,Muna Edwin,1990,M,,0,0
 10820728,Mugathi Stanley,1990,M,,0,0
 10820736,Mwai Ryan Muhindi,2011,M,,0,0
@@ -2071,7 +2071,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10820884,Jude Mbarire,2005,M,,0,0
 10820892,Ngarachu Michael Lawrence,2005,M,,0,0
 10820906,Mark Gichina,2005,M,,0,0
-10820914,Fantalis Lucy Nduta,2011,F,1766,40,0
+10820914,Fantalis Lucy Nduta,2011,F,1830,40,0
 10820922,"Awori, Conic Peter",1996,M,,0,0
 10820930,Sharon Limo,1998,F,,0,0
 10820949,Richard Odhiambo,1994,M,,0,0
@@ -2081,7 +2081,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10820981,Japheth Onyango,1997,M,,0,0
 10820990,Silas Amollo,1997,M,,0,0
 10821007,Sinclair Onyango,1999,F,,0,0
-10821015,"Nyakundi, Zadock",2001,M,1766,20,0
+10821015,"Nyakundi, Zadock",2001,M,1742,20,0
 10821023,Lewis Machoka,1998,M,1474,40,1
 10821031,Natasha Rotich,1997,F,,0,0
 10821040,Philip Muchiri,2000,M,,0,0
@@ -2098,7 +2098,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10821155,Nickson Chaisiku,1996,M,,0,0
 10821163,Collins Nyamu,1997,M,,0,0
 10821171,Mahdi Abdi Yousuf,1990,M,1944,40,1
-10821180,Martin Kagiri,1997,M,1797,20,0
+10821180,Martin Kagiri,1997,M,1800,20,0
 10821198,Esther Ndungu,2000,F,,0,0
 10821201,Arjun Bubhbhatti,1998,M,,0,0
 10821210,Ariri Meshack,2000,M,1624,40,1
@@ -2134,7 +2134,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10821511,Allan Onderi,2002,M,,0,0
 10821520,Auka Kevin,2002,M,,0,0
 10821538,Ongoko Brian,2003,M,,0,0
-10821546,Njenga Caroline,1989,F,1500,40,1
+10821546,Njenga Caroline,1989,F,1481,40,0
 10821554,Gitari Daniel,2000,M,,0,0
 10821562,Masek Duke,1990,M,,0,0
 10821570,Wanyoike Edwin,1990,M,,0,0
@@ -2167,12 +2167,12 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10821848,Njonjo Blessing,2003,F,,0,0
 10821856,Yoshi John,2002,M,1642,40,1
 10821864,Mgendi Nashuan,2010,M,,0,0
-10821872,Osidiana Eli,2013,M,1446,40,0
+10821872,Osidiana Eli,2013,M,1432,40,0
 10821880,Richia Khal,2012,M,,0,0
 10821899,Abele Emmanuel,2006,M,,0,0
-10821902,Fuad Issa,2005,M,1826,20,0
+10821902,Fuad Issa,2005,M,1847,20,0
 10821910,Mahugu Godwin,2006,M,,0,0
-10821929,Makada Pearlson,2004,M,1782,40,0
+10821929,Makada Pearlson,2004,M,1786,20,0
 10821937,Mugure Tracy,2004,F,,0,0
 10821945,Murugi Tumaini,2004,F,,0,0
 10821953,Mutembei Victor,2007,M,,0,0
@@ -2229,7 +2229,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10822461,Karanja Felix,2004,M,,0,0
 10822470,Clive Murimi,2004,M,,0,0
 10822488,Odalo Mark Oluoch,1998,M,1706,40,1
-10822496,Ngugi Samuel Mwaura,1999,M,1711,20,0
+10822496,Ngugi Samuel Mwaura,1999,M,1698,20,0
 10822500,Derick Antonio,2001,M,,0,0
 10822518,Karamera Kenny,2001,M,,0,0
 10822526,kariuki Faith,2003,F,,0,0
@@ -2255,7 +2255,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10822720,Janet Wambui Wambugu,2003,F,,0,0
 10822739,Bakita Mwiruka,2002,F,,0,0
 10822747,Stellah Kwamboka,2006,F,,0,0
-10822755,Elizabeth Cassidy Maina,2011,F,1881,40,0
+10822755,Elizabeth Cassidy Maina,2011,F,1863,40,0
 10822763,Sean Lewis Njiru,2007,M,,0,0
 10822771,Lionel Correia,2003,M,1605,40,1
 10822780,Raphael Kinuthia Gitau,2008,M,,0,0
@@ -2301,7 +2301,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10823182,Kikuvi Caleb,2008,M,,0,0
 10823190,Kamau Emmanuel,2008,M,,0,0
 10823204,Baruch Enoch,2008,M,,0,0
-10823212,Wangari Esther,2006,F,1448,40,0
+10823212,Wangari Esther,2006,F,1404,40,0
 10823220,Njeri Estherlynn,2007,F,,0,0
 10823239,Wachuri James,2007,M,,0,0
 10823247,Onyinkwa Jasper,2008,M,,0,0
@@ -2322,7 +2322,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10823395,Okumu Ben,1999,M,,0,0
 10823409,Chumba Brian Kiprotich,1998,M,,0,0
 10823417,Mutegi Doreen,1998,F,,0,0
-10823425,Omondi Stanley,2001,M,1934,20,0
+10823425,Omondi Stanley,2001,M,1932,20,0
 10823433,Ribiru Festus Kamau,1998,M,,0,0
 10823441,Chirchir Carlos,1998,M,,0,0
 10823450,Ngure Dennis,1996,M,,0,0
@@ -2334,7 +2334,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10823514,Otieno Kennedy,1993,M,,0,0
 10823522,Kariuki Andrew,1980,M,,0,0
 10823530,Ramos Fidel,1993,M,,0,0
-10823549,"Ongaki, Griffins Williams",2001,M,1888,40,0
+10823549,"Ongaki, Griffins Williams",2001,M,1928,40,0
 10823557,Kipngetich Timothy,1999,M,1721,40,0
 10823565,Mugambi Patrick,1987,M,,0,0
 10823573,Hyrax Hilton,1998,M,,0,0
@@ -2349,8 +2349,8 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10823662,Kevin Omondi Otieno,1981,M,,0,0
 10823670,Shammah Jayden Moran,2007,M,,0,0
 10823689,Kamunde Peter,1995,M,,0,0
-10823697,Omani Wycliffe,1984,M,1646,20,0
-10823700,Curtis Reuben Thuo,2012,M,1615,40,0
+10823697,Omani Wycliffe,1984,M,1639,20,0
+10823700,Curtis Reuben Thuo,2012,M,1601,40,0
 10823719,Yasin Gitungo,2013,M,,0,0
 10823727,Kipngeno Stanov,1989,M,,0,0
 10823735,Nyaga Prince Karani,2010,M,,0,0
@@ -2363,12 +2363,12 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10823808,Kipkemoi Dominic,1993,M,,0,0
 10823816,Boke Ivini,1993,F,,0,0
 10823824,Paula Jones,1992,F,,0,0
-10823832,Karoki Christine Muthoni,1996,F,1447,40,1
+10823832,Karoki Christine Muthoni,1996,F,1436,40,0
 10823840,Uugi Alice,1997,F,,0,0
 10823859,Bett Dolbert,2001,M,,0,0
 10823867,Chisombe Demettrius Sarrin,1996,M,,0,0
-10823875,Chumba Allan,2000,M,1910,20,0
-10823883,Hassan Daudi,1993,M,1453,20,0
+10823875,Chumba Allan,2000,M,1943,20,0
+10823883,Hassan Daudi,1993,M,1438,20,0
 10823891,Kabechu David,2001,M,,0,0
 10823905,Wanjiku Dennis Mwangi,1994,M,,0,0
 10823913,Karua David Gacheru,1966,M,,0,0
@@ -2381,12 +2381,12 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10823980,Petra Ayal,2009,F,,0,0
 10823999,Pundon Edwin,2003,M,,0,0
 10824006,Odhiambo Samuel Ouma,1982,M,,0,0
-10824014,Simiyu Jadon,2012,M,2137,40,0
+10824014,Simiyu Jadon,2012,M,2159,40,0
 10824022,Simiyu Michael,1973,M,,0,0
 10824030,Wachira Anthony,1991,M,,0,0
 10824049,Matano Shaban Warioba,1990,M,,0,0
 10824057,Yala Felix,1996,M,1680,40,1
-10824065,Getange Johnpaul,2006,M,1752,20,0
+10824065,Getange Johnpaul,2006,M,1746,20,0
 10824073,Nyaga Allan,2005,M,,0,0
 10824081,Njau Amos,2005,M,,0,0
 10824090,Ali Bilal,2006,M,,0,0
@@ -2412,7 +2412,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10824294,Brenda Cherotich,2003,F,1516,40,1
 10824308,Hope Amana Kairo,2011,F,1462,40,0
 10824316,Kalya Mbevi Kimeu,2011,M,,0,0
-10824324,Ivan Wata Vidija,2007,M,1623,40,0
+10824324,Ivan Wata Vidija,2007,M,1618,40,0
 10824332,Christine Kemuma Tamaro,2006,F,,0,0
 10824340,Imani Amor Oriyo,2005,M,1645,40,1
 10824359,Mohin Minesh Patel,2007,M,1412,40,1
@@ -2439,13 +2439,13 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10824561,Wakiruru Maria,2010,F,,0,0
 10824570,Shah Krishiv J,2004,M,,0,0
 10824588,Kyalo Kevin,1991,M,,0,0
-10824596,Isaac Mwangi,2001,M,1610,40,0
+10824596,Isaac Mwangi,2001,M,1566,40,0
 10824600,Emmanuel Praise,2005,M,,0,0
 10824618,Gabriel Waititu,2004,M,,0,0
 10824626,Adulu Brandon,2005,M,,0,0
 10824634,Dan Riziki,2003,M,,0,0
-10824642,Chol Lual Deng,2003,M,1769,40,1
-10824650,Elias Cheruiyot,2002,M,1534,20,0
+10824642,Chol Lual Deng,2003,M,1795,40,0
+10824650,Elias Cheruiyot,2002,M,1527,20,0
 10824669,Ojuma Meshack,2004,M,1404,40,1
 10824677,Steve Mburu,2003,M,,0,0
 10824685,Prisca Condity,1998,F,1476,40,1
@@ -2531,7 +2531,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10825487,Shyle Jane,2007,F,,0,0
 10825495,Mbane Asha,2003,F,,0,0
 10825509,Salim Mariam,2008,F,,0,0
-10825517,Nduku Mary,2001,F,1599,40,0
+10825517,Nduku Mary,2001,F,1493,40,0
 10825525,Marita Lenah,1976,F,,0,0
 10825533,Mutwiri Patrick,1990,M,,0,0
 10825541,Otieno John,1998,M,,0,0
@@ -2540,7 +2540,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10825576,Caroline Wambui Wanjiru,1999,F,,0,0
 10825584,Eugene Wilson Ngao,1996,M,,0,0
 10825592,Wanjogu Ashley,2011,F,,0,0
-10825606,Gikandi Bernice Wambui,2011,F,1708,40,0
+10825606,Gikandi Bernice Wambui,2011,F,1824,40,0
 10825614,Gitau William Thuo,2007,M,,0,0
 10825622,Naomi Kerubo Irungu,2000,F,,0,0
 10825630,Hilda Wambui Kamande,1996,F,,0,0
@@ -2550,14 +2550,14 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10825673,"Mule, Arthur",2010,M,,0,0
 10825681,Ali Hamisi,2001,M,,0,0
 10825690,"Kambua, Benjamin Kimanzi",1997,M,,0,0
-10825703,Charles Mwai,2000,M,1696,40,0
+10825703,Charles Mwai,2000,M,1720,40,0
 10825711,Collins Kiruri,2000,M,1711,40,0
 10825720,Flavian Akapalapalan,2000,M,,0,0
 10825738,Jacinta Maina,1999,F,,0,0
 10825746,Jafary Wafula Sirengo,1998,M,,0,0
 10825754,John Njihia,1999,M,,0,0
 10825762,Kibet Gilbert Ruto,1998,M,,0,0
-10825770,Lukoko Moses,1995,M,1722,20,0
+10825770,Lukoko Moses,1995,M,1755,20,0
 10825789,Maingi Mutisya,2002,M,,0,0
 10825797,Martin Ndeleve,1998,M,,0,0
 10825800,Noel Mwandoe,2000,M,,0,0
@@ -2597,7 +2597,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10826149,Misava Candy Lynns,2004,F,,0,0
 10826157,Kavesu Naomi Wambua,2003,F,,0,0
 10826165,Guchu Brenda Wanjiru,2003,F,,0,0
-10826173,Ndungu Alice Wambui,2004,F,,0,0
+10826173,Ndungu Alice Wambui,2004,F,1495,40,0
 10826181,Njoroge Sylvia Gitaro,2004,F,,0,0
 10826190,Wambui Trizzer,2003,F,,0,0
 10826203,Njeri Pinky,2003,F,,0,0
@@ -2605,7 +2605,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10826220,Nduruhu Nyambura Liza,2003,F,,0,0
 10826238,Katimoh Tracy Nasieku,2003,F,,0,0
 10826246,Njoroge Evelyne Wanjiru,2004,F,,0,0
-10826254,Flavius Hyacinth,2004,F,1621,40,0
+10826254,Flavius Hyacinth,2004,F,1575,20,0
 10826262,Mukuru Patience Wangeci,2003,F,,0,0
 10826270,Njuguna Michelle Wanjiru,2004,F,,0,0
 10826289,Waweru Bernadette Wangui,2004,F,,0,0
@@ -2636,7 +2636,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10826530,Kinyua Assuropta Ngende,2005,F,,0,0
 10826548,Valentine Vivian,2005,F,,0,0
 10826556,Wambalo Wong,1997,M,1486,20,0
-10826564,Mathenge Ian Ngatia,2002,M,1662,40,0
+10826564,Mathenge Ian Ngatia,2002,M,1663,40,0
 10826572,"Ochieng, Dennis Onyando",1984,M,1591,40,1
 10826580,Roberts Cynthia Tabitha,1991,F,,0,0
 10826599,Kothimbire Prajakta,2000,F,,0,0
@@ -2666,16 +2666,16 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10826831,Julius Kimaru Konyu,1999,M,,0,0
 10826840,Brian Kibet Kibogy,1999,M,,0,0
 10826858,Oyoko Ferdinand,1998,M,1759,40,1
-10826866,"Gathoni, Kayleen",2007,F,1468,40,0
-10826874,Githui Victor,2000,M,1746,20,0
+10826866,"Gathoni, Kayleen",2007,F,1438,40,0
+10826874,Githui Victor,2000,M,1748,20,0
 10826882,Kahara Leon,2001,M,,0,0
-10826890,Kamau Kelvin Ngigi,1997,M,1738,20,0
-10826904,Kigen Kennedy,1988,M,1728,40,0
-10826912,Magara Lewis,2001,M,,0,0
-10826920,Maina Chris,1998,M,1909,20,0
+10826890,Kamau Kelvin Ngigi,1997,M,1747,20,0
+10826904,Kigen Kennedy,1988,M,1754,20,0
+10826912,Magara Lewis,2001,M,1772,40,0
+10826920,Maina Chris,1998,M,1880,20,0
 10826939,Matei Veronicah,1999,F,1594,20,0
 10826947,Mpita Luiz,2001,M,,0,0
-10826955,Muli Raphael Muthenya,2003,M,1704,20,0
+10826955,Muli Raphael Muthenya,2003,M,1758,20,0
 10826963,Muthoni Moreen,2002,F,,0,0
 10826971,Okombo Dismas,1998,M,1764,40,1
 10826980,Omondi Ian,1999,M,,0,0
@@ -2689,9 +2689,9 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10827064,Gitonga David Kihara,1996,M,,0,0
 10827072,Wangari David Ndungu,1987,M,,0,0
 10827099,Zamir zayan,2007,M,1579,20,1
-10827102,Odhiambo Joel,2005,M,1716,40,0
+10827102,Odhiambo Joel,2005,M,1754,40,0
 10827110,Kabeere Jamilyn,2012,F,,0,0
-10827129,"Maashao, Genevieve",2010,F,1689,40,0
+10827129,"Maashao, Genevieve",2010,F,1673,40,0
 10827137,Korir Florida,2010,F,1518,40,1
 10827145,Ndanu lollita,2004,F,,0,0
 10827153,Eminza Abigael,2002,F,,0,0
@@ -2710,14 +2710,14 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10827285,Kestone Dennis,1999,M,1683,40,1
 10827293,Kasamba Stacie Miloyo,2002,F,,0,0
 10827307,Kennedy trevor,2000,M,1657,40,1
-10827315,Kyalo Cynthia Wayua,2000,F,1462,40,0
+10827315,Kyalo Cynthia Wayua,2000,F,,0,0
 10827323,Gitau Eric Ngechu,1997,M,1491,40,1
 10827331,Mumo Cynthia Mukami,1999,F,,0,0
 10827340,Kibon Emmanuel Kibet,2002,M,1574,40,1
 10827358,Kipngeno Rooney Rotich,2000,M,1745,40,1
 10827366,Mutinda Phyllis Malombe,2001,F,,0,0
 10827374,Kimotho Alex,2001,M,1736,40,0
-10827382,Wanyoike Collins Mburu,2002,M,1886,20,0
+10827382,Wanyoike Collins Mburu,2002,M,1898,20,0
 10827390,Mutinda Julius,1999,M,1528,40,1
 10827404,Njiri Ian Macharia,2001,M,1431,40,1
 10827412,Kamau Clement,2000,M,1615,40,1
@@ -2726,18 +2726,18 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10827447,Kiplimo Joyline,2002,F,,0,0
 10827455,Cherotich Brenda,2001,F,,0,0
 10827463,Wambugu Rosejanet,2001,F,,0,0
-10827471,Cherono Mercy,2000,F,1660,20,0
+10827471,Cherono Mercy,2000,F,1660,20,1
 10827480,Mulama Whitney,1999,F,,0,0
 10827498,Mwirigi Kinya,1997,F,,0,0
 10827501,Nafula Stacy,2002,F,,0,0
 10827510,Omar latifah,1999,F,,0,0
 10827528,Sang Olive,1997,F,,0,0
-10827536,Simiyu Naliaka Vanessa,2000,F,1543,20,0
+10827536,Simiyu Naliaka Vanessa,2000,F,1530,20,0
 10827544,Aberi Sarah Sarange,2000,F,,0,0
 10827552,Atem Thomas,1998,M,1585,40,1
 10827560,Bosire Innocent,2001,M,1664,40,1
 10827579,Change Dennis,1997,M,,0,0
-10827587,Cheruiyot Elly,2002,M,1773,20,0
+10827587,Cheruiyot Elly,2002,M,1818,20,0
 10827595,Gathumbi James Mutugi,1989,M,,0,0
 10827609,Kiango Moses Nyangoka,2000,M,,0,0
 10827617,Saitemu Lechuta,2003,M,1749,40,1
@@ -2756,9 +2756,9 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10827749,"Ashraf, Ahmad",1998,M,,0,0
 10827757,Kamukwa Anthony,2002,M,1669,40,1
 10827765,Wangari Ben Mukundi,1997,M,,0,0
-10827773,Odero Francis,1997,M,1551,40,0
+10827773,Odero Francis,1997,M,1540,40,0
 10827781,Gichohi Alex,1999,M,,0,0
-10827790,Kabechu Dennis,2000,M,1417,20,0
+10827790,Kabechu Dennis,2000,M,1423,20,0
 10827803,Githinji Kennedy,1998,M,,0,0
 10827811,"Kiggs, Michael",1998,M,1592,20,0
 10827820,Morara Peter,2002,M,1570,40,0
@@ -2767,17 +2767,17 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10827854,Mwangi Paul,2001,M,1537,40,1
 10827862,Njau Martin,2001,M,1808,20,0
 10827870,Njogu Sam,1999,M,1636,40,1
-10827889,Okemwa Eugene,2000,M,1658,20,0
+10827889,Okemwa Eugene,2000,M,1677,20,0
 10827897,Garo Rheinhard Isabwa,2001,M,,0,0
 10827900,Rupani Rishan,2011,M,,0,0
 10827919,Rono Nicolas,1999,M,,0,0
-10827927,Murage Samuel,1998,M,1627,20,0
+10827927,Murage Samuel,1998,M,1656,20,0
 10827935,Ojunge Edwin Ojowi,1994,M,1659,40,0
 10827943,Kamoni Elsie Wambui,2014,F,,0,0
 10827951,Nasher Omar Said,1981,M,,0,0
 10827960,Wamuyu Victoria Gachoki,1999,F,,0,0
-10827978,Mwangi Prudence,1998,F,1551,40,1
-10827986,Arianne Hera Ngani,2011,F,1651,40,0
+10827978,Mwangi Prudence,1998,F,1470,40,0
+10827986,Arianne Hera Ngani,2011,F,1738,40,0
 10827994,Gichoya Michelle,2007,F,1437,40,1
 10828001,Khasenye Georgina,2001,F,,0,0
 10828010,Asacha Abigael,2002,F,,0,0
@@ -2789,7 +2789,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10828079,Waiganjo Cyrus Gathura,1998,M,1701,20,1
 10828087,Okumu Allan,1991,M,1509,40,1
 10828095,Otieno Zedekiah,1994,M,,0,0
-10828109,Aigbedion Nosakhare Jeremiah,1994,M,1762,40,1
+10828109,Aigbedion Nosakhare Jeremiah,1994,M,1860,40,0
 10828117,Mwangi Alex,1997,M,,0,0
 10828125,Mwaneki Samuel,2001,M,,0,0
 10828133,Gitonga Shadrack,1992,M,,0,0
@@ -2817,7 +2817,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10828354,Anthony John Ligayi,1977,M,,0,0
 10828362,"Olang, Collins Ogutu",1977,M,,0,0
 10828370,Kaberi Kelvin Nganga,2002,M,,0,0
-10828389,Hawi Jewel,2012,F,1428,40,0
+10828389,Hawi Jewel,2012,F,1408,40,0
 10828397,Suraj Shah,1990,M,,0,0
 10828400,Patel Nandani Rakeshkumar,2008,M,,0,0
 10828419,"Ali, Adill",1996,M,,0,0
@@ -2837,7 +2837,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10828559,Ogola Felix Ochieng,1993,M,1727,40,0
 10828567,Okeyo TyShane,2011,M,,0,0
 10828575,Otieno Brandon,2000,M,1697,40,0
-10828583,Shikuku Clinton,1999,M,1766,20,0
+10828583,Shikuku Clinton,1999,M,1712,20,0
 10828591,Brahmkshatriya Jyot Krupesh,2008,F,,0,0
 10828605,Hawi Ombwa Emmanuel,1998,M,,0,0
 10828613,Omondi Mark,2001,M,,0,0
@@ -2860,9 +2860,9 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10828788,Mwaagi Alex,2002,M,,0,0
 10828796,Mbuvi Onesmus,1997,M,,0,0
 10828800,Waigwa Nicholas,1992,M,,0,0
-10828818,Awuor Concillia Ndegwa,1995,F,1611,20,0
+10828818,Awuor Concillia Ndegwa,1995,F,1616,20,0
 10828826,Kadzo Husna,2001,F,,0,0
-10828834,Ngeny Cynthia Chebet,2000,F,1509,40,0
+10828834,Ngeny Cynthia Chebet,2000,F,1466,40,0
 10828842,Swabra Hussein,2001,F,,0,0
 10828850,Thiga Mercy,2002,F,1492,40,0
 10828869,Wamuyu Macharia,2002,F,,0,0
@@ -2888,10 +2888,10 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10829067,Shikanga Marsellah Lavine,2001,F,,0,0
 10829075,Tehseen Omar,1997,F,,0,0
 10829083,Mwema Mary,1999,F,,0,0
-10829091,Kabena Grace,2001,F,,0,0
+10829091,Kabena Grace,2001,F,1457,40,0
 10829105,Shilako Esau,1968,M,,0,0
 10829113,Obae Isaac Lewis,2000,M,,0,0
-10829121,Atego Elphace,1986,M,1546,40,0
+10829121,Atego Elphace,1986,M,1501,40,0
 10829130,Opata Duncan,1996,M,,0,0
 10829148,Mwangangi Felix,2001,M,,0,0
 10829156,Abdi Mohammed,1987,M,,0,0
@@ -2911,7 +2911,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10829296,Mulwa Augustine Willie,1991,M,,0,0
 10829300,Bibiu William,1990,M,,0,0
 10829318,Chellanga Evans Kiprono,1995,M,,0,0
-10829326,Chitundu Limbikani,2000,M,1904,20,0
+10829326,Chitundu Limbikani,2000,M,1894,20,0
 10829334,Eric John Kamau Joseph,2000,M,,0,0
 10829342,Freeman White,1981,M,,0,0
 10829350,Gaseema Nardini,1995,M,,0,0
@@ -2928,7 +2928,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10829474,Mutuma Kinoti,2004,M,1776,20,1
 10829482,Nguatha Cyrus Muchiri,2001,M,,0,0
 10829490,Okiror Ernest,2002,M,,0,0
-10829504,Ombiro Clifford,1996,M,1655,20,0
+10829504,Ombiro Clifford,1996,M,1701,20,0
 10829512,Wagura Joseph,2000,M,,0,0
 10829520,Wakibia Chege,1996,M,,0,0
 10829539,Nderitu Alvin,2008,M,,0,0
@@ -3003,7 +3003,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10830227,Brianah Achieng Katono,2007,F,,0,0
 10830235,Elly Asige Mbuya,2007,M,,0,0
 10830243,Elsie Kevin Adhiambo,2012,F,,0,0
-10830251,Gitonga Shadrack Muteru,2005,M,1650,20,1
+10830251,Gitonga Shadrack Muteru,2005,M,1674,20,0
 10830260,Ian Paul Gakaria,2004,M,,0,0
 10830278,John Chege Karanja,2003,M,,0,0
 10830286,Kephas Ndegwa Mwangi,1994,M,,0,0
@@ -3039,7 +3039,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10830588,Kisero Cliff,1997,M,,0,0
 10830596,Karani Martin,1975,M,,0,0
 10830600,"Ismael, Joy",2002,F,,0,0
-10830618,Claude Peter,2000,M,1778,20,0
+10830618,Claude Peter,2000,M,1791,20,0
 10830626,Odhiambo Barret,2000,M,1590,40,1
 10830634,Joe Cy,1998,M,,0,0
 10830642,Imran Abdella,2006,M,1656,40,1
@@ -3051,7 +3051,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10830707,Kimani Gichuru,1995,M,1610,20,0
 10830715,Kimondo Brian,2001,M,1755,20,0
 10830723,Muiruri Caleb,2002,M,,0,0
-10830731,Muita Muhia Kabubi,1994,M,1615,20,1
+10830731,Muita Muhia Kabubi,1994,M,1611,20,0
 10830740,Mutheu Yasmin,2004,F,1454,40,0
 10830758,Mutugi Teddy,2010,M,1514,40,0
 10830766,Mututi Tim,1985,M,1472,40,1
@@ -3076,14 +3076,14 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10830952,Opon Nicodemus,1999,M,1642,40,1
 10830960,Poloh Nick,1989,M,,0,0
 10830979,Muua Sammy,1998,M,,0,0
-10830987,Chvoro Viacheslav,1978,M,1833,20,0
+10830987,Chvoro Viacheslav,1978,M,1851,20,0
 10830995,Nyamwanda William,1998,M,1483,40,1
 10831002,Kirungie Winston,1995,M,1482,40,1
 10831010,Ibrahim Zena,2008,F,1576,40,0
-10831029,Manyeki Nathaniel,2015,M,1977,40,0
+10831029,Manyeki Nathaniel,2015,M,2094,40,0
 10831037,Namuseyi Raymond,2014,M,,0,0
-10831045,Kaburo Winnie,2014,F,1740,40,0
-10831053,Kuka Riziki,2012,F,1581,40,0
+10831045,Kaburo Winnie,2014,F,1723,40,0
+10831053,Kuka Riziki,2012,F,1564,40,0
 10831061,Lenjo Harald,2012,M,,0,0
 10831070,Anusu Timothy Cerrulo,2008,M,1636,40,0
 10831088,Marube Newton,2007,M,,0,0
@@ -3109,7 +3109,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10831282,"Kingi, Harrison Hare",1998,M,,0,0
 10831290,"Ombok, Job Cornel",1995,M,,0,0
 10831304,"Kabykenov, Dias",1999,M,,0,0
-10831312,"Ngugi, Clinton",2001,M,1845,20,0
+10831312,"Ngugi, Clinton",2001,M,1859,20,0
 10831320,"Onkeo, Ryan",2012,M,1447,40,0
 10831339,"Peru, Robert",1989,M,,0,0
 10831347,"Mulaba, Austine",2006,M,1438,40,1
@@ -3131,14 +3131,14 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10831509,Obonyo Abigail,2012,F,1676,40,0
 10831517,Chazima Terence Shaka,2010,M,1558,40,0
 10831525,Kamoni Elvis Githae,2009,M,1492,40,0
-10831533,Kuka Kyle,2010,M,1980,40,0
+10831533,Kuka Kyle,2010,M,1956,40,0
 10831541,Baraka Morris,2015,M,,0,0
 10831550,Nderitu Douglas Munga,2009,M,,0,0
 10831568,Nderitu Samantha Wanjiku,2011,F,,0,0
 10831576,Njihia Judah Mwaniki,2014,M,,0,0
 10831584,Njihia Jayden Njoroge,2014,M,,0,0
 10831592,Mwangi Mathew,2013,M,,0,0
-10831606,Telo Ariela,2017,F,,0,0
+10831606,Telo Ariela,2017,F,1416,40,0
 10831614,Kags Harry,2012,M,,0,0
 10831622,Karanja Amos,1998,M,1633,40,1
 10831630,Naitore Julie,2000,F,,0,0
@@ -3151,14 +3151,14 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10831703,"Muchangi, Paddy Murithi",2003,M,1571,40,1
 10831711,Peter Wasike,2000,M,,0,0
 10831720,Aditi Amar Pandey,2009,F,1496,40,1
-10831738,Amos Ochieng,1998,M,1779,20,0
+10831738,Amos Ochieng,1998,M,1770,20,0
 10831746,Nyaga Mary Wangari,2007,F,,0,0
 10831754,"Khot, Ajak David",1991,M,1777,40,0
 10831762,Arani Benard,2001,M,,0,0
 10831770,Atebe Frank,1988,M,,0,0
 10831789,Gachau Sydney,2002,M,,0,0
 10831797,Giel David Chol,1995,M,,0,0
-10831800,Kamau Vincent Muhia,2000,M,1675,40,0
+10831800,Kamau Vincent Muhia,2000,M,1796,20,0
 10831819,Kimonge Darren,2002,M,,0,0
 10831827,Kiprotich Brian,1998,M,,0,0
 10831835,Macharia Clement,1996,M,,0,0
@@ -3169,10 +3169,10 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10831886,Njeri Luciah Wambui,2001,F,,0,0
 10831894,Wachari Charles,1998,M,,0,0
 10831908,Wafula Peter,2001,M,,0,0
-10831916,Wangui Amos,2000,M,1658,40,0
+10831916,Wangui Amos,2000,M,1631,20,0
 10831924,Shah Kaylen Vishal,2013,F,,0,0
 10831932,Kahihu Samuel,1998,M,,0,0
-10831940,Karani Ezekiel,2001,M,1970,20,0
+10831940,Karani Ezekiel,2001,M,1994,20,0
 10831959,Kibuthu Stephen,2003,M,,0,0
 10831967,Kingori Edwin,2002,M,,0,0
 10831975,Kinyanjui Eugene,2003,M,,0,0
@@ -3183,7 +3183,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10832025,Oduor Ferdinand,1997,M,1697,40,1
 10832033,Ogwoka Fredrick,1994,M,,0,0
 10832041,Sarran Mahonye Otieno,2002,F,1422,40,1
-10832050,"Stefan, Vit",1986,M,1487,40,0
+10832050,"Stefan, Vit",1986,M,1487,40,1
 10832068,Thuo Joseph,2001,M,,0,0
 10832076,Mundia Allan Muraguri,2001,M,,0,0
 10832084,Maina Charles-Wesley,2006,M,,0,0
@@ -3191,7 +3191,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10832106,Chepkirui Joy,2001,F,,0,0
 10832114,Mwangi Eunice,2000,F,,0,0
 10832122,Jepngetich Mercy,2001,F,,0,0
-10832130,Korir Tracy,2003,F,1555,20,0
+10832130,Korir Tracy,2003,F,1520,20,0
 10832149,Muhanji Tsisika,2001,F,1531,40,0
 10832157,Wangari Caroline,1994,F,,0,0
 10832165,Wanganga Brian,1999,M,,0,0
@@ -3212,10 +3212,10 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10832319,Mwangi Mike Njoroge,2001,M,1751,20,1
 10832327,"Madrigal, Newton",1997,M,,0,0
 10832335,Nganyi Gershon,1985,M,,0,0
-10832343,Nyamiaka Haden,2003,M,1792,20,0
+10832343,Nyamiaka Haden,2003,M,1803,20,0
 10832351,Ogata Raphael,2001,M,1623,40,1
 10832360,Oluoch Elvis,1998,M,,0,0
-10832378,Osundwa Ihabi,2009,M,1694,40,0
+10832378,Osundwa Ihabi,2009,M,1715,40,0
 10832386,Osundwa Luyali,2012,M,,0,0
 10832394,Kabui Stephen,1996,M,,0,0
 10832408,Thomas George,1990,M,,0,0
@@ -3247,19 +3247,19 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10832661,Harriet Jessy,2003,F,,0,0
 10832670,Mido Shirleen,2003,F,,0,0
 10832688,Fuqrudin Hassan,2000,M,,0,0
-10832696,Nhial Jeremiah Machar,1997,M,1779,20,0
+10832696,Nhial Jeremiah Machar,1997,M,1740,20,0
 10832700,Likhaya Nelson,2001,M,1708,40,0
-10832718,Oddiaga Nigel,2000,M,1568,20,0
+10832718,Oddiaga Nigel,2000,M,1539,20,0
 10832726,"Sardana, Nandini",2012,F,,0,0
 10832734,Mwendwa Fredrick,2002,M,1830,40,0
 10832742,Muthoni Ruth,1999,F,,0,0
-10832750,Stephen Richard,2001,M,1618,20,0
+10832750,Stephen Richard,2001,M,1611,20,0
 10832769,Abwao Ivy Fatuma,2001,F,,0,0
 10832777,Ayub Abdi,2000,M,,0,0
 10832785,Mutuku Isaac,1999,M,,0,0
 10832793,Oscar Justin,2002,M,,0,0
 10832807,Otieno Polycarp,1997,M,,0,0
-10832815,Ochieng Calvince,2001,M,1500,40,1
+10832815,Ochieng Calvince,2001,M,1504,20,0
 10832823,Kayamba Freedom Methuselah,1997,M,,0,0
 10832831,Oguta Rodgers,2003,M,,0,0
 10832840,Wekesa Ephraim,1998,M,,0,0
@@ -3271,7 +3271,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10832904,"Shavadia, Delina",2012,F,,0,0
 10832912,"Mehta, Lakshi",2011,F,,0,0
 10832920,"Njoroge, James Kibinda",1995,M,,0,0
-10832939,McKenzie Chanel,2011,F,1671,40,0
+10832939,McKenzie Chanel,2011,F,1667,40,0
 10832947,Opere Brandon,2001,M,,0,0
 10832955,Maina Dalton,1999,M,,0,0
 10832963,Miano Daniel,1982,M,,0,0
@@ -3283,8 +3283,8 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10833021,Kithinji Ismael,2003,M,,0,0
 10833030,Mwangi Kristopher,2011,M,,0,0
 10833048,Kubende Larry,1995,M,,0,0
-10833056,Mwanza Leonard,1999,M,1718,40,0
-10833064,Philip Marcellinus,2004,M,1638,20,0
+10833056,Mwanza Leonard,1999,M,1727,20,0
+10833064,Philip Marcellinus,2004,M,1630,20,0
 10833072,Daniel Moses,2000,M,,0,0
 10833080,Mudagare Bright,1998,M,,0,0
 10833099,Mukungu Timothy,1988,M,,0,0
@@ -3292,7 +3292,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10833110,Mwendwa Sammy,1995,M,,0,0
 10833129,Wanjohi Collins,1997,M,,0,0
 10833137,Oketch Nebert,2001,M,1411,40,1
-10833145,Mwangi Judy,2002,F,1475,40,0
+10833145,Mwangi Judy,2002,F,1503,40,0
 10833153,Maina Boas,1997,M,,0,0
 10833161,Garang Jok Paul,1990,M,1692,40,1
 10833170,Gitonga Reuben,1996,M,1545,40,1
@@ -3301,18 +3301,18 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10833200,Okelo Joshua Prince,2005,M,1461,40,1
 10833218,Lila Lemayian,2003,M,1463,40,1
 10833226,Ng,2002,M,1456,40,1
-10833234,Kipruto Caleb,1999,M,1526,40,1
+10833234,Kipruto Caleb,1999,M,1487,40,0
 10833242,Otieno Felix Mboya,2000,M,,0,0
 10833250,Njuguna Wanjeri,2003,M,1673,40,1
 10833269,Allawi Rawlings,2005,M,,0,0
 10833277,Shuaib Ishmael,1996,M,1548,40,1
 10833285,Tawab Elsaied,2007,M,,0,0
 10833293,Sinha Prisha,2008,F,,0,0
-10833307,Shukri Shakirah,2011,F,1759,40,0
+10833307,Shukri Shakirah,2011,F,1769,40,0
 10833315,Kabiru Joseph,1991,M,1655,40,1
 10833323,"Gala, Jaini Bhupen",2014,F,,0,0
-10833331,Mugisha Jean- Christophe,2014,M,1590,40,0
-10833340,Marc-Antoine Ishimwe Ndagijimana,2016,M,1514,40,0
+10833331,Mugisha Jean- Christophe,2014,M,1581,40,0
+10833340,Marc-Antoine Ishimwe Ndagijimana,2016,M,1475,40,0
 10833358,Yashmith Ram Chaikam,2014,M,2106,40,0
 10833366,Shiv Praveen Chauhan,2009,M,,0,0
 10833374,Shiven Praveen Chauhan,2009,M,,0,0
@@ -3338,9 +3338,9 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10833579,Vivian Lucy Wambugu,1999,F,,0,0
 10833587,Wangu Macharia,2000,F,,0,0
 10833595,Kerir Majout,1992,M,1721,40,1
-10833609,Shannon Bulimo,2001,F,1587,20,0
+10833609,Shannon Bulimo,2001,F,1586,20,0
 10833617,Nyaga Kelvin,1999,M,,0,0
-10833625,Mwega Nkanda,2001,M,1873,20,0
+10833625,Mwega Nkanda,2001,M,1888,20,0
 10833633,Merolyn Achieng,2001,F,,0,0
 10833641,Michael Njonjo,1998,M,,0,0
 10833650,Emmanuel Riri,2002,M,1535,40,1
@@ -3352,7 +3352,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10833714,Deng Ajak,1992,M,,0,0
 10833722,odhiambo Joshua,2001,M,,0,0
 10833730,Maina Alfred Mwangi,1999,M,,0,0
-10833749,Kirema Bridget Kagwiria,2000,F,1428,40,0
+10833749,Kirema Bridget Kagwiria,2000,F,1402,40,0
 10833757,Karendi Anne,1999,F,,0,0
 10833765,Tapiwa Chimbwanda,1997,M,1783,40,1
 10833773,Tapiwananshe Miambo,1997,M,,0,0
@@ -3365,10 +3365,10 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10833846,Ndirangu Peter Ndegwa,1988,M,1635,40,1
 10833854,Chege John Kariuki,1968,M,,0,0
 10833862,Bunyasi Jamie,2001,M,,0,0
-10833870,Omweri Dylus,2002,M,1640,40,0
+10833870,Omweri Dylus,2002,M,1820,20,0
 10833889,Wanjiru Ruth,2002,F,,0,0
-10833897,Kosgei Catherine Jebet,2002,F,1573,20,0
-10833900,Sang Blessing Cherono,2002,F,1446,40,0
+10833897,Kosgei Catherine Jebet,2002,F,1586,20,0
+10833900,Sang Blessing Cherono,2002,F,1426,40,0
 10833919,Ng,2001,M,,0,0
 10833927,Owuor Sheila Akinyi,1999,F,,0,0
 10833935,Mukiri Winnie,1994,F,,0,0
@@ -3384,7 +3384,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10834036,Kariuki Michek,2003,M,,0,0
 10834044,Kiragu paul,1986,M,,0,0
 10834052,Kuria Francis,1995,M,,0,0
-10834060,Kyalo Peter,2004,M,1614,20,0
+10834060,Kyalo Peter,2004,M,1620,20,0
 10834079,Peter Adams,1993,M,,0,0
 10834087,Weru Ann,1982,F,,0,0
 10834095,Chepoghisho Mercy,1998,F,,0,0
@@ -3396,7 +3396,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10834150,Rugutt Gilbert,1980,M,,0,0
 10834168,Barasa Kelvin,1987,M,,0,0
 10834176,Kimani Kenneth,1992,M,,0,0
-10834184,Levi Joshua,2002,M,1546,40,0
+10834184,Levi Joshua,2002,M,1533,20,0
 10834192,Mugure Grace,1999,M,,0,0
 10834206,Mwaura Brian,2000,M,,0,0
 10834214,Ngina Teresia,1996,F,,0,0
@@ -3408,13 +3408,13 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10834273,Kamanda Ryan,2008,M,1553,40,0
 10834281,Ngala Sean,2010,M,,0,0
 10834290,Ssuna Martin,2009,M,,0,0
-10834303,Githiga John,2000,M,1688,40,0
+10834303,Githiga John,2000,M,1688,40,1
 10834311,Ithagi Kelvin,1998,M,1705,40,1
-10834320,Kinyanjui Martin,2000,M,1900,40,1
+10834320,Kinyanjui Martin,2000,M,1911,40,0
 10834338,Maina Nicholas,1993,M,,0,0
 10834346,Mburunga Solomon,1981,M,,0,0
 10834354,Moraa Faith,2002,F,,0,0
-10834362,Ngugi Francis,2001,M,1887,40,0
+10834362,Ngugi Francis,2001,M,1966,20,0
 10834370,Seint Naomi,2001,F,,0,0
 10834389,Wamaitha Rita,2004,F,,0,0
 10834397,Cherop Stella,1996,F,,0,0
@@ -3442,32 +3442,32 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10834613,Wendoh Brianna Brandy,2012,F,1446,40,0
 10834621,Mwaniki Edward,1983,M,,0,0
 10834630,Bifwoli Gregory,2009,M,,0,0
-10834648,Rachier Ivy,1998,F,1606,40,0
-10834656,Jesse Fabian,2010,M,1691,40,0
+10834648,Rachier Ivy,1998,F,1582,20,0
+10834656,Jesse Fabian,2010,M,1681,40,0
 10834664,Onyango Jorim,1993,M,,0,0
-10834672,Ochieng Kennedy,2011,M,1704,40,0
+10834672,Ochieng Kennedy,2011,M,1718,40,0
 10834680,Onyango Linet,1997,F,,0,0
 10834699,Ouisa Marvin,2011,M,,0,0
 10834702,Aduma Melivin,2011,M,1468,40,0
 10834710,Ochieng Sarah Akinyi,2005,F,,0,0
-10834729,Skylar Amor,2013,F,1542,40,0
+10834729,Skylar Amor,2013,F,1547,40,0
 10834737,Owiti Daniel Oluoch,1995,M,,0,0
-10834745,Maoga Trevor,2011,M,1619,40,0
+10834745,Maoga Trevor,2011,M,1610,40,0
 10834753,Otieno Victor,1995,M,1628,40,0
 10834761,Onchangwa Ian,2002,M,1583,40,1
 10834770,Muita Stanley,2001,M,,0,0
 10834788,Ihediohanma Nancy,2000,F,,0,0
 10834796,Karama Assyah,2005,F,,0,0
 10834800,Mekubo Peter Ndemo,1996,M,,0,0
-10834818,Wasonga Floyd,2013,M,1576,40,0
+10834818,Wasonga Floyd,2013,M,1621,40,0
 10834826,Kagwe Harald,2012,M,1539,40,1
 10834834,Tindi Victor,2009,M,1510,40,0
-10834842,Wamaitha Rania,2013,F,,0,0
+10834842,Wamaitha Rania,2013,F,1432,40,0
 10834850,Makanga Annabel,2013,F,1618,40,0
 10834869,Muriithi Michael,2015,M,,0,0
 10834877,Muthoni Gabriela,2014,F,,0,0
 10834885,Mbithe Mercedes,2018,M,,0,0
-10834893,Mucigi Samuel Kamau,1996,M,1632,40,0
+10834893,Mucigi Samuel Kamau,1996,M,1592,40,0
 10834907,Moenga Adrian Kingsley,2012,M,1625,40,0
 10834915,Abubakar suleiman,1996,M,,0,0
 10834923,Merceline Anjejo,1999,F,,0,0
@@ -3483,10 +3483,10 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10835024,Njuguna Peter Muigai,2001,M,1579,40,1
 10835032,Njuguna Joseph,2001,M,1648,40,1
 10835040,Mugambi Marithi,2001,M,,0,0
-10835059,David Shammah,2003,M,1693,20,0
+10835059,David Shammah,2003,M,1724,20,0
 10835067,Maganya Oliver,1989,M,,0,0
 10835075,Kimani Austin,2013,M,,0,0
-10835083,Wanjiru Chrisphinus,2004,M,1899,20,0
+10835083,Wanjiru Chrisphinus,2004,M,1930,20,0
 10835091,Mwazongaa Erick,1993,M,,0,0
 10835105,Too Isaac Asaka,2014,M,,0,0
 10835113,Nganga David,2003,M,1666,40,0
@@ -3521,7 +3521,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10835407,Malesi Jude,1998,M,,0,0
 10835415,Mukua Victor,2000,M,,0,0
 10835423,Mahud Alex,2001,M,,0,0
-10835431,Chebet Staisy,2012,F,1490,40,0
+10835431,Chebet Staisy,2012,F,1492,40,0
 10835440,Imani Laura Cherop,2009,F,,0,0
 10835458,Kadenge Leroy Ethan,2010,M,,0,0
 10835466,Kedogo Reyna Collins,2007,M,,0,0
@@ -3531,7 +3531,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10835504,Okusimba Jayden,2012,M,1533,40,1
 10835512,Oyoo Nanette,2011,F,,0,0
 10835520,Kinyua Peter,1995,M,,0,0
-10835539,Waichinga Dennis,2012,M,1560,40,0
+10835539,Waichinga Dennis,2012,M,1527,40,0
 10835547,Weyula Max,1994,M,,0,0
 10835555,Mubi Hillary,2009,M,1482,40,0
 10835563,Karanja Peter,1983,M,,0,0
@@ -3557,7 +3557,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10835768,Preshy Michelle,2008,F,,0,0
 10835776,Mburu Joseph,1996,M,,0,0
 10835784,Omunga Ian,2000,M,,0,0
-10835792,Mwenda Dennis,2002,M,1775,40,1
+10835792,Mwenda Dennis,2002,M,1751,40,0
 10835806,Cherop Kabong Mereng,2014,F,,0,0
 10835814,Victor Mose,1998,M,,0,0
 10835822,"Gichana, Keyshawn Elmer",2013,M,1588,40,0
@@ -3579,7 +3579,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10835989,Njunge James,1994,M,,0,0
 10835997,Svindler James,1989,M,,0,0
 10836004,Phosphate Juma,2004,M,,0,0
-10836012,Mugambi Christian Mwamba,2012,M,1822,40,0
+10836012,Mugambi Christian Mwamba,2012,M,1868,40,0
 10836020,Maranga Harriet Moraa,2000,F,,0,0
 10836039,Ivan Kiprono Yegoh,2002,M,,0,0
 10836047,Felix Mburu,2000,M,,0,0
@@ -3636,15 +3636,15 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10836551,Virani Hamzah Hanif,2010,M,,0,0
 10836560,Oluchiri Jadarudo Achieng,2015,F,,0,0
 10836578,Pandit Jayveer Remy,2010,M,,0,0
-10836586,Oluchiri Jeshurun Inyangala,2012,M,1695,40,0
+10836586,Oluchiri Jeshurun Inyangala,2012,M,1664,40,0
 10836594,Karanja Leo Jayden,2012,M,,0,0
 10836608,Karanja Rodney Marley Kuria,2015,M,,0,0
 10836616,Kinyua Nathan Muitta,2013,M,,0,0
-10836624,Mbogo Melanie Wawira,2014,F,1438,40,0
+10836624,Mbogo Melanie Wawira,2014,F,1418,40,0
 10836632,Mugo Sean Mugi,2008,M,1614,40,0
 10836640,Mugo Victoria Nyawira,2016,F,,0,0
 10836659,Mugambi Nathan Baraka,2015,M,1464,40,0
-10836667,Onyango Shirlyn Gathoni,2012,F,1736,40,0
+10836667,Onyango Shirlyn Gathoni,2012,F,1683,40,0
 10836675,Owino Lance Nestor,2011,M,,0,0
 10836683,Patnaik Samarth,2015,M,,0,0
 10836691,Rajput Divy Rajdeep,2009,M,,0,0
@@ -3660,7 +3660,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10836799,Ndambia Kevin,2003,M,,0,0
 10836802,Awelda Steve Harry,2008,M,,0,0
 10836810,Maiyo Daniel Kemboi,1994,M,,0,0
-10836829,Kendi Ella Adana,2014,F,,0,0
+10836829,Kendi Ella Adana,2014,F,1478,40,0
 10836837,Sindani Evans,2005,M,,0,0
 10836845,Kamau David,2006,M,,0,0
 10836853,Kariuki Jamie Mirugi,2012,M,,0,0
@@ -3675,10 +3675,10 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10836942,Kimachia Brian Wang,1999,M,,0,0
 10836950,Njenga Peter Mwangi,1970,M,,0,0
 10836969,Okinyi Elisha,1998,M,,0,0
-10836977,Apondi Ashley,2002,F,1510,40,1
-10836985,Curtis Eko,2000,M,,0,0
+10836977,Apondi Ashley,2002,F,1586,40,0
+10836985,Curtis Eko,2000,M,1659,40,0
 10836993,Mbithe Blessing,2003,F,,0,0
-10837000,Murage James,2002,M,1854,40,0
+10837000,Murage James,2002,M,1920,20,0
 10837019,Nyakundi Mellan,2015,F,,0,0
 10837027,Ndunge Keyshia,2009,F,,0,0
 10837035,Njiru Kyle,2012,M,,0,0
@@ -3694,7 +3694,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10837132,Nui Terrence,2007,M,,0,0
 10837140,Njoga Brayden Ngugi,2008,M,,0,0
 10837159,Gikaria Andrew,2004,M,,0,0
-10837167,Odhiambo Melissa Merab,2004,F,,0,0
+10837167,Odhiambo Melissa Merab,2004,F,1438,40,0
 10837175,Abakalwa Trevin Okwemba,2002,M,,0,0
 10837183,Nganga Peter Chege,2005,M,,0,0
 10837191,Endage Bravine,2002,M,,0,0
@@ -3736,22 +3736,22 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10837558,Wakoli Paul,2001,M,,0,0
 10837566,Boen Philip,2000,M,,0,0
 10837574,Sabsabi Crommy,2002,M,,0,0
-10837582,Mwanga Makokha,2001,M,1580,40,0
+10837582,Mwanga Makokha,2001,M,1460,20,0
 10837590,Waruguru Joy,2011,F,,0,0
 10837604,Kanyi Jasmine,2014,F,,0,0
 10837612,Gitau Allan Wathome,2010,M,,0,0
 10837620,Gitau Mellanie Wanja,2013,F,,0,0
-10837639,Gacheru Francis Ndiritu,2013,M,1498,40,0
+10837639,Gacheru Francis Ndiritu,2013,M,1525,40,0
 10837647,Muriuki Ian,1996,M,1549,40,1
 10837655,Wanjiku Cynthia,1993,F,,0,0
 10837663,Nyakundi Walter,1991,M,,0,0
 10837671,Malusi Mulatya,2000,M,,0,0
 10837680,Simiyu Caleb Mungai,2002,M,,0,0
-10837698,Kabbis Roby,2004,M,1709,20,0
+10837698,Kabbis Roby,2004,M,1705,20,0
 10837701,Mutheu Yassin,2004,F,,0,0
 10837710,Oriaro Gerald,2004,M,,0,0
 10837728,Muritu Nicholus Kagwandia,2004,M,1488,40,1
-10837736,Kangwana Hosni,2003,M,1873,20,0
+10837736,Kangwana Hosni,2003,M,1876,20,0
 10837752,Yaya Brian,1998,M,1527,40,1
 10837760,Orieko Cedric,2006,M,1512,40,0
 10837779,Wichenje Titus Jumba,2002,M,,0,0
@@ -3788,7 +3788,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10838082,Muturi Medwin Morara,2012,M,,0,0
 10838090,Ruwa Jesse Rensen,2012,M,,0,0
 10838104,Mokua Jayden Wrenon,2014,M,1416,40,1
-10838112,Miriti Angela Kendi,2013,F,1457,40,0
+10838112,Miriti Angela Kendi,2013,F,1460,40,0
 10838120,Wilson Lochlqn Arham,2007,M,,0,0
 10838139,Jabali Martin Murathime,2018,M,,0,0
 10838147,Omondi Kyle Aswa,2017,M,1563,40,0
@@ -3808,7 +3808,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10838287,Gachenia Davis Njoroge,2010,M,1557,40,1
 10838295,Gitahi Mathenge Maribei,2004,M,,0,0
 10838309,Kariuki Nolan,2015,M,,0,0
-10838317,Lewatachum Levin Sadiki,2003,M,1516,40,0
+10838317,Lewatachum Levin Sadiki,2003,M,1485,40,0
 10838325,Macharia Jaden,2016,M,,0,0
 10838333,Dorah Makena,2011,F,,0,0
 10838341,Mashru Jay Rajesh,2013,M,,0,0
@@ -3822,7 +3822,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10838422,Silim Hussein,2017,M,1562,40,0
 10838430,Terry Jonah,2007,M,,0,0
 10838449,Matheka Jeremy,2012,M,1403,40,0
-10838457,Muthumbi Richard,2011,M,1655,40,0
+10838457,Muthumbi Richard,2011,M,1666,40,0
 10838465,Wangechi Elsie,2012,F,,0,0
 10838473,Munywoki Durwin,2012,M,,0,0
 10838481,Kigaya Jasmine,2012,F,,0,0
@@ -3832,7 +3832,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10838520,Shah Mahi Saagar,2012,M,,0,0
 10838538,Oula Roman Bridge,2012,M,,0,0
 10838546,Ndua Nathaniel,2012,M,1429,40,0
-10838554,Warimwe David James,2011,M,1756,40,0
+10838554,Warimwe David James,2011,M,1862,40,0
 10838562,Ross Eddie,2011,M,,0,0
 10838570,Njoki Valma,2011,F,1406,40,1
 10838589,Kenan Jamie,2011,M,1574,40,0
@@ -3866,7 +3866,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10838864,Shabaan Sarah Nimmo,2012,F,,0,0
 10838872,Muses Harith Mohammed,2012,M,,0,0
 10838880,Pandya Avyana,2012,F,1582,40,0
-10838899,Magor Marcarius Onyango,2011,M,1650,40,0
+10838899,Magor Marcarius Onyango,2011,M,1687,40,0
 10838902,Waweru Leon,2011,M,,0,0
 10838910,Aduwa Melvin,2011,M,,0,0
 10838929,Ousia Marvin,2011,M,1644,40,0
@@ -3886,23 +3886,23 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10839062,Muema Taanai,2010,F,1525,40,0
 10839070,Noyoftova Muntasir,2011,M,,0,0
 10839089,Chege William Adam,2010,M,,0,0
-10839097,Agnes Mary,2010,F,1664,40,0
-10839100,Shah Hitansh Jeegar,2012,M,1574,40,0
-10839119,Kabugo Ngugi,2014,M,1450,40,0
+10839097,Agnes Mary,2010,F,1641,40,0
+10839100,Shah Hitansh Jeegar,2012,M,1594,40,0
+10839119,Kabugo Ngugi,2014,M,1416,40,0
 10839127,Munyaka Nevin,2013,M,,0,0
 10839135,Nyobala Aloo,2013,F,1432,40,0
-10839143,Akinyi Prisca,2013,F,1526,40,0
+10839143,Akinyi Prisca,2013,F,1480,40,0
 10839151,Javan Jayden,2014,M,,0,0
 10839160,Odhiambo Jeremy Obilo,2013,M,,0,0
 10839178,Matheka Jeff,2015,M,,0,0
 10839186,Shah Yash Nishchal,2015,M,,0,0
-10839194,Kim Vivica,2014,F,1464,40,0
+10839194,Kim Vivica,2014,F,1444,40,0
 10839208,Wawuda Maggie Elonah,2015,F,,0,0
 10839216,Mwakuja Trevor,2016,M,,0,0
 10839224,Shah Daanish Jeegar,2016,M,1434,40,0
 10839232,Alfaaz Saeeda,2015,F,,0,0
 10839240,Wambui Shirley,2014,F,,0,0
-10839259,Tindi Liam,2015,M,1470,40,0
+10839259,Tindi Liam,2015,M,1462,40,0
 10839267,Noyoftova Davlatbegim,2008,F,,0,0
 10839275,Juma Khartor,2013,M,,0,0
 10839283,Waithaka Osteen,2012,M,,0,0
@@ -3910,30 +3910,30 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10839305,Maina Irene Waigumo,2001,F,,0,0
 10839313,Lukoye Atwoli,1976,M,1711,40,1
 10839321,Ahona Victor,2004,M,,0,0
-10839330,Baden Fred Eric,2000,M,1494,40,0
+10839330,Baden Fred Eric,2000,M,1494,40,1
 10839348,Mutugi Derrick,2001,M,,0,0
 10839356,Chamwada Leone,2004,M,1493,40,0
 10839364,Collins Mark,1999,M,,0,0
 10839372,Githua Jeffrey,1991,M,,0,0
 10839380,Kubasu Ryan,2007,M,,0,0
 10839399,Kikechi Wayne,2002,M,,0,0
-10839402,Mumo Peter,2005,M,1574,40,0
+10839402,Mumo Peter,2005,M,1606,40,0
 10839410,Musyoki Alex,2004,M,1664,40,0
 10839429,Mutindi Sharon,2009,F,,0,0
 10839437,Mwangi Elijah,1997,M,,0,0
 10839445,Ngige Brian,2010,M,,0,0
 10839453,Nyambura Jane,2009,F,,0,0
-10839461,Nzivo Jones,2002,M,1639,40,0
+10839461,Nzivo Jones,2002,M,1615,40,0
 10839470,Oddiago Nigel,2000,M,,0,0
 10839488,Oketch Michael,2008,M,,0,0
 10839496,Otiato Joseph,2006,M,,0,0
-10839500,Thiongo Collins,2002,M,1653,40,0
+10839500,Thiongo Collins,2002,M,1649,20,0
 10839518,Wachira Wilson,2001,M,1552,40,1
 10839526,Wairimu Anne,2004,F,,0,0
-10839534,Wanyonyi Joshua,2001,M,1719,20,0
+10839534,Wanyonyi Joshua,2001,M,1725,20,0
 10839542,Mbili Dennis,1995,M,,0,0
 10839550,Musab Ghalib,2007,M,,0,0
-10839569,Omondi Abraham,1999,M,1754,40,0
+10839569,Omondi Abraham,1999,M,1754,40,1
 10839577,Nyagechanga Kevin,1999,M,,0,0
 10839585,Wanyonyi Edwin,1990,M,,0,0
 10839593,Chepkorir Pamela,1980,F,,0,0
@@ -3973,7 +3973,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10839933,Austine Otieno Odhiambo,2007,M,,0,0
 10839941,Muraguri Baraka,2009,M,,0,0
 10839950,Kipkemboi Benjamin,2002,M,1875,40,1
-10839968,Odongo Bill Clinton,1996,M,1566,20,0
+10839968,Odongo Bill Clinton,1996,M,1550,20,0
 10839976,Wekulo Brian Simiyu,2008,M,,0,0
 10839984,Ehud Caleb,2005,M,,0,0
 10839992,Omuseni Collins,1999,M,,0,0
@@ -3986,7 +3986,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10840060,Mwangi Joram,2000,M,,0,0
 10840079,Otieno Joshua Gogo,2010,M,,0,0
 10840087,Gatembu Kairu,2010,M,,0,0
-10840095,Maari Kelly Sosi,2013,M,1476,40,0
+10840095,Maari Kelly Sosi,2013,M,1418,40,0
 10840109,Suiyetto Kemboi Shem,1999,M,1588,40,1
 10840117,Karani Kennedy,2002,M,,0,0
 10840125,Kirui Benard,2002,M,1410,40,1
@@ -3998,7 +3998,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10840184,Miringu Geoffrey,1966,M,1463,40,1
 10840192,Morgan Icharia,1994,M,1523,40,1
 10840206,Njenga Mosoi Nicholas,1995,M,,0,0
-10840214,Johnmark Mugo,2000,M,1604,20,0
+10840214,Johnmark Mugo,2000,M,1637,20,0
 10840222,Mwalugha Oliver,1998,M,1602,40,0
 10840230,Giceha Samwel Nderitu,1997,M,1611,40,1
 10840249,Nyakeruma Hezron,2005,M,,0,0
@@ -4073,7 +4073,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10840931,Adoh Baraza,2000,M,,0,0
 10840940,Korir Collins,1999,M,,0,0
 10840958,Wasike Leon,2004,M,,0,0
-10840966,Baraka Victor Gagne,2005,M,1769,20,0
+10840966,Baraka Victor Gagne,2005,M,1782,20,0
 10840974,Rono Collins,2005,M,,0,0
 10840982,Litu Michael,1993,M,,0,0
 10840990,Anshul Shukla,2004,M,,0,0
@@ -4087,8 +4087,8 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10841075,Odiembo Esley,2005,M,1531,40,0
 10841083,Makuer Ajak Ajang,1997,M,,0,0
 10841091,Ochieng Paul Ngwono,2005,M,1503,40,1
-10841105,Mutongoi Ian,2004,M,1636,20,0
-10841113,Misiko Peter Wangila,1995,M,1450,40,0
+10841105,Mutongoi Ian,2004,M,1644,20,0
+10841113,Misiko Peter Wangila,1995,M,1511,40,0
 10841121,Kamwesa Delphine,1998,F,,0,0
 10841130,Mawut Mabior,1996,M,,0,0
 10841148,Deng Ayor,1994,M,1715,40,0
@@ -4123,7 +4123,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10841431,Mushila Ayra,2017,F,,0,0
 10841440,Wanja Kyla,2017,F,,0,0
 10841458,Njuguna Kaith Kimani,2014,M,,0,0
-10841466,Kahara Ethan Kariuki,2011,M,1720,40,0
+10841466,Kahara Ethan Kariuki,2011,M,1763,40,0
 10841474,Njeru Peter,1971,M,,0,0
 10841482,Muliro Daniel,1996,M,,0,0
 10841490,Okanga Anjichi,1985,M,,0,0
@@ -4135,12 +4135,12 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10841555,Kigen Trevor,2001,M,,0,0
 10841563,Maingo Bicoumarck,2004,M,,0,0
 10841571,Mwaura Tevin,2005,M,,0,0
-10841580,Ndirangu Racheal,2003,F,1606,40,0
+10841580,Ndirangu Racheal,2003,F,1596,40,0
 10841598,Ndogo Erick,1998,M,,0,0
 10841601,Uyara Kelvin Young,2005,M,,0,0
 10841610,Kithome Brandon,2002,M,,0,0
 10841628,Mohammad Fadheel,2006,M,,0,0
-10841636,Wema Dylan,2014,M,1583,40,0
+10841636,Wema Dylan,2014,M,1557,40,0
 10841644,Mulemwa David,2007,M,,0,0
 10841652,Muhammad Omar,2006,M,,0,0
 10841660,Sindhawani Mrinal,2008,M,,0,0
@@ -4151,12 +4151,12 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10841717,Mwangi Aaron Muturi,2006,M,1502,40,1
 10841725,Lubanga Kwame,2012,M,,0,0
 10841733,Muriuki Precious,2006,F,,0,0
-10841741,Omondi Suleiman,2005,M,1890,20,0
+10841741,Omondi Suleiman,2005,M,1917,20,0
 10841750,Kandie Timothy,2005,M,,0,0
 10841768,Abdisalam Abdullah,2006,M,,0,0
 10841776,Adrian Ninani,2007,M,,0,0
 10841784,Alayo Lavine Kate,2015,F,,0,0
-10841792,Baraka Arunga,2008,M,1726,40,0
+10841792,Baraka Arunga,2008,M,1714,40,0
 10841806,Barasa Seth,2007,M,,0,0
 10841814,Chemasuet Eddy,2006,M,,0,0
 10841822,Ganza Jean Noel,2007,M,,0,0
@@ -4193,7 +4193,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10842136,Ngotho Robin Chege,2007,M,,0,0
 10842144,Ochieng,2008,M,,0,0
 10842152,Odero Nathan,2008,M,,0,0
-10842160,Okoth Winny Atieno,2005,F,1466,40,0
+10842160,Okoth Winny Atieno,2005,F,,0,0
 10842179,Omosa Reagan Orina,2008,M,,0,0
 10842187,Otieno Eugene,2008,M,,0,0
 10842195,Oyieko Nathan,2008,M,,0,0
@@ -4212,14 +4212,14 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10842322,Kinyua Elton Mwangi,2000,M,,0,0
 10842330,Mburu Stephen Ndungu,2000,M,1518,40,0
 10842349,Mukami Adorah Kirimi,2003,F,,0,0
-10842357,Muli Faraja Mumo,2015,M,2012,40,0
+10842357,Muli Faraja Mumo,2015,M,1929,40,0
 10842365,Musembi Shemida Wendy,2003,F,,0,0
 10842373,Njuguna Lisa Wanjiru,2010,F,,0,0
 10842381,Patel Vedant Hitesh kumar,2010,M,,0,0
 10842390,Suri Armaan,2011,M,,0,0
 10842403,Tallam Moses,2002,M,,0,0
 10842411,Wanjiku Bravely Mburu,2009,M,1606,40,0
-10842420,Juma Cyril Teddy,1995,M,1532,40,1
+10842420,Juma Cyril Teddy,1995,M,1530,40,0
 10842438,Baraka Abundance,2007,M,,0,0
 10842446,Odwori James Ouma,2004,M,,0,0
 10842454,Nturibi Mutugi,2007,M,1554,40,1
@@ -4233,7 +4233,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10842535,Mwende Ruth,1999,F,,0,0
 10842543,Mathenge Ian Komu,2000,M,,0,0
 10842551,Ashford Telo Ododa,2014,M,,0,0
-10842560,Dimba Zahra Akongo,2013,F,1465,40,0
+10842560,Dimba Zahra Akongo,2013,F,1411,40,0
 10842578,Kiruthu Ted Wahome,2008,M,1673,40,0
 10842586,Muchai Waweru,1981,M,,0,0
 10842594,Wambua Nicholas Mwilu,2005,M,1469,40,1
@@ -4242,7 +4242,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10842624,Mushila Angel Khasiani,2005,F,1498,40,1
 10842632,Abdalla Afnan Naushad,2006,M,,0,0
 10842640,Achacha Lenny Junior,2014,M,,0,0
-10842659,Apamo Shem Mali,2014,M,1613,40,0
+10842659,Apamo Shem Mali,2014,M,1581,40,0
 10842667,Bernhardt Benjamin Franklin Mullin,2008,M,,0,0
 10842675,Hodel Pierre,1988,M,1685,40,1
 10842683,Mwanzia Junior Shawn,2012,M,,0,0
@@ -4251,22 +4251,22 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10842713,Maina Leonard Langat,1988,M,,0,0
 10842721,Maina Tiffany Gathigia,2012,F,,0,0
 10842730,Mayaka Bernoull Baraka,2011,M,,0,0
-10842748,"Muli, Baraka Kimama",2017,M,1406,40,0
+10842748,"Muli, Baraka Kimama",2017,M,,0,0
 10842756,Nyambane Emmanuel Nyamweya,2017,M,,0,0
 10842764,Nyambane Yohann Makori,2013,M,,0,0
 10842772,Onsembe Tom Lindsay,1990,M,,0,0
 10842780,Santee Sheryl,2016,F,,0,0
 10842799,Santos Brayden,2014,M,,0,0
 10842802,Shah Sanay Milan,2016,M,,0,0
-10842810,Simiyu Baraka Daniel,2008,M,1779,40,0
+10842810,Simiyu Baraka Daniel,2008,M,1777,40,0
 10842829,Sporta Cashflow Goodluck,2014,M,,0,0
 10842837,Sporta Tricia Moraa,2017,F,,0,0
 10842845,Thuku Charles Robin,1981,M,,0,0
-10842853,Waweru Davidson Mugo,2012,M,1799,40,0
-10842861,Waweru Patricia Wairimu,2016,F,1511,40,0
-10842870,Waweru Trevor Kipngetich,2014,M,1625,40,0
+10842853,Waweru Davidson Mugo,2012,M,1835,40,0
+10842861,Waweru Patricia Wairimu,2016,F,1493,40,0
+10842870,Waweru Trevor Kipngetich,2014,M,1612,40,0
 10842888,Zena Zayn Favour,2016,M,,0,0
-10842896,Nthiga Blair Wema,2010,M,1629,40,0
+10842896,Nthiga Blair Wema,2010,M,1679,40,0
 10842900,Shengjun Ma,2012,M,,0,0
 10842918,Lewis Kibet,2010,M,,0,0
 10842926,Njeri Abigael,2015,F,,0,0
@@ -4274,10 +4274,10 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10842942,Njoroge Kelvin,2001,M,1696,40,1
 10842950,Njagi Nigel,2011,M,,0,0
 10842969,Wairimu Felisters,2000,F,,0,0
-10842977,Kibue Andre,2013,M,1488,40,0
+10842977,Kibue Andre,2013,M,1446,40,0
 10842985,Maina Cruz,2012,M,,0,0
 10842993,Williams Fadhili,2005,M,,0,0
-10843000,Mwangi Victor,2010,M,1465,40,0
+10843000,Mwangi Victor,2010,M,1442,40,0
 10843019,Omondi Aloo,2013,F,,0,0
 10843027,Muthoni Yvonne,2010,F,,0,0
 10843035,Mutwol Cherry Jepchirchir,2008,F,1592,40,0
@@ -4292,7 +4292,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10843124,Sidede Israel,2009,M,1494,40,1
 10843132,Arthy Raylernd Yongo,2013,M,,0,0
 10843140,Kimemu Prince Kito,2014,M,,0,0
-10843159,Ngaruiya Aiden Wanaina,2013,M,1403,40,0
+10843159,Ngaruiya Aiden Wanaina,2013,M,1413,40,0
 10843167,Maina Geoffrey Gitonga,2012,M,1433,40,0
 10843175,Mundia Andrew Muriuki,2009,M,,0,0
 10843183,Waihumbu Alvin Nganga,2013,M,,0,0
@@ -4311,9 +4311,9 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10843310,Karu Francis Gachara,1996,M,,0,0
 10843329,Mutunga Dennis Muchiri,1995,M,,0,0
 10843337,Muriuki Teddy Levis Bundi,2004,M,,0,0
-10843345,Mikuli Lewis Owino,2003,M,1747,20,0
+10843345,Mikuli Lewis Owino,2003,M,1800,20,0
 10843353,Mwai Joel Muriu,2000,M,1498,40,0
-10843361,Njoki John Mutuku,2003,M,1748,20,0
+10843361,Njoki John Mutuku,2003,M,1775,20,0
 10843370,Shapwala Paul Okuyo,2002,M,1689,40,1
 10843388,Gitari Sylvia Nyambura,1996,F,,0,0
 10843396,Kaino Bethsy Jepkeitany,1989,F,,0,0
@@ -4338,7 +4338,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10843582,Mbolo Josphat Wanambisi,2005,M,,0,0
 10843590,kamau Arianna Waithera,2011,F,,0,0
 10843604,Moka Gabriel Mwadime,2001,M,,0,0
-10843612,Muhambe Terrence Shisundi,2004,M,1779,20,0
+10843612,Muhambe Terrence Shisundi,2004,M,1751,20,0
 10843620,Omondi Peter Okumu,1996,M,,0,0
 10843639,Omondi Peter,1996,M,,0,0
 10843647,Nalwa Daniel Amani,2010,M,1523,40,1
@@ -4350,13 +4350,13 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10843701,Ochako Gilbert Adede,1984,M,,0,0
 10843710,Mulumia Tom N,1969,M,,0,0
 10843728,Oredo Brian Otieno,1994,M,1448,40,0
-10843736,Otieno Maxwel,2000,M,1710,40,0
+10843736,Otieno Maxwel,2000,M,1648,40,0
 10843744,"Baraka, Alfie",2007,M,,0,0
 10843752,"Baraka, Paxton",2012,M,,0,0
 10843760,"Bariki, Preston",2012,M,,0,0
 10843779,"Bile, Ali",2005,M,,0,0
 10843787,Furaha Daphna,2008,F,,0,0
-10843795,"Githaiga, Arnold",2012,M,1498,40,0
+10843795,"Githaiga, Arnold",2012,M,1595,40,0
 10843809,"Gitura, Ethan",2008,M,,0,0
 10843817,"Karani, Prince",2008,M,,0,0
 10843825,"Karimi, Dismas",2003,M,,0,0
@@ -4371,18 +4371,18 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10843914,Maritim Oscar,2002,M,,0,0
 10843922,"Muki, Abigail",2003,F,,0,0
 10843930,Mushila Angel,2006,F,,0,0
-10843949,Mutuma Victor Mutugi,2003,M,1844,20,0
+10843949,Mutuma Victor Mutugi,2003,M,1861,20,0
 10843957,Muturi Onesmus Mbuchi,2003,M,,0,0
 10843965,Mwenda Joshua,2007,M,,0,0
 10843973,Namusia Mercy,2003,F,,0,0
-10843981,Nashipae Bella,2011,F,1890,40,0
-10843990,Ndegwa Irwin Ndege,2013,M,1495,40,0
+10843981,Nashipae Bella,2011,F,1947,40,0
+10843990,Ndegwa Irwin Ndege,2013,M,1486,40,0
 10844007,Neema Shalom,2008,F,,0,0
 10844015,Ngugi Stanley,1990,M,,0,0
 10844023,Njama Felistus,1997,F,,0,0
 10844031,Njoroge Anthony,1999,M,,0,0
 10844040,Nyawira Hilarious,2006,F,,0,0
-10844058,Okwemba Elvis,2013,M,1532,40,0
+10844058,Okwemba Elvis,2013,M,1551,40,0
 10844066,Omuony Evans,1995,M,,0,0
 10844074,Ondu Pascal,2003,M,1459,40,1
 10844082,Pfizner Ralf,1984,M,,0,0
@@ -4396,14 +4396,14 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10844163,"Wanakach, Belinda",2001,F,,0,0
 10844171,"Wangari, Cephas King",2003,M,,0,0
 10844180,"Wathayu, Precious",2005,F,,0,0
-10844198,Wamwenje Ethan,2009,M,1550,40,0
-10844201,Wamwenje Abednego,2013,M,1548,40,0
+10844198,Wamwenje Ethan,2009,M,1568,40,0
+10844201,Wamwenje Abednego,2013,M,1538,40,0
 10844210,Wamwenje Naomi,2016,F,1548,40,0
 10844228,Bogonko Tiffany,2006,F,,0,0
 10844236,Ndichu Yvonne,2006,F,,0,0
 10844244,Muhonja Pamela,2008,F,,0,0
 10844252,Makungu Nelyvin,2006,F,,0,0
-10844260,Kemboi Joy Jelagat,2007,F,1481,40,0
+10844260,Kemboi Joy Jelagat,2007,F,1475,40,0
 10844279,Kiprono Jeremiah,2006,M,,0,0
 10844287,Mutiga Benson Ndumia,1992,M,,0,0
 10844295,Mwangi Philip Njuguna,1992,M,1419,40,0
@@ -4412,27 +4412,27 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10844325,Dries van Betten,1987,M,,0,0
 10844333,Kitenge Edward Makau,1995,M,,0,0
 10844341,Omondi Humphrey,1987,M,,0,0
-10844350,Kawenze Richard,2004,M,1752,20,0
+10844350,Kawenze Richard,2004,M,1801,20,0
 10844368,Ekajja Malcolm,2004,M,,0,0
-10844376,Gathogo Maxwell Nyawira,2004,M,1520,40,0
+10844376,Gathogo Maxwell Nyawira,2004,M,1540,40,0
 10844384,Mutwiri Nixon,2000,M,1582,40,1
 10844392,Oliver Aggrey,2005,M,1526,40,1
 10844406,Ochieng Tonny,1997,M,,0,0
-10844414,Wandeto Frank,2003,M,,0,0
+10844414,Wandeto Frank,2003,M,1730,40,0
 10844422,Rehum Ethan Baraka,2015,M,,0,0
-10844430,Njoki Juliet,2004,F,1545,20,0
+10844430,Njoki Juliet,2004,F,1543,20,0
 10844449,Njoroge Stephen Maina,2005,M,,0,0
 10844457,Watta Brianna Rita,2013,F,,0,0
 10844465,Salat Ali Galole,1988,M,,0,0
 10844473,Kipkemei Allan Kiptum,2006,M,1613,40,1
 10844481,Bryceryan Wachira,2014,M,,0,0
 10844490,Yego Daniel,2001,M,,0,0
-10844503,Lelaono James,2003,M,1668,40,0
-10844511,Akama Job,2002,M,1470,40,0
+10844503,Lelaono James,2003,M,1646,40,0
+10844511,Akama Job,2002,M,1447,40,0
 10844520,Kiprono Jeremy,2006,M,1672,40,1
 10844538,Mukhlis Mwidau,2009,M,,0,0
 10844546,Komora Easter Timna,1991,F,,0,0
-10844554,Grace Mercy,2003,F,1467,20,0
+10844554,Grace Mercy,2003,F,1502,20,0
 10844562,Kiriago Judith Hagerera,1991,F,,0,0
 10844570,Lekolool Michelle,2013,F,,0,0
 10844589,Woita Rehema,2002,F,,0,0
@@ -4448,7 +4448,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10844686,Murito Nicholas,2004,M,,0,0
 10844694,Tobias Barasa,2002,M,,0,0
 10844708,Omolo Justus Wabiera,2004,M,,0,0
-10844716,Jethwa Shiv,2008,M,1764,40,0
+10844716,Jethwa Shiv,2008,M,1776,40,0
 10844724,Pesa Emmanuel Melvin,2003,M,1532,40,0
 10844732,Onyango Kendrick Otieno,2010,M,,0,0
 10844740,Wainaina Maxwell,1997,M,,0,0
@@ -4458,7 +4458,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10844783,Mulwoto Daniel Wekesa,1989,M,,0,0
 10844791,Ruoro Peter Maina,1982,M,,0,0
 10844805,Sikuku Lilian Nafula,1980,F,,0,0
-10844813,Bodalikar Shivishwar,2015,M,,0,0
+10844813,Bodalikar Shivishwar,2015,M,1462,40,0
 10844821,Songok Joseph Kipkosgei,1989,M,,0,0
 10844830,Ndege James Ndegwa,1983,M,,0,0
 10844848,Kiruthi Daniel Mukuna,1999,M,,0,0
@@ -4491,7 +4491,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10845119,Malia Jane,2009,F,,0,0
 10845127,Sonia Victorius,2012,F,,0,0
 10845135,Chiri Tiffany,2012,F,,0,0
-10845143,Muna Robert,2002,M,1544,40,0
+10845143,Muna Robert,2002,M,1546,40,0
 10845151,Mutugi Flabian,1999,M,1839,40,1
 10845160,Wahome Jackson,1993,M,,0,0
 10845178,Omondi Vincent,1980,M,,0,0
@@ -4505,25 +4505,25 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10845259,Nerry Joseph,2012,M,,0,0
 10845267,Karel Sanders,2013,M,1499,40,0
 10845275,Sewe Adriel,2014,M,,0,0
-10845283,Ouma Stanley,2012,M,1558,40,0
+10845283,Ouma Stanley,2012,M,1590,40,0
 10845291,Makuto Samwel,1989,M,,0,0
 10845305,Hawi Gregory,2009,M,1522,40,1
 10845313,Mark Grifins,2010,M,,0,0
 10845321,Okwako Tony Bruce,1998,M,,0,0
 10845330,Cornelius Kiptum,2003,M,,0,0
 10845348,Irungu Morris,1999,M,1694,40,1
-10845356,Nyak Ngang,2000,M,1807,40,0
+10845356,Nyak Ngang,2000,M,1783,40,0
 10845364,Wanyokie Chrispinus,2002,M,,0,0
 10845372,Njeru James,1990,M,,0,0
 10845380,Kirimi Mike,1998,M,,0,0
 10845399,Kamau Nancie,2002,F,,0,0
 10845402,Ngendo Charles,1995,M,,0,0
 10845410,Wangui Peter,1975,M,,0,0
-10845429,Kelly Etabo Esekon,2002,M,1459,40,1
+10845429,Kelly Etabo Esekon,2002,M,1506,20,0
 10845437,Lungahi Angela Sifa,2014,F,,0,0
 10845445,Mukiri Maryanne Wanjiru,2002,F,,0,0
 10845453,Owiti Abe,2014,M,,0,0
-10845461,Mukhwana Gene Pence Barasa,2017,M,1413,40,0
+10845461,Mukhwana Gene Pence Barasa,2017,M,,0,0
 10845470,Nthiga Kyle,2016,M,,0,0
 10845488,Igoki Kayla,2015,F,,0,0
 10845496,Kiarie Aiden,2016,M,,0,0
@@ -4543,7 +4543,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10845631,Naavya Shah,2013,F,,0,0
 10845640,Mutiso Isaac,2002,M,,0,0
 10845658,Angela Moraa,1999,F,,0,0
-10845666,Jacksletter Musyoka,1999,M,1627,20,0
+10845666,Jacksletter Musyoka,1999,M,1615,20,0
 10845674,Abuoi Matthew Makuei,1993,M,,0,0
 10845682,Atieno Lucy,2009,F,,0,0
 10845690,Chelagat Happy,2015,F,,0,0
@@ -4579,7 +4579,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10845992,Muthee Vianney Kaberere,2010,M,,0,0
 10846000,Muthee Ursula Wanini,2013,F,,0,0
 10846018,Mutiso Sospeter,2008,M,,0,0
-10846026,Mutua Angel,2014,F,1460,40,0
+10846026,Mutua Angel,2014,F,,0,0
 10846034,Mutuku Jones,2010,M,,0,0
 10846042,Mwangi Clarence Maina,2007,M,,0,0
 10846050,Mwangi Joeharmony Gitahi,2012,M,,0,0
@@ -4588,7 +4588,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10846085,Mwitumi Darleen,2016,M,,0,0
 10846093,Ndegwa Lincoln Thuku,2008,M,1437,40,1
 10846107,Nduati Taji,2013,M,,0,0
-10846115,Ndungu Brian Marvin,2007,M,1512,40,0
+10846115,Ndungu Brian Marvin,2007,M,1478,40,0
 10846123,Neondo Daniel Sifa,2008,M,,0,0
 10846131,Newton Mwaura,2011,M,,0,0
 10846140,Ngugi Basil,2006,M,,0,0
@@ -4604,7 +4604,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10846247,Fabius Jerome,2012,M,,0,0
 10846255,Gacheru Francis Ndiritu,2013,M,,0,0
 10846263,Gachinga Jude Wambugu,2015,M,,0,0
-10846271,Gicheha Kennedy,2006,M,1614,40,0
+10846271,Gicheha Kennedy,2006,M,1671,20,0
 10846280,Gitau Morgan,2011,M,,0,0
 10846298,Gitau Aya,2011,F,,0,0
 10846301,Iyer Viyan,2015,M,,0,0
@@ -4622,21 +4622,21 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10846425,Jonathan Myles Mwangi,2017,M,,0,0
 10846433,Nyori Oliver Ngugi,2007,M,,0,0
 10846441,Nzau Brian Peter,2007,M,,0,0
-10846450,Onyango Paul Ochieng,2005,M,1426,40,0
+10846450,Onyango Paul Ochieng,2005,M,1484,40,0
 10846468,Onyango Margaret Auma,2007,F,,0,0
 10846476,Kabugo Jether,2017,M,,0,0
 10846484,Kahando Jerome Fabius Wachira,2013,M,,0,0
 10846492,Otieno Brighton,2010,M,,0,0
-10846506,Kamau Elijah,2007,M,1425,40,0
+10846506,Kamau Elijah,2007,M,,0,0
 10846514,Kamiti Briton Kamau,2014,M,,0,0
 10846522,Otieno Howard,2012,M,,0,0
 10846530,Ouma Zara Maria Mich,2016,F,,0,0
 10846549,Ronaldino Kibet,2003,M,,0,0
 10846557,Rotich Noella Chepkemoi,2013,F,,0,0
 10846565,Kanda Luana Kalya,2018,F,,0,0
-10846573,Rotich Damien Kibet,2013,M,1523,40,0
+10846573,Rotich Damien Kibet,2013,M,1536,40,0
 10846581,Kanyi Ignatius Harris,2015,M,,0,0
-10846590,Rotich Darrien Kigen,2016,M,1413,40,0
+10846590,Rotich Darrien Kigen,2016,M,1417,40,0
 10846603,Karanja Victor,2009,M,,0,0
 10846611,Kariuki Jayden Muguku,2014,M,,0,0
 10846620,Rotich Victor Kipkurui,2007,M,,0,0
@@ -4661,7 +4661,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10846816,Syiombua Lavender,2015,F,,0,0
 10846824,Kingori Nigel,2012,M,,0,0
 10846832,Tanui Caleb,2011,M,,0,0
-10846840,Kiplangat Baraka,2015,M,1496,40,0
+10846840,Kiplangat Baraka,2015,M,1462,40,0
 10846859,Kitawa Tantike,2013,F,,0,0
 10846867,Tom Tatu Mbithee,2007,M,,0,0
 10846875,Trevor Chege,2005,M,1676,40,0
@@ -4686,7 +4686,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10847065,Wanjiru Andrea,2010,F,,0,0
 10847073,Wanjohi Adrian Mugo,2016,M,,0,0
 10847081,Wayne Philip,2008,M,,0,0
-10847090,Wekesa Caleb Simiyu,2002,M,,0,0
+10847090,Wekesa Caleb Simiyu,2002,M,1423,40,0
 10847103,Makanga Alton Takwa,2015,M,,0,0
 10847111,Maxwell Anyona,2010,M,1743,40,0
 10847120,Maxwell Kinuthia,2016,M,,0,0
@@ -4765,15 +4765,15 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10847855,David Mwangi,2001,M,,0,0
 10847863,Edward Momanyi Makori,2007,M,,0,0
 10847871,Edwin Gichana,1985,M,,0,0
-10847880,Elvis Munene,2005,M,1533,40,1
+10847880,Elvis Munene,2005,M,1633,20,0
 10847898,Emmanuel Wafula,1990,M,,0,0
 10847901,Francis Ogoba Kipketer,2006,M,1608,40,1
 10847910,Fredrick Kalovwe,1997,M,1540,40,1
 10847928,Genesis Njuguna,2007,M,,0,0
 10847936,Howells Abishua Jabali,2004,M,,0,0
 10847944,James Boro,1998,M,,0,0
-10847952,Joseph Masika Wanjala,1993,M,1573,40,0
-10847960,Kelly Mwaniki,2004,M,1884,20,0
+10847952,Joseph Masika Wanjala,1993,M,1573,40,1
+10847960,Kelly Mwaniki,2004,M,1845,20,0
 10847979,Kenneth Koome Kinoti,1993,M,1717,20,0
 10847987,Kibogong Kibiwott Nathan,2003,M,1495,40,1
 10847995,Komba Nashon Stem,2007,M,1505,40,1
@@ -4794,7 +4794,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10848142,Aditya Mirchandani,2008,M,,0,0
 10848150,Jovid Abdulvobov,2007,M,,0,0
 10848169,Yassin Mohamed,2011,M,,0,0
-10848177,Yassir Mohamed,2014,M,1516,40,0
+10848177,Yassir Mohamed,2014,M,1516,40,1
 10848185,David Mutana Mwige,2013,M,1564,40,0
 10848193,Ethan Ronald Obiero,2018,M,,0,0
 10848207,Twahir Muhammad,2014,M,,0,0
@@ -4829,8 +4829,8 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10848495,Kachwanya Kennedy Otieno,1982,M,1513,40,1
 10848509,Mpinga David Kinyanjui,2011,M,,0,0
 10848517,Namudeche Daniel Eliezer,2009,M,,0,0
-10848525,Bhavsar Nisha Nileshbhai,1988,F,1512,20,0
-10848533,Danson Ryan Kimani,2013,M,1757,40,0
+10848525,Bhavsar Nisha Nileshbhai,1988,F,1548,20,0
+10848533,Danson Ryan Kimani,2013,M,1781,40,0
 10848541,Wamaitha Lilly,1996,F,,0,0
 10848550,Aisha Mohammad,2009,F,,0,0
 10848568,Saida Mahmoud,2008,F,,0,0
@@ -4864,8 +4864,8 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10848843,Ryan Waweru,2014,M,,0,0
 10848851,Muchiri Wanjau Evans,1994,M,,0,0
 10848860,Ganatara Ayaz Asif,2010,M,,0,0
-10848878,Muchoki Trevor Kanyuithia,2011,M,1766,40,0
-10848886,Muchoki Morgan Maina,2006,M,1597,40,0
+10848878,Muchoki Trevor Kanyuithia,2011,M,1785,40,0
+10848886,Muchoki Morgan Maina,2006,M,1658,40,0
 10848894,Ethan Musyimi,2010,M,,0,0
 10848908,Nyapan Amum,2012,M,,0,0
 10848916,Ethan Mwaura,2012,M,,0,0
@@ -4879,19 +4879,19 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10848991,George Lengirnas,2005,M,,0,0
 10849009,Nganga Dickson,2000,M,,0,0
 10849017,Ajma Loko Sykes,2004,F,,0,0
-10849025,Kadenge Julia Kasei,2004,F,1529,20,0
+10849025,Kadenge Julia Kasei,2004,F,1550,20,0
 10849033,Mwangi Zachary Kamau,1970,M,1447,40,1
-10849041,Wanjuki Michelle Njeri,2001,F,,0,0
+10849041,Wanjuki Michelle Njeri,2001,F,1550,40,0
 10849050,Githinji Derick Gakuru,2002,M,,0,0
-10849068,Atieno Ashley,2001,F,1452,40,1
+10849068,Atieno Ashley,2001,F,1418,40,0
 10849076,Mumo Dorris Ndanu,2004,F,,0,0
-10849084,Mutheu Charity,2003,F,,0,0
+10849084,Mutheu Charity,2003,F,1629,40,0
 10849092,Mwende Betty,1998,F,,0,0
 10849106,Mukii Abigael Musembi,2001,F,,0,0
 10849114,Achachi Ausine,2001,M,1633,40,1
 10849122,Kiarie Morgan,2005,M,,0,0
 10849130,Koros Patrobas,2004,M,,0,0
-10849149,Kwambai Brian,2003,M,1815,40,0
+10849149,Kwambai Brian,2003,M,1817,20,0
 10849157,Mohamed Amin,2002,M,,0,0
 10849165,Mugo Nick,2004,M,,0,0
 10849173,Mukaria Victor,2002,M,1663,40,0
@@ -4899,9 +4899,9 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10849190,Ndega Eraston,2000,M,,0,0
 10849203,Ngetich Sheldon,2001,M,,0,0
 10849211,Nyatundo Fred,2002,M,,0,0
-10849220,Ochieng James,2002,M,1649,40,0
+10849220,Ochieng James,2002,M,1679,20,0
 10849238,Ochogo Lennix Hans,2003,M,,0,0
-10849246,Omondi Humphrey,2003,M,1649,40,0
+10849246,Omondi Humphrey,2003,M,1671,20,0
 10849254,Onkware Eugene,2001,M,1810,40,1
 10849262,Opiyo Vitalis,2002,M,1647,20,0
 10849270,Jonathan Muguro,2012,M,,0,0
@@ -4909,7 +4909,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10849297,Emmanuel Kings,2011,M,,0,0
 10849300,Ryan Muthomi,2010,M,,0,0
 10849319,Keegan Mbugua,2016,M,,0,0
-10849327,Aaliyah Jasmine McKenzie,2018,F,1509,40,0
+10849327,Aaliyah Jasmine McKenzie,2018,F,1509,40,1
 10849335,Abigael Zawadi,2016,F,,0,0
 10849343,Abigail Dawe,2016,F,,0,0
 10849351,Adia Hawi,2017,F,,0,0
@@ -4995,7 +4995,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10850155,Gerrard Mogendi,2009,M,,0,0
 10850163,Gian Munene,2018,M,,0,0
 10850171,Gian Murithi,2013,M,,0,0
-10850180,Gian Wema,2015,M,1474,40,0
+10850180,Gian Wema,2015,M,1426,40,0
 10850198,Gianna Wambui,2011,F,,0,0
 10850201,Gianne Maina,2013,F,,0,0
 10850210,Gianni Tuli,2011,M,1713,40,0
@@ -5196,7 +5196,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10852166,Ian Mose,2008,M,,0,0
 10852174,Ian Nganga Muiruri,2008,M,,0,0
 10852182,Ian Oluoch,2008,M,1650,40,0
-10852190,Chege Ian Magu,2004,M,1706,40,0
+10852190,Chege Ian Magu,2004,M,1712,40,0
 10852204,Ian Ibabu,2014,M,,0,0
 10852212,Ian Mucheru,2014,M,,0,0
 10852220,Ian Were,2012,M,,0,0
@@ -5237,7 +5237,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10852573,"Immanuel, Kingori",2006,M,,0,0
 10852581,Imora Waridi,2015,F,,0,0
 10852590,Imora Simone,2012,F,,0,0
-10852603,Imora Nyaikamba Njuguna,2016,F,1408,40,0
+10852603,Imora Nyaikamba Njuguna,2016,F,,0,0
 10852611,Inacio Jabali,2017,M,,0,0
 10852620,Ingrid Awino,2006,F,,0,0
 10852638,Ingrid Wanjiru,2014,F,,0,0
@@ -5287,7 +5287,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10853073,Berquin Bosire,2016,M,,0,0
 10853081,Bilal Ziro Kombo,2017,M,,0,0
 10853090,Bill Tonkei Rosanna,2016,M,,0,0
-10853103,Bowen Ndegwa Waikwa,2016,M,1615,40,0
+10853103,Bowen Ndegwa Waikwa,2016,M,1587,40,0
 10853111,Bramwel Ndirangu,2018,M,,0,0
 10853120,Brandon Wilson,2017,M,,0,0
 10853138,Braville Omondi Ochieng,2016,M,,0,0
@@ -5485,7 +5485,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10855050,Jasmine Ireri,2014,F,,0,0
 10855068,Jasmine Wangari,2008,F,,0,0
 10855076,Jasmine Wangari,2015,F,,0,0
-10855084,Jasmine Akinyi Ochieng,2013,F,1587,40,0
+10855084,Jasmine Akinyi Ochieng,2013,F,1628,40,0
 10855092,Jasmine Joelle,2013,F,,0,0
 10855106,Jasmine Idella,2016,F,,0,0
 10855114,Jasmine Ruguru,2016,F,,0,0
@@ -5581,7 +5581,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10856013,Brett Waweru,2010,M,,0,0
 10856021,Brian Mwendwa,2011,M,,0,0
 10856030,Brian Mwita,2009,M,,0,0
-10856048,Jayden Hope Otwori,2018,M,,0,0
+10856048,Jayden Hope Otwori,2018,M,1539,40,0
 10856056,Bruce Kanyi,2011,M,,0,0
 10856064,Bryce Kahigu,2012,M,1654,40,0
 10856072,Buezem Baraka Obiechie,2010,M,,0,0
@@ -5591,7 +5591,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10856110,Carl Kibet Njenga Thairu,2009,M,,0,0
 10856129,Jayden Kimathi,2017,M,,0,0
 10856137,Carl Njoroge,2010,M,,0,0
-10856145,Jayden Kiogora Mwenda,2016,M,1479,40,0
+10856145,Jayden Kiogora Mwenda,2016,M,1472,40,0
 10856153,Carson Murigi,2011,M,,0,0
 10856161,Jayden Kitum,2016,M,,0,0
 10856170,Jayden Lamu,2017,M,,0,0
@@ -5611,9 +5611,9 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10856315,Jaysen Loch Ogony,2013,M,,0,0
 10856323,Jayson Maina,2012,M,,0,0
 10856331,Jayson Njiru,2013,M,,0,0
-10856340,Jayson Zawadi,2012,M,1422,40,0
+10856340,Jayson Zawadi,2012,M,1416,40,0
 10856358,Jayson Humphrey,2015,M,,0,0
-10856366,Jayson Kimani Ndarwa,2015,M,1644,40,0
+10856366,Jayson Kimani Ndarwa,2015,M,1684,40,0
 10856374,Jayson Mwangi Wachira,2014,M,,0,0
 10856382,Jayson Nderitu,2011,M,,0,0
 10856390,Jazmine Sande,2016,F,,0,0
@@ -5727,7 +5727,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10857478,Jermain Clement Kigen,2016,M,,0,0
 10857486,Jerome Kiplagat,2015,M,,0,0
 10857494,Jerrel Lihamba,2014,M,,0,0
-10857508,Jerrel Patisi,2007,M,1736,40,0
+10857508,Jerrel Patisi,2007,M,1780,40,0
 10857516,Jerry Azael Shaban,2014,M,,0,0
 10857524,Jerry Kipngeno,2009,M,,0,0
 10857532,Jerry Angira,2011,M,,0,0
@@ -5740,7 +5740,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10857605,Jesse Chirchir,2009,M,,0,0
 10857613,Jesse Mbui Kirunga,2009,M,,0,0
 10857621,Jesse Mumo,2008,M,,0,0
-10857630,Jesse Jayden,2014,M,1489,40,0
+10857630,Jesse Jayden,2014,M,1595,40,0
 10857648,Jesse Mboya Mulinge,2015,M,,0,0
 10857656,Jesse Muthogo,2015,M,,0,0
 10857664,Jesse Ndibaru,2014,M,,0,0
@@ -5833,7 +5833,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10858539,Austine Kamau,2014,M,,0,0
 10858547,Ayden Kipchumba,2015,M,,0,0
 10858555,Azarel Yegon,2014,M,,0,0
-10858563,Azariah Kanyi Mwangi,2014,M,,0,0
+10858563,Azariah Kanyi Mwangi,2014,M,1439,40,0
 10858571,Baraka Aggrey Sindabi,2015,M,,0,0
 10858580,Baraka Mwaura,2014,M,,0,0
 10858598,Ben Muthemba,2014,M,,0,0
@@ -5943,7 +5943,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10859632,John Paul,2014,M,,0,0
 10859640,John Otieno,2009,M,,0,0
 10859659,John Asava,2011,M,,0,0
-10859667,John Chege,2011,M,1546,40,1
+10859667,John Chege,2011,M,1504,40,0
 10859675,John Chrys Onyango Omondi,2010,M,,0,0
 10859683,John Joseph,2010,M,,0,0
 10859691,John Juma,2010,M,,0,0
@@ -6004,7 +6004,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10860240,Joseph Karanja Wairi,2007,M,,0,0
 10860258,Cayraney Katheu,2015,F,,0,0
 10860266,Chenny Trishia,2014,F,,0,0
-10860274,Cherish Addah,2015,F,1491,40,0
+10860274,Cherish Addah,2015,F,1539,40,0
 10860282,Chloe Princess,2015,F,,0,0
 10860290,Joseph Methu,2007,M,,0,0
 10860304,Christiana Agisa,2015,F,,0,0
@@ -6074,7 +6074,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10860940,Andrew Kamau,2012,M,,0,0
 10860959,Andrew Mwaniki Njoroge,2013,M,,0,0
 10860967,Andy Ayako,2013,M,,0,0
-10860975,Andy Johnz Kimani,2012,M,1495,40,0
+10860975,Andy Johnz Kimani,2012,M,1477,40,0
 10860983,Andy Moses Kabiru,2014,M,,0,0
 10860991,Andy Mutethia,2012,M,,0,0
 10861009,Antony Muriithi,2012,M,,0,0
@@ -6137,7 +6137,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10861572,Desmond Ndimbu,2013,M,,0,0
 10861580,Donald Mugo,2012,M,,0,0
 10861599,Dylan Buffet,2013,M,,0,0
-10861602,Dylan Jayson,2012,M,,0,0
+10861602,Dylan Jayson,2012,M,1460,40,0
 10861610,Dylan Makumba,2012,M,,0,0
 10861629,Dylan Mutuhu,2012,M,,0,0
 10861637,Dylan Njoroge,2011,M,,0,0
@@ -6249,7 +6249,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10862692,Daliah Akoth,2013,F,,0,0
 10862706,Daniella Hawi,2011,F,,0,0
 10862714,Deborah Pendo,2012,F,,0,0
-10862722,Dhotty Priscillah,2012,F,1431,40,0
+10862722,Dhotty Priscillah,2012,F,1415,40,0
 10862730,Dorothy Bright,2013,F,,0,0
 10862749,Dulcie Mumbi,2012,F,,0,0
 10862757,Elizabeth Malkia,2012,F,,0,0
@@ -6381,7 +6381,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10864016,Kaitlyn Ologi,2009,F,,0,0
 10864024,Kaleem Waite,2014,M,,0,0
 10864032,Kalem Masanga Mdawida,2008,M,,0,0
-10864040,Kamau Kange,2008,M,1548,40,0
+10864040,Kamau Kange,2008,M,1548,40,1
 10864059,Kamau Elnathan Mwangi,2014,M,,0,0
 10864067,Kamau George Mburu,2015,M,1403,40,0
 10864075,Kamau Mbiyu,2007,M,,0,0
@@ -6420,7 +6420,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10864407,Keilan Mwangi,2015,M,,0,0
 10864415,Keiran Kidura,2014,M,,0,0
 10864423,Keiran Mutanda,2013,M,,0,0
-10864431,Keisha Sifa Gitau,2012,F,1446,40,0
+10864431,Keisha Sifa Gitau,2012,F,1418,40,0
 10864440,Keisy Achieng,2014,F,,0,0
 10864458,Keith Karuga,2015,M,,0,0
 10864466,Keith Kimani,2014,M,,0,0
@@ -6526,7 +6526,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10865462,Kwanza Njau,2010,M,1566,40,1
 10865470,Kwizera Kenna,2015,F,,0,0
 10865489,Kyan Kabuti,2013,M,,0,0
-10865497,Kayden Sankau Oloitiptip,2015,M,1432,40,0
+10865497,Kayden Sankau Oloitiptip,2015,M,,0,0
 10865500,Kyden Gichuhi,2016,M,,0,0
 10865519,Kyla Woki,2015,F,,0,0
 10865527,Kylaan David Gachau,2013,M,,0,0
@@ -6536,7 +6536,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10865560,Kyle Mburu,2015,M,,0,0
 10865578,Kyle Mugo,2010,M,,0,0
 10865586,Kyle Njenga,2011,M,,0,0
-10865594,Kyle Wathua,2011,M,1517,40,0
+10865594,Kyle Wathua,2011,M,1504,40,0
 10865608,Kyle Mwangi,2017,M,,0,0
 10865616,Kyle Theuri,2016,M,,0,0
 10865624,Lakita Lagat,2010,F,,0,0
@@ -6596,7 +6596,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10866167,Lenox Ndungu,2012,M,,0,0
 10866175,Leo Kiprop,2012,M,,0,0
 10866183,Leo Omude,2012,M,,0,0
-10866191,Leo Walukana,2013,M,1481,40,0
+10866191,Leo Walukana,2013,M,1481,40,1
 10866205,Leo Mwenda,2012,M,,0,0
 10866213,Leo Mburu,2015,M,,0,0
 10866221,Leo Austine,2016,M,,0,0
@@ -6667,7 +6667,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10866876,Lewis Nyongesa,2011,M,,0,0
 10866884,Tanui Shawn Kimutai,2008,M,1577,40,1
 10866892,Dodhia Tiara Prasul,2017,F,,0,0
-10866906,Nyakundi Wesley Kithinji,2013,M,1448,40,0
+10866906,Nyakundi Wesley Kithinji,2013,M,1471,40,0
 10866914,Lewis Chemase,2010,M,1455,40,0
 10866922,Lewis Kariuki,2007,M,,0,0
 10866930,Lewis Kagiri,2012,M,,0,0
@@ -6812,7 +6812,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10868321,Makella Imani,2013,F,,0,0
 10868330,Malcolm Karungu Guandaru,2010,M,,0,0
 10868348,Malcom Mutugi,2014,M,,0,0
-10868356,Mali Mugo,2016,F,1487,40,0
+10868356,Mali Mugo,2016,F,,0,0
 10868364,Malia Cherop Rono,2014,F,,0,0
 10868372,Malik Bakari,2010,M,,0,0
 10868380,Malou Mayen,2006,M,,0,0
@@ -6841,7 +6841,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10868615,Marion Mwende,2012,F,,0,0
 10868623,Marita Lucas,2010,F,,0,0
 10868631,Mark Blessing,2011,M,,0,0
-10868640,Mark Gacheru,2010,M,1526,40,0
+10868640,Mark Gacheru,2010,M,1526,40,1
 10868658,Mark Gitonga,2010,M,,0,0
 10868666,Mark Kiplagat,2008,M,,0,0
 10868674,Mark Kipruto,2008,M,,0,0
@@ -6940,7 +6940,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10869603,Mbitu Njeri,2014,F,,0,0
 10869611,Mburu Tevin Karau,2014,M,,0,0
 10869620,McFidel Muriithi,2012,M,,0,0
-10869638,Wafula Andrew Mangeni,1992,M,1833,20,0
+10869638,Wafula Andrew Mangeni,1992,M,1841,20,0
 10869646,Mcray Macharia Kihoi,2014,M,1410,40,1
 10869654,Meagan Wamuyu,2010,F,,0,0
 10869662,Meagan Kalkidan,2012,F,,0,0
@@ -7153,7 +7153,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10871730,Nancy Wanjiru,2016,F,,0,0
 10871748,Nancy Nyambura,2010,F,,0,0
 10871756,Nanjala Melvin,2008,F,,0,0
-10871764,Nanjekho Namwella,2014,F,1565,40,0
+10871764,Nanjekho Namwella,2014,F,1522,40,0
 10871772,Nantai Papa,2016,M,,0,0
 10871780,Naomi Losike,2010,F,,0,0
 10871799,Naomi Bitta,2008,F,,0,0
@@ -7202,7 +7202,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10872221,Nathan Njuguna Mwangi,2015,M,,0,0
 10872230,Nathan Oduor,2015,M,,0,0
 10872248,Nathan Onsongo,2014,M,,0,0
-10872256,Nathan Baraka,2012,M,1420,40,0
+10872256,Nathan Baraka,2012,M,1413,40,0
 10872264,Nathan Matelong,2010,M,,0,0
 10872272,Nathan Mutugi,2011,M,,0,0
 10872280,Nathan Wamwea,2011,M,,0,0
@@ -7249,7 +7249,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10872698,Nelson Oredi,2006,M,,0,0
 10872701,Neo Muriithi,2010,M,,0,0
 10872710,Neriah Wamucii,2018,F,,0,0
-10872728,Neriah Achieng,2016,F,1415,40,0
+10872728,Neriah Achieng,2016,F,1449,40,0
 10872736,Neriah Menu,2017,F,,0,0
 10872744,Nesta Lesas,2008,M,,0,0
 10872752,Netanel Kibali,2013,M,,0,0
@@ -7491,13 +7491,13 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10875115,Pretty Keyller,2016,F,,0,0
 10875123,Prince Daniel Njoroge,2012,M,,0,0
 10875131,Prince Elvis Mwangi,2012,M,,0,0
-10875140,Prince Emmanuel,2013,M,1494,40,0
+10875140,Prince Emmanuel,2013,M,1482,40,0
 10875158,Prince Kimani,2012,M,,0,0
 10875166,Prince Kimanzi,2012,M,,0,0
 10875174,Prince Mumo,2013,M,,0,0
 10875182,Prince Muuo Mwania,2012,M,,0,0
 10875190,Prince Daniel,2011,M,,0,0
-10875204,Prince Isaac Munyua,2012,M,1752,40,0
+10875204,Prince Isaac Munyua,2012,M,1765,40,0
 10875212,Prince Fortune,2010,M,,0,0
 10875220,Prince Graham,2011,M,,0,0
 10875239,Prince Kihara,2011,M,,0,0
@@ -7584,7 +7584,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10876049,Raymond Gitonga,2012,M,,0,0
 10876057,Raymond Wambua,2013,M,,0,0
 10876065,Rayner Sammy,2014,M,,0,0
-10876073,Omollo Tendai Gichuhi,2015,M,1524,40,0
+10876073,Omollo Tendai Gichuhi,2015,M,1471,40,0
 10876081,Onyango Vanessa,2004,F,,0,0
 10876090,Abigael Chege,2011,F,,0,0
 10876103,Abigail Kavuha,2011,M,,0,0
@@ -7734,7 +7734,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10877541,Ryan Kipkoech,2008,M,,0,0
 10877550,Ryan Milimo,2008,M,,0,0
 10877568,Ryan Namale,2008,M,,0,0
-10877576,Ryan Ndubi,2009,M,1644,40,0
+10877576,Ryan Ndubi,2009,M,1644,40,1
 10877584,Ryan Dennis Barrack,2012,M,,0,0
 10877592,Ryan Kipchumba,2012,M,,0,0
 10877606,Ryan Munene,2010,M,,0,0
@@ -7766,7 +7766,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10877860,Sally Daudi,2008,F,,0,0
 10877878,Sally Nanjala,2008,F,,0,0
 10877886,Salma Chelangat,2014,F,,0,0
-10877894,Salma Nkatha Mwenda,2014,F,1652,40,0
+10877894,Salma Nkatha Mwenda,2014,F,1664,40,0
 10877908,Salma Mwanyumba,2008,F,,0,0
 10877916,Sam Annan,2008,M,,0,0
 10877924,Sam Munyi Njue,2017,M,,0,0
@@ -7860,7 +7860,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10878807,Sean Mbatia,2016,M,,0,0
 10878815,Sean Mbuti,2017,M,,0,0
 10878823,Sean Mich Lando,2016,M,,0,0
-10878831,Sean Ringera,2016,M,1496,40,0
+10878831,Sean Ringera,2016,M,1477,40,0
 10878840,Kitheka Sean Belvid,2013,M,,0,0
 10878858,Seline Makena,2015,F,,0,0
 10878866,Sellastine Wanjira,2015,F,,0,0
@@ -7944,7 +7944,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10879641,Shawn Ariko,2014,M,,0,0
 10879650,Shawn Mwangi Kibira,2014,M,,0,0
 10879668,Shawn Kondo,2013,M,,0,0
-10879676,Shawn Myles Mucheru,2017,M,1457,40,0
+10879676,Shawn Myles Mucheru,2017,M,1433,40,0
 10879684,Shayan Emmanuela,2009,F,,0,0
 10879692,Shayna Tehilla,2014,F,,0,0
 10879706,Shayne Trevis,2016,M,,0,0
@@ -8036,7 +8036,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10880569,Stacy Wangoi,2008,F,,0,0
 10880577,Staicy Jebiwott Korir,2011,F,,0,0
 10880585,Staicy Nekesa,2007,F,,0,0
-10880593,Stallone Kiprotich,2014,M,,0,0
+10880593,Stallone Kiprotich,2014,M,1447,40,0
 10880607,Stance Muruiki,2006,M,,0,0
 10880615,Stanley Arthur Owen,2011,M,,0,0
 10880623,Stanley Kilonzo,2014,M,,0,0
@@ -8095,7 +8095,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10881158,Tabitha Makena,2015,F,,0,0
 10881166,Taby Wanjiru,2011,F,,0,0
 10881174,Tajeu Tongoi,2012,M,,0,0
-10881182,Taji Muyanze,2014,F,1404,40,0
+10881182,Taji Muyanze,2014,F,,0,0
 10881190,Taji Josiah,2014,M,,0,0
 10881204,Taji Reign,2016,M,1411,40,0
 10881212,Taki Naeku,2016,M,,0,0
@@ -8212,7 +8212,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10882324,Variza Silatei,2008,F,,0,0
 10882332,Tumbo Faith Ivana Wangeci,2011,F,,0,0
 10882340,Vansh Shah,2010,M,1482,40,1
-10882359,Wayne Joe Njarumi,2011,M,1845,40,0
+10882359,Wayne Joe Njarumi,2011,M,1886,40,0
 10882367,Amos Kibitok,1997,M,,0,0
 10882375,Ben Ogutu,1993,M,,0,0
 10882383,Chepkochoi Onesmus,1988,M,,0,0
@@ -8227,7 +8227,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10882472,James Wangari,1994,M,,0,0
 10882480,Jared Mutai,1998,M,,0,0
 10882499,Kipkemei Geoffrey,2000,M,,0,0
-10882502,Maguor Deng Ghiet,2002,M,1705,40,0
+10882502,Maguor Deng Ghiet,2002,M,1743,20,0
 10882510,Maliqbhai Jamal,1996,M,,0,0
 10882529,Mitchell Jepchumba,2013,M,,0,0
 10882537,Victor Kiprono Ruto,2002,M,1704,40,0
@@ -8437,7 +8437,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10884572,Wesley Kimani,2012,M,,0,0
 10884580,Wesley Ochieng,2007,M,,0,0
 10884599,Wiarol John,2009,M,,0,0
-10884602,Will Maina,2014,M,1426,40,0
+10884602,Will Maina,2014,M,1451,40,0
 10884610,Willam Mwaniki,2014,M,,0,0
 10884629,William Kilei,2009,M,,0,0
 10884637,William Thuo,2008,M,,0,0
@@ -8459,14 +8459,14 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10884793,Wisdom Mugi,2014,M,,0,0
 10884807,Wisdom Jakinda,2017,M,,0,0
 10884815,Wisdom Wonder,2017,M,,0,0
-10884823,Witness Omoyo,2007,M,1651,40,0
+10884823,Witness Omoyo,2007,M,1636,40,0
 10884831,Wyclef Kisaka,2014,M,,0,0
 10884840,Wycliffe Otieno,2011,M,,0,0
 10884858,Xavier Odero,2012,M,,0,0
 10884866,Xavier Angela,2016,F,,0,0
 10884874,Xavy Thuo,2014,M,,0,0
 10884882,Yadiel Baraka,2018,M,,0,0
-10884890,Yator Mugo Waikwa,2014,M,1548,40,0
+10884890,Yator Mugo Waikwa,2014,M,1523,40,0
 10884904,Yego Berur Rerimoi,2011,M,,0,0
 10884912,Young Martin,2016,M,,0,0
 10884920,Yuki Masa,2010,M,,0,0
@@ -8751,7 +8751,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10887717,Brain Gitau,2008,M,,0,0
 10887725,Bramuel Oduor,2008,M,,0,0
 10887733,Brandon Njau,2009,M,,0,0
-10887741,Brian Ayodi Chinda,2008,M,1445,40,0
+10887741,Brian Ayodi Chinda,2008,M,1445,40,1
 10887750,Brian Kangogo,2008,M,,0,0
 10887768,Brian Kipkorir,2008,M,,0,0
 10887776,Brian Kiptoo,2008,M,,0,0
@@ -9033,7 +9033,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10890530,Fleria Malweya,2009,F,,0,0
 10890548,Fredah Wangari,2008,F,,0,0
 10890556,Caro Melliano,2008,F,,0,0
-10890564,Eugene Zablon,2007,M,1496,20,0
+10890564,Eugene Zablon,2007,M,1523,20,0
 10890572,Deborah Delight,2010,F,,0,0
 10890580,Durline Karimi,2011,F,,0,0
 10890599,Edeva Mukami,2011,F,,0,0
@@ -9063,12 +9063,12 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10890831,Kemboi Elly Kipkogei,2004,M,1745,40,0
 10890840,Moegi Jeremiah Monange,2003,M,1701,40,0
 10890858,Nyasaka Agnes Obonyo,2003,F,,0,0
-10890866,Kihara Wambui Esther,2004,F,,0,0
+10890866,Kihara Wambui Esther,2004,F,1460,40,0
 10890874,Obull Sheryl Amondi,2003,F,,0,0
 10890882,Mwende Yvonne,2003,F,,0,0
 10890890,Moegi Nehemiah obuya,2002,M,,0,0
 10890904,Mahugu John,1977,M,,0,0
-10890912,Koech Noreen Cherono,2006,F,1492,40,0
+10890912,Koech Noreen Cherono,2006,F,1466,40,0
 10890920,Nyamai Paul,2000,M,,0,0
 10890939,Nkatha G Haggai,2000,M,,0,0
 10890947,Oduori Milton Babu,2002,M,,0,0
@@ -9119,7 +9119,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10891390,Makena Velma,2008,F,,0,0
 10891404,Njeri Terry Nyokabi,2008,F,,0,0
 10891412,Olesambu Adianca,2008,F,,0,0
-10891420,"Atem Gak, Ngong",2006,M,2094,20,0
+10891420,"Atem Gak, Ngong",2006,M,2093,20,0
 10891439,"Deng Atem, Garang",2009,M,1661,40,0
 10891447,"Mach Nhial, Chol",2000,M,,0,0
 10891455,"Minane Amire, Niyogushimajustin",2006,M,,0,0
@@ -9130,8 +9130,8 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10891501,"Mach Ayuen, Amer",2010,F,,0,0
 10891510,"Mario, Sylvia Tete",2008,F,,0,0
 10891528,"Guya Akuno, Ina",1990,F,,0,0
-10891536,"Deng Achuoth, Atem",2003,M,1967,40,0
-10891544,"Nyok Ayual, Jock",2005,M,1804,40,0
+10891536,"Deng Achuoth, Atem",2003,M,1923,40,0
+10891544,"Nyok Ayual, Jock",2005,M,1802,40,0
 10891552,Odhiambo Cynthia Adhiambo,1982,F,,0,0
 10891560,Chelimo Hellen,1981,F,,0,0
 10891579,Delwyn Eve,2011,F,,0,0
@@ -9152,7 +9152,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10891722,Jian Gakungi,2010,M,,0,0
 10891730,Tinashe Ngina,2010,F,,0,0
 10891749,Claudette Akongo,2004,F,,0,0
-10891757,Luke Evans Mnengwa,2002,M,,0,0
+10891757,Luke Evans Mnengwa,2002,M,1500,40,0
 10891765,Victoria Micheni,1985,F,,0,0
 10891773,Winston Makanga,1981,M,1544,40,0
 10891781,Sean Muriu,2014,M,,0,0
@@ -9232,7 +9232,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10892524,Boston Palanga,2001,M,,0,0
 10892532,Miriam Kitonga,2000,F,,0,0
 10892540,Wambui Dennis Muli,1995,M,,0,0
-10892559,Joseph Gathogo,2001,M,1725,20,0
+10892559,Joseph Gathogo,2001,M,1751,20,0
 10892567,Morgan Israel,2005,M,,0,0
 10892575,Immanuel Taye,2009,M,,0,0
 10892583,Kerry Edwin,2004,M,1435,40,1
@@ -9246,7 +9246,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10892664,Joyce Ndiritu,2006,F,,0,0
 10892672,Tyrese Jack,2007,M,,0,0
 10892680,Peter Gitau,2003,M,,0,0
-10892699,Wisley Oriki,2005,M,1695,20,0
+10892699,Wisley Oriki,2005,M,1703,20,0
 10892702,Stephen Munga,2007,M,,0,0
 10892710,Willy Namwamba,2010,M,1623,40,1
 10892729,Ezekiel Karuhi,2010,M,,0,0
@@ -9268,7 +9268,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10892885,Tomas Muiruri,2003,M,,0,0
 10892893,John Hope Mumo,2011,M,,0,0
 10892907,Nzioki Kingsley,2017,M,,0,0
-10892915,Rochelle Maria,2013,F,1472,40,0
+10892915,Rochelle Maria,2013,F,1487,40,0
 10892923,Winston Maina Wachiuri,2015,M,,0,0
 10892931,Darrell Baraka,2012,M,,0,0
 10892940,Kaylan Dior,2018,M,,0,0
@@ -9354,14 +9354,14 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10893741,Mercy Wamunyu,1985,F,,0,0
 10893750,Lina Grace,1987,F,,0,0
 10893768,Faith Nyambura Gachihi,1998,F,1543,40,0
-10893776,Dickson Gitari,1973,M,1569,40,0
+10893776,Dickson Gitari,1973,M,1569,40,1
 10893784,Caroline Adema Vulimu Mmata,1982,F,,0,0
 10893792,Yusuf Njoroge Githuah,1966,M,,0,0
 10893806,Abubakar Talib,2007,M,,0,0
 10893814,Atieno Belinda,2002,F,,0,0
-10893822,Ovita Brian,1998,M,1512,40,0
+10893822,Ovita Brian,1998,M,1548,40,0
 10893830,Gicharu Dylan,2009,M,1465,40,1
-10893849,KitongaMirriam,2000,F,1418,40,0
+10893849,Kitonga Mirriam,2000,F,1418,40,0
 10893857,Murunga Joshua,2000,M,,0,0
 10893865,Ahmed Hamza,2000,M,,0,0
 10893873,Kamoni Mercy,1978,M,,0,0
@@ -9390,7 +9390,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10894101,Oigara Austin,2006,M,,0,0
 10894110,Galaiya Hitansh,2018,M,,0,0
 10894128,Yator Jesse,2009,M,,0,0
-10894136,Osteen Joel,2011,M,1608,40,0
+10894136,Osteen Joel,2011,M,1618,40,0
 10894144,Mwangi Moses,2009,M,,0,0
 10894152,Wenendi Xue,2013,M,,0,0
 10894160,Marwa Stanley,2004,M,,0,0
@@ -9405,10 +9405,10 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10894250,Otieno Derrick Oduor,2002,M,,0,0
 10894268,Jael Ruby Tendet,2019,F,,0,0
 10894276,Joy Wanjiru Kariuki,2015,F,,0,0
-10894284,Isoe Norah Moraa,2006,F,,0,0
+10894284,Isoe Norah Moraa,2006,F,1584,40,0
 10894292,Alpha Savali,2010,M,,0,0
 10894306,Brian Savali,2017,M,,0,0
-10894314,Ongeri Moses Obure,2002,M,1483,40,0
+10894314,Ongeri Moses Obure,2002,M,1532,40,0
 10894322,Andiwo Alex Owidhi,1990,M,,0,0
 10894330,Munyeki Isaac,1981,M,,0,0
 10894349,Chilson Mbehero,1996,M,,0,0
@@ -9418,13 +9418,13 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10894381,Asayr Shaafi Abdi,2000,M,,0,0
 10894390,Karanja Victor .N,2002,M,,0,0
 10894403,Duop Madit,1999,M,1740,40,1
-10894411,Arshavin Thuku,2011,M,1477,40,0
+10894411,Arshavin Thuku,2011,M,1477,40,1
 10894420,Prince Anand Njenga,2015,M,,0,0
 10894438,Hazel Nafuna,2013,F,,0,0
 10894446,Aarush Mithul Navale,2018,M,,0,0
 10894454,Eliana Ella,2013,F,1430,40,0
 10894462,Sadiq Asman,2014,M,,0,0
-10894470,Mwaniki Joseph Gacura,2013,M,1462,40,0
+10894470,Mwaniki Joseph Gacura,2013,M,1406,40,0
 10894489,Mwaniki Christian Mwangi,2009,M,,0,0
 10894497,Frankline Odembe,2006,M,1658,40,0
 10894500,Antwan Jayson,2019,M,,0,0
@@ -9457,15 +9457,15 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10894772,Elsie Maingi,2010,F,,0,0
 10894780,Shakira Brenda,2010,F,,0,0
 10894799,Keziah Wangari,2010,F,,0,0
-10894802,Kay Koinange,2009,M,1663,40,0
+10894802,Kay Koinange,2009,M,1663,40,1
 10894810,D. K. C. Tarus,1968,M,,0,0
-10894829,Murigu Kanuri,2013,M,1557,40,0
+10894829,Murigu Kanuri,2013,M,1572,40,0
 10894837,Nyaribo Ava Nyaboke,2012,F,,0,0
 10894845,Njeri Sophie,2013,F,,0,0
 10894853,Mburu Daniel,2011,M,,0,0
 10894861,Godgray Onywere Ochako,2001,M,,0,0
 10894870,Harold Irungu,2006,M,1596,40,0
-10894888,Frankline Nyaanga,2004,M,1607,40,0
+10894888,Frankline Nyaanga,2004,M,1607,40,1
 10894896,Derry Maari,2007,M,1500,40,0
 10894900,Brenda Naserian,2005,F,,0,0
 10894918,Hislope Lemako,2006,F,,0,0
@@ -9477,7 +9477,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10894977,Moses Jibwavi Musalia,1998,M,,0,0
 10894985,Wendy Onjoro Gladys,2000,F,,0,0
 10894993,Alfred Gichaga Kariuki,2008,M,,0,0
-10895000,Amos Wayne,2005,M,1857,20,0
+10895000,Amos Wayne,2005,M,1949,20,0
 10895019,Muriithi Murimi,2013,M,,0,0
 10895027,Daniel Kahonje,2014,M,,0,0
 10895035,Jayden Ogeto,2010,M,,0,0
@@ -9493,15 +9493,15 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10895132,Myles Hawi,2016,M,,0,0
 10895140,Jamin Migwi,2015,M,,0,0
 10895159,Jason Maina,2004,M,,0,0
-10895167,Milan Suter,2011,F,1413,40,0
-10895175,Alexander Muriithi,1993,M,1653,40,0
+10895167,Milan Suter,2011,F,1401,40,0
+10895175,Alexander Muriithi,1993,M,1472,40,0
 10895183,Allan Njenga,2012,M,,0,0
 10895191,Jayden Thirikwa,2013,M,,0,0
 10895205,Kayden Kariuki,2013,M,,0,0
 10895213,Veronica Wanjiku,2011,F,,0,0
 10895221,Hillary Odede,2002,M,,0,0
 10895230,Maureen Wamaitha,2003,F,,0,0
-10895248,Boniface Wagoya,2003,M,1775,40,0
+10895248,Boniface Wagoya,2003,M,1747,20,0
 10895256,Joseph Bryme,2006,M,,0,0
 10895264,Sonia Natasha,2003,F,,0,0
 10895272,Maisha Mungwari,2003,F,,0,0
@@ -9518,7 +9518,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10895388,Alex Juma,2004,M,1672,40,0
 10895396,Benjamin Kyule,2009,M,,0,0
 10895400,Buno Wato,1989,M,1615,40,0
-10895418,Collins Muoki. K,2005,M,1759,20,0
+10895418,Collins Muoki. K,2005,M,1718,20,0
 10895426,Collins Otieno,1997,M,,0,0
 10895434,Emmanuel Eskut,1999,M,,0,0
 10895442,Fred Makori,1982,M,,0,0
@@ -9578,7 +9578,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10895981,Kisali Kelvin,1985,M,,0,0
 10895990,Sifuna Allan,2000,M,,0,0
 10896007,Ngure Georgina,2001,F,,0,0
-10896015,Maiyani Oloitiptip Trevor,2017,M,1412,40,0
+10896015,Maiyani Oloitiptip Trevor,2017,M,,0,0
 10896023,Onesmus Noel Ondieki,2002,M,,0,0
 10896031,Ogoro Nelson,1996,M,,0,0
 10896040,Mungai Lewis Njoroge,2008,M,,0,0
@@ -9609,7 +9609,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10896295,Nicole Ajackaa,2011,F,1567,40,0
 10896309,Chimwani John,1993,M,1563,40,1
 10896317,Lumoni Aaron Gad,1960,M,,0,0
-10896325,Abala Jeremy,2007,M,1723,40,0
+10896325,Abala Jeremy,2007,M,1723,40,1
 10896333,kisiangani Arnold wekesa,1991,M,,0,0
 10896341,Wakholi Boniface Billy,1981,M,,0,0
 10896350,Chiman Garang Chiman,2000,M,1832,20,0
@@ -9627,13 +9627,13 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10896473,Wiseman Collins Ochieng,2002,M,1756,40,1
 10896481,David Juma,1981,M,,0,0
 10896490,Eugene Knights,2001,M,1711,40,1
-10896503,Migitha James,2004,M,1575,20,0
+10896503,Migitha James,2004,M,1563,20,0
 10896511,Ngumo Davis Rimiru,2017,M,,0,0
 10896520,Satya Shroff,1994,M,1483,40,0
 10896538,Ahmed Abdullahi Leith,2010,M,,0,0
 10896546,Ayaan Sandip Kantaria,2017,M,,0,0
 10896554,Bunyalli Annette Omole,2014,F,,0,0
-10896562,Evans Lmelita Oloishuro,1995,M,1748,40,0
+10896562,Evans Lmelita Oloishuro,1995,M,1748,40,1
 10896570,Junior Esther caleb Anthony,2011,M,,0,0
 10896589,Odemu Joel Amuyunzu,1986,M,,0,0
 10896597,Saumya Saini,2010,F,,0,0
@@ -9660,7 +9660,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10896805,Walter Amos Luzinga,1988,M,,0,0
 10896813,Alex Asakha,2009,M,,0,0
 10896821,Amugune Ephrahim,2006,M,,0,0
-10896830,Angolo Henry,2009,M,1576,40,0
+10896830,Angolo Henry,2009,M,1576,40,1
 10896848,Angulinda Stanley,1999,M,,0,0
 10896856,Bongani Rama Rao,1978,M,,0,0
 10896864,Brighton Kibet,2011,M,,0,0
@@ -9668,7 +9668,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10896880,Durga Guttula,1980,M,,0,0
 10896899,Elvis Waiguru,2009,M,,0,0
 10896902,Frank Maina,2006,M,,0,0
-10896910,Gekonge Gideon,2005,M,1810,40,0
+10896910,Gekonge Gideon,2005,M,1768,20,0
 10896929,Harrison Joseph,2004,M,,0,0
 10896937,Hezron Cheruiyot,2003,M,,0,0
 10896945,Isaac Baraka,2008,M,,0,0
@@ -9746,26 +9746,26 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10897666,Kerubo Mirelle,2008,F,,0,0
 10897674,Omondi Kevin Odhiambo,1995,M,,0,0
 10897682,Njuguna Judy Gathoni,2001,F,,0,0
-10897690,Leone David,2003,M,1769,20,0
+10897690,Leone David,2003,M,1773,20,0
 10897704,Rishaan Nathwani,2014,M,,0,0
 10897712,Shivam Nathwani,2017,M,,0,0
 10897720,Navdeep Vinod Kumar,2016,M,,0,0
 10897739,Ryan Zuffie,2011,M,,0,0
 10897747,Rene Michael Witila,2010,M,,0,0
 10897755,Ramsey Amimo,2011,M,,0,0
-10897763,Irungu Morris Maina,2002,M,1751,40,0
+10897763,Irungu Morris Maina,2002,M,1770,40,0
 10897771,Tak Sanjay,1972,M,,0,0
 10897780,Shlok Shah,2006,M,,0,0
 10897798,Gideon Parsalelo,2004,M,,0,0
 10897801,Ronak Agarwal,2008,M,,0,0
-10897810,Clinton Muriithi Munene,2001,M,1640,40,0
+10897810,Clinton Muriithi Munene,2001,M,1549,40,0
 10897828,Nelvin Mundia,2002,M,1621,40,0
 10897836,Daniel Mungao,2003,M,,0,0
-10897844,Edwin Owen,2003,M,1810,20,0
+10897844,Edwin Owen,2003,M,1804,20,0
 10897852,Amin Mohammed,2002,M,,0,0
 10897860,Njagi Princewill Mutugi,2013,M,1648,40,0
 10897879,Savant Diptanshu Sandeep,2008,M,,0,0
-10897887,Macharia Tedy Wainaina,2007,M,1620,40,0
+10897887,Macharia Tedy Wainaina,2007,M,1617,40,0
 10897895,Jadav Aayansh Chiragkumar,2015,M,,0,0
 10897909,Jadav Vedansh ChiragKumar,2011,M,,0,0
 10897917,Mudenyo Baraka Jackson,2017,M,1506,40,0
@@ -9779,7 +9779,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10897992,Chirchir Rovers Kiprono,2006,M,1551,40,1
 10898000,Franck Otieno,2002,M,1535,40,0
 10898018,Godluck Githinji,2010,M,,0,0
-10898026,Grace Ombitsa,2010,F,1449,40,0
+10898026,Grace Ombitsa,2010,F,1426,40,0
 10898034,Hezekiah Elisha,2000,M,1566,40,1
 10898042,Jokhim Joseph,2008,M,1623,40,1
 10898050,Lynn Joy Nyamahi,2011,F,,0,0
@@ -9787,17 +9787,17 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10898077,Mwisiati Ian,2000,M,,0,0
 10898085,Wilson Ochwada,2002,M,,0,0
 10898093,Alexis Wesonga,2014,M,,0,0
-10898107,Amos Owino,2001,M,1623,40,0
+10898107,Amos Owino,2001,M,1614,40,0
 10898115,An Mersha,2013,F,,0,0
 10898123,Austin Tutu,2012,M,,0,0
-10898131,Austine Murimi,2012,M,1502,40,0
+10898131,Austine Murimi,2012,M,1482,40,0
 10898140,Bramuel Khaemba,2003,M,,0,0
 10898158,Clement Gatundu,2012,M,,0,0
 10898166,Elias Ouko,2006,M,,0,0
 10898174,Ethan Minyati,2012,M,,0,0
 10898182,Fabian Fabice Githinji,2011,M,1574,40,1
 10898190,Georgian Wangechi,2012,F,,0,0
-10898204,Gillian Della,2005,M,1556,40,0
+10898204,Gillian Della,2005,M,1556,40,1
 10898212,Glain Amukhoye,2005,M,,0,0
 10898220,Henry Oluoch,2001,M,,0,0
 10898239,Israel Njenga,2012,M,,0,0
@@ -9809,10 +9809,10 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10898298,Mambo Kyalo,2003,M,,0,0
 10898301,Mathew Nyaga,2015,M,,0,0
 10898310,Nathaniel Muriuki,2012,M,,0,0
-10898328,Nevin Munene,2013,M,,0,0
+10898328,Nevin Munene,2013,M,1407,40,0
 10898336,Peter Lusamba,2004,M,,0,0
 10898344,Quinton Gathenge,2003,M,,0,0
-10898352,Samuel Gaetano,2004,M,1775,40,0
+10898352,Samuel Gaetano,2004,M,1628,20,0
 10898360,Thomas Gitau,2003,M,,0,0
 10898379,Lubanga Kwame,2011,M,,0,0
 10898387,Georginah Wangechi,2007,F,,0,0
@@ -9820,7 +9820,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10898409,Finney Kubende,2011,M,,0,0
 10898417,Simiyu Peter,2000,M,,0,0
 10898425,Muhiu Francis Ngunju,2005,M,1475,40,0
-10898433,Macharia Michael,2001,M,1731,40,0
+10898433,Macharia Michael,2001,M,1730,40,0
 10898441,Milimu Martin,1993,M,,0,0
 10898450,Mureithi Maureen,2003,F,,0,0
 10898468,Amasakha Alex,1969,M,,0,0
@@ -9860,7 +9860,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10898808,Shana Grace Esibi,2011,F,,0,0
 10898816,Peterson Karani Mungai,2016,M,,0,0
 10898824,Getrude Njeri Seremani,2019,F,,0,0
-10898832,Leticia Wanjiru,2017,F,,0,0
+10898832,Leticia Wanjiru,2017,F,1428,40,0
 10898840,Angel Marianne Machel,2016,F,,0,0
 10898859,Karugo Timothy Maina,2018,M,,0,0
 10898867,Teresa Achieng Oluoch,2003,F,,0,0
@@ -9869,7 +9869,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10898891,Daniel Shima,2004,M,,0,0
 10898905,Lyne Rugut,2005,F,,0,0
 10898913,Patrick Wangai,2004,M,,0,0
-10898921,Judah Mwini,2002,M,1595,40,0
+10898921,Judah Mwini,2002,M,1544,40,0
 10898930,Hudson Mwanja,2005,M,,0,0
 10898948,Rembo Joyce,1998,F,,0,0
 10898956,Lucyvillian Odera,2004,F,,0,0
@@ -9898,7 +9898,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10899189,Mark Gathecha Ngara,2012,M,,0,0
 10899197,Myles Njoroge Waweru,2014,M,,0,0
 10899200,Leo Njuguna,2015,M,,0,0
-10899219,Douglas Ombuya,1987,M,1537,40,0
+10899219,Douglas Ombuya,1987,M,1537,40,1
 10899227,Rockie Patrick Mwangi Kamau,2018,M,,0,0
 10899235,Christian Karanja,2006,M,,0,0
 10899243,Muriuki Clement Macharia,1994,M,,0,0
@@ -9937,7 +9937,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 10899570,Carson Emmanuel Magawi,2016,M,,0,0
 10899588,Chase Kangere,2018,M,,0,0
 10899596,Clive-Wren Toto,2017,M,,0,0
-10899600,Curtis Bett Kipngetich,2016,M,1468,40,0
+10899600,Curtis Bett Kipngetich,2016,M,,0,0
 10899618,David Israel Mumo Malla,2016,M,,0,0
 10899626,Eden Lemayian Nagilae,2017,M,,0,0
 10899634,Elia Wegesa,2018,M,,0,0
@@ -9981,8 +9981,8 @@ fide_id,name,birth_year,sex,rating,k,inactive
 46641718,"Vengarai, Aravind",2001,M,1722,20,1
 380093769,"Zamir, Zayan",2007,M,,0,0
 380105180,"Muttur, ilan",2012,M,,0,0
-554000017,Jaeger Nyamongo Omari,2011,M,1442,40,0
-554000025,Seseniah Akwe Omari,2013,F,1595,40,0
+554000017,Jaeger Nyamongo Omari,2011,M,1502,40,0
+554000025,Seseniah Akwe Omari,2013,F,1697,40,0
 554000033,Caleb Githinji,2015,M,,0,0
 554000041,Asher Benson Nyakio,2015,F,,0,0
 554000050,Alex Irungu,2002,M,,0,0
@@ -10134,7 +10134,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554001510,Hezzack Mogoa Junior,2014,M,,0,0
 554001528,James White Murimi Muriithi,2014,M,,0,0
 554001536,Jason Kibet,2014,M,1607,40,0
-554001544,Jayden Hiyari Mwamtsi,2014,M,,0,0
+554001544,Jayden Hiyari Mwamtsi,2014,M,1494,40,0
 554001552,Jayden Kiprono,2015,M,,0,0
 554001560,Jayden Mutuma Kathunkumi,2014,M,,0,0
 554001579,Jeremy Sinclaire Ngethe Karungo,2015,M,,0,0
@@ -10175,7 +10175,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554001927,Arianna Mugure Maina,2015,F,,0,0
 554001935,Elsie Wanjiru,2014,M,,0,0
 554001943,Elsie Wanjiru Kinyanjui,2014,F,,0,0
-554001951,Faith Muthoni Kaguma,2014,F,,0,0
+554001951,Faith Muthoni Kaguma,2014,F,1479,40,0
 554001960,Florence Mwikali,2014,F,,0,0
 554001978,Alice Naima Maina,2014,F,,0,0
 554001986,Joy Elsie Kendi,2014,F,,0,0
@@ -10192,7 +10192,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554002095,Natalie Mwongeli Mutiso,2015,F,,0,0
 554002109,Natasha Memo Mukuura,2015,F,,0,0
 554002117,Neema Nambia,2014,F,,0,0
-554002125,Paraan Kavindi Miriam,2014,F,1402,40,0
+554002125,Paraan Kavindi Miriam,2014,F,1402,40,1
 554002133,Hope Hawi Ochieng,2013,F,,0,0
 554002141,Hope Njoki Kinuthia,2012,F,,0,0
 554002150,Shaline Moraa Onyari,2014,F,,0,0
@@ -10225,7 +10225,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554002427,Brian Kamunya,2012,M,,0,0
 554002435,Brian Kandie,2013,M,,0,0
 554002443,Christopher Hawi Joseph Odhiambo,2012,M,1584,40,0
-554002451,Christopher Otieno Abuodha,2012,M,1490,40,0
+554002451,Christopher Otieno Abuodha,2012,M,1452,40,0
 554002460,Dalton Munene Wainaina,2013,M,,0,0
 554002478,David Simiyu,2012,M,1702,40,0
 554002486,Dylan Jason Mwangi Njoroge,2012,M,,0,0
@@ -10234,7 +10234,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554002516,Ethan Baraka Obat,2012,M,,0,0
 554002524,Fidel Castro,2012,M,,0,0
 554002532,Gadhi Simiyu Osanya,2012,M,,0,0
-554002540,Ian Kimani Kagiri,2013,M,1439,40,0
+554002540,Ian Kimani Kagiri,2013,M,1425,40,0
 554002559,Ilnes Niyindemesha,2009,F,,0,0
 554002567,Jayden Gathuthi,2013,M,,0,0
 554002575,Jaydline Misati Busunkwi,2013,M,,0,0
@@ -10327,7 +10327,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554003440,Collins Bade,2011,M,,0,0
 554003458,Dylan Amwayi Oduor,2011,M,1516,40,1
 554003466,James Mwita,2011,M,,0,0
-554003474,Manuel Mwine Bujara,2011,M,1504,40,0
+554003474,Manuel Mwine Bujara,2011,M,1486,40,0
 554003482,Allan Kipkemoi,2009,M,,0,0
 554003490,Barack Clement,2009,M,,0,0
 554003504,Benson Kariuki,2009,M,,0,0
@@ -10415,7 +10415,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554004322,Shantel Mwania,2004,F,,0,0
 554004330,Shem Eliud,2005,M,,0,0
 554004349,Victor Ochieng,2004,M,,0,0
-554004357,Munene Brian Mugambi,2002,M,1621,40,0
+554004357,Munene Brian Mugambi,2002,M,1657,40,0
 554004365,Namale Ethan,2009,M,,0,0
 554004373,Miujiza Riley Nangabo,2015,M,,0,0
 554004381,Mudanyi Velma Oyiko,1965,F,,0,0
@@ -10427,19 +10427,19 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554004446,Adrian Kiprotich,2015,M,1499,40,0
 554004454,Arthur Danstan,2012,M,,0,0
 554004462,Barasa Victor,2004,M,,0,0
-554004470,Derick Simiyu,2004,M,1696,40,0
+554004470,Derick Simiyu,2004,M,1696,40,1
 554004489,Dickson Inyala,1998,M,,0,0
 554004497,Luvai Sammy,2008,M,,0,0
 554004500,Macharia Godwil,2008,M,,0,0
 554004519,Obadia Kimeli,2002,M,,0,0
-554004527,Ochieng Victor,2003,M,1572,40,0
+554004527,Ochieng Victor,2003,M,1569,40,0
 554004535,Douglas Sogomo,1984,M,,0,0
 554004543,Prismus Wekesa,2001,M,,0,0
 554004551,Rotich Adrian,2008,M,,0,0
 554004560,Kipketer Edwin,1992,M,,0,0
 554004578,Ndamwe Shaban Namasake,1993,M,,0,0
 554004586,Nayaka Brian,1996,M,,0,0
-554004594,Sikuku Leonard,1989,M,1595,40,0
+554004594,Sikuku Leonard,1989,M,1595,40,1
 554004608,Murangiri Kelvin,1998,M,,0,0
 554004616,Gitahi Samuel Kariuki,2003,M,,0,0
 554004624,Makokha Primus Wekesa,2001,M,,0,0
@@ -10488,8 +10488,8 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554005051,Peter Njuguna,1996,M,,0,0
 554005060,Agwenge Justus,2000,M,,0,0
 554005078,Charity Kulei,2008,F,,0,0
-554005086,Elvis Muigai Kamau,2010,M,1763,40,0
-554005094,Brayden Kariuki,2009,M,1472,40,0
+554005086,Elvis Muigai Kamau,2010,M,1800,40,0
+554005094,Brayden Kariuki,2009,M,1472,40,1
 554005108,Trizah Wanjiru,2009,F,1402,40,1
 554005116,Ronnicah Pendo,2016,F,,0,0
 554005124,Matthias Kariuki Cherere,2018,M,1684,40,0
@@ -10505,7 +10505,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554005221,Saini Shivya,2012,F,,0,0
 554005230,Darren Kibali Daniel,2016,M,,0,0
 554005248,Gareth Ndhiwa,2015,M,,0,0
-554005256,Malene Makuba,2010,F,1729,40,0
+554005256,Malene Makuba,2010,F,1674,40,0
 554005264,Donald Kiprop,2000,M,,0,0
 554005272,Eilan Njuguna,2015,M,,0,0
 554005280,Ogamba Jane Moraa,2005,F,,0,0
@@ -10546,7 +10546,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554005639,Jack Geofrey Otuoma,2001,M,,0,0
 554005647,Idda Wabosha,2007,F,,0,0
 554005655,Hanks Bruno,2005,M,,0,0
-554005663,Gerald Aduda Obede,2005,M,1595,40,0
+554005663,Gerald Aduda Obede,2005,M,1638,40,0
 554005671,Fredrick Ngigi,2007,M,,0,0
 554005680,Douglas Oboung,2010,M,,0,0
 554005698,Doreen Nkirote,1999,F,,0,0
@@ -10581,14 +10581,14 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554005981,Stanley Amayo,2005,M,,0,0
 554005990,Emmanuel Njenga,2004,M,,0,0
 554006007,James Gitonga,2006,M,1603,40,0
-554006015,Justin Kariuki,2005,M,1583,40,0
+554006015,Justin Kariuki,2005,M,1553,40,0
 554006023,Larry Kipkemboi,2004,M,,0,0
 554006031,Robinson Wafula,2005,M,,0,0
 554006040,Shaun Perur,2005,M,1559,40,0
 554006058,Sullivan Chris Kwe,2015,M,,0,0
 554006066,Titan Jere Oluoch,2015,M,,0,0
 554006074,Leah Rachel Lane,2014,F,,0,0
-554006082,Jeremy Aden Duke,2016,M,1562,40,0
+554006082,Jeremy Aden Duke,2016,M,1517,40,0
 554006090,Kairu Dorcas,2005,F,1575,40,0
 554006104,Chesi Gisele,2015,F,,0,0
 554006112,Njoki Zipporah,2014,F,,0,0
@@ -10610,7 +10610,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554006279,Wangu Gabrielle,2015,F,,0,0
 554006287,Jawahir Ibrahim,2016,F,,0,0
 554006295,Amin Ibrahim Ismail,2010,M,,0,0
-554006309,Austin Kibe,2013,M,1598,40,0
+554006309,Austin Kibe,2013,M,1564,40,0
 554006317,Ayden Ace,2014,M,,0,0
 554006325,Baraka Levi,2010,M,,0,0
 554006333,Rita Njeri K,2017,F,,0,0
@@ -10714,7 +10714,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554007313,James Njahi,1984,M,,0,0
 554007321,Ochola Fredrick Odhiambo,1989,M,,0,0
 554007330,Trevor Wabwire,2005,M,,0,0
-554007348,Ashley Akello Guya,2005,F,,0,0
+554007348,Ashley Akello Guya,2005,F,1465,40,0
 554007356,Ivanking Kariuki Kioko,2016,M,,0,0
 554007364,Brian Mutua Wambua,2004,M,,0,0
 554007372,Kenneth David Lusichi,2005,M,,0,0
@@ -10756,7 +10756,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554007739,Kaigi Jeremy Mwangi,2016,M,,0,0
 554007747,Rony Siso,2008,M,,0,0
 554007755,Harun Haji,2009,M,,0,0
-554007763,Ethan Mwenda Kinoti,2015,M,,0,0
+554007763,Ethan Mwenda Kinoti,2015,M,1557,40,0
 554007771,John Okello Oluoch,1980,M,1404,40,0
 554007780,Stephen Ochieng Magolo,1998,M,,0,0
 554007798,Joseph Waweru,2001,M,,0,0
@@ -10881,14 +10881,14 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554008980,Rani Waithera,2015,F,,0,0
 554008999,Annamarie Wairimu,2019,F,,0,0
 554009006,Ketya Julie,2015,F,,0,0
-554009014,Patrick Mukhwana Lumbasi,1968,M,1460,40,1
-554009022,Vincent Muturi Gakere,1994,M,1547,40,0
-554009030,Kantuli Isaac Saruni,1989,M,1638,40,1
+554009014,Patrick Mukhwana Lumbasi,1968,M,1486,40,0
+554009022,Vincent Muturi Gakere,1994,M,1508,40,0
+554009030,Kantuli Isaac Saruni,1989,M,1588,40,0
 554009049,Brian James Onduso,1997,M,,0,0
 554009057,Jackline Jelagat,1999,F,,0,0
-554009065,Nichodemus Koira Karitie,1977,M,1661,40,0
-554009073,Achol Agot,2002,M,1749,40,0
-554009081,Maurice Omondi Aduda,1974,M,1640,40,0
+554009065,Nichodemus Koira Karitie,1977,M,1648,40,0
+554009073,Achol Agot,2002,M,1745,20,0
+554009081,Maurice Omondi Aduda,1974,M,1682,20,0
 554009090,Emmanuel Wanjala,2002,M,1594,40,0
 554009103,Joseph Kimani,2005,M,1528,40,0
 554009111,Clinton Mulinya,1992,M,,0,0
@@ -10899,7 +10899,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554009162,Job Musembi,1997,M,,0,0
 554009170,Joseph Otieno,2003,M,,0,0
 554009189,Kevin Mbugua,2005,M,,0,0
-554009197,Meisi Tamar,1989,F,1490,40,1
+554009197,Meisi Tamar,1989,F,1436,40,0
 554009200,Muthama Mwololo,1999,M,,0,0
 554009219,Mzee Tamani Emmanuel,2003,M,,0,0
 554009227,Otieno James Nyamori,2005,M,,0,0
@@ -10935,11 +10935,11 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554009529,Renee Wood,2006,F,,0,0
 554009537,Stacy Makini,2005,F,,0,0
 554009545,Zakaria Ahmed,2006,M,,0,0
-554009553,Robernal Simard,2007,M,1557,40,0
+554009553,Robernal Simard,2007,M,1624,40,0
 554009561,Andrew Kibiwott Chepkerio,2001,M,1677,40,0
 554009570,Okwiri Dhillo Emmanuel,2002,M,1589,40,0
 554009588,Jacob Hunter,1975,M,,0,0
-554009596,Mercelino Thuku,2003,M,1641,40,0
+554009596,Mercelino Thuku,2003,M,1805,20,0
 554009600,Christian K Nyukuri,2007,M,,0,0
 554009618,Jairus Jairoh Kreaner,2003,M,,0,0
 554009626,Masai Tom,1969,M,,0,0
@@ -10981,16 +10981,16 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554009987,Dorene Moraa,2004,F,,0,0
 554009995,Brenda Nasiche,2004,F,,0,0
 554010004,Valeria Mariam,2006,F,,0,0
-554010012,Deng Kuer Garang,2009,M,1729,40,0
-554010020,Prince Jacob Ambunya,2011,M,1626,40,0
+554010012,Deng Kuer Garang,2009,M,1729,40,1
+554010020,Prince Jacob Ambunya,2011,M,1626,40,1
 554010039,Deng Abuoi Chol,2008,M,1708,40,0
-554010047,Cliffton Kinyanjui Munene,2007,M,1537,40,0
-554010055,Samwel Chacha Marwa,2005,M,1743,40,0
+554010047,Cliffton Kinyanjui Munene,2007,M,1556,40,0
+554010055,Samwel Chacha Marwa,2005,M,1686,40,0
 554010063,Jaden Msafiri,2004,M,1557,40,0
-554010071,Augustine Ariga,2006,M,1525,40,0
+554010071,Augustine Ariga,2006,M,1525,40,1
 554010080,Gawson Otieno,2011,M,1542,40,0
 554010098,Albright Achila,2009,M,,0,0
-554010101,Gaviril Awori,2012,M,1502,40,0
+554010101,Gaviril Awori,2012,M,1502,40,1
 554010110,Dan Otudo,2015,M,,0,0
 554010128,Jeremiah Ayiik Elia,2004,M,1439,40,0
 554010136,Terry Otudo,2013,F,,0,0
@@ -11014,12 +11014,12 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554010314,Hillary Louise,2004,M,,0,0
 554010322,Kamau Eric,2006,M,,0,0
 554010330,Kasunzu Peter Andre,2004,M,,0,0
-554010349,Kipchumba Job,2002,M,1574,40,0
-554010357,Mburu Alex,2005,M,1600,40,0
+554010349,Kipchumba Job,2002,M,1574,40,1
+554010357,Mburu Alex,2005,M,1600,40,1
 554010365,Mukikayi Isaac,2016,M,,0,0
 554010373,Muthiani Abraham,2004,M,,0,0
 554010381,Mwangi Starford,2012,M,,0,0
-554010390,Geofrey Nyabuto,2000,M,1760,40,0
+554010390,Geofrey Nyabuto,2000,M,1760,40,1
 554010403,Jayden Odhiambo,2012,M,,0,0
 554010411,Ouma Brian,1993,M,,0,0
 554010420,Ralph Royford Muthomi,2006,M,1457,40,0
@@ -11046,13 +11046,13 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554010632,Levi Marco,2014,M,,0,0
 554010640,Lisa Shanie Edemba,2015,F,,0,0
 554010659,Precious Makena,2003,F,,0,0
-554010667,Tyron Gaya,2009,M,1568,40,0
+554010667,Tyron Gaya,2009,M,1568,40,1
 554010675,Emmanuel Wekesa,1991,M,,0,0
 554010683,Clement Onyango,2005,M,,0,0
-554010691,Hillary Mukabwa,2000,M,1434,40,0
+554010691,Hillary Mukabwa,2000,M,1434,40,1
 554010705,Mark Kisia,2008,M,,0,0
 554010713,Yvonne Kageha Khanari,2007,F,,0,0
-554010721,Ayabei Shadrack,2000,M,1468,40,0
+554010721,Ayabei Shadrack,2000,M,1468,40,1
 554010730,Muhseen Hassan,1992,M,,0,0
 554010748,Thomas Morara,2006,M,1468,40,0
 554010756,Amani Anastasia,2010,F,,0,0
@@ -11060,7 +11060,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554010772,Wesley Haar Lueth,2016,M,,0,0
 554010780,Emmanuel Agape Maina,2002,M,,0,0
 554010799,Josses Mburu Nganga,2009,M,,0,0
-554010802,Newman Mochoge Onyinkwa,2003,M,1673,40,0
+554010802,Newman Mochoge Onyinkwa,2003,M,1661,40,0
 554010810,Ndeto Masika,2009,M,,0,0
 554010829,Ntella Moses,2000,M,,0,0
 554010837,Ryan Thuo Ranji,2016,M,,0,0
@@ -11091,7 +11091,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554011086,Sada Clara Mbodze,2010,F,,0,0
 554011094,Trevor Wanjora,2010,M,,0,0
 554011108,Addy Tyrone,2005,F,,0,0
-554011116,Meshack Njukia,2004,M,,0,0
+554011116,Meshack Njukia,2004,M,1628,40,0
 554011124,Samuel Chacha,2005,M,,0,0
 554011132,Melton Gicheru,2016,M,,0,0
 554011140,Aviel Wale,2016,M,,0,0
@@ -11102,9 +11102,9 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554011191,Ethan Gichuru,2011,M,,0,0
 554011205,John Ngaii,1994,M,,0,0
 554011213,Nardos Demeke,2003,M,,0,0
-554011221,Washington Omondi,2003,M,1836,40,0
+554011221,Washington Omondi,2003,M,1729,40,0
 554011230,Jerop Magdaline,2005,F,,0,0
-554011248,Yvonne Wanja,2003,F,1554,40,0
+554011248,Yvonne Wanja,2003,F,1468,40,0
 554011256,Kayden Gichuhi,2016,M,,0,0
 554011264,Ellaine Nyaguthii,2014,F,,0,0
 554011272,Silvia Mitemi,2003,F,,0,0
@@ -11113,7 +11113,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554011302,Brian Kipchirchir,1998,M,,0,0
 554011310,Jamal Ogelo,2016,M,,0,0
 554011329,Douglas Ndonga,1979,M,1476,40,0
-554011337,Don Malingu,2004,M,1496,40,0
+554011337,Don Malingu,2004,M,1491,40,0
 554011345,Simon Njororge,2006,M,,0,0
 554011353,Hope Wambui,2011,M,,0,0
 554011361,Josiah Mungai,2014,M,,0,0
@@ -11127,7 +11127,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554011442,Abraham Libendi,1999,M,,0,0
 554011450,Festus Kwambai,2000,M,,0,0
 554011469,Sharon Tanui,1998,F,,0,0
-554011477,Trevor Saudi,2000,M,1613,40,0
+554011477,Trevor Saudi,2000,M,1674,40,0
 554011485,Christian Shemi,2002,M,,0,0
 554011493,Collins Muganzi,2007,M,,0,0
 554011507,David Ngugi,2007,M,,0,0
@@ -11197,7 +11197,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554012147,Ryan Mungai Nganga,2007,M,,0,0
 554012155,Sydney Muthoki,2007,F,,0,0
 554012163,Nzioki Jabari Mutua,2013,M,,0,0
-554012171,Annan Lewis,2007,M,1672,40,0
+554012171,Annan Lewis,2007,M,1754,40,0
 554012180,Kinuthia Marley Macharia,2011,M,,0,0
 554012198,Mwanza Grant Mwangi,2015,M,,0,0
 554012201,Jaheim Lalashe,2018,M,,0,0
@@ -11251,7 +11251,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554012686,Oloo Jeffrey James,2002,M,,0,0
 554012694,Omondi Collins,2003,M,,0,0
 554012708,Sabsabi Joshua Kipkoech,2008,M,,0,0
-554012716,Too Felix,2004,M,1717,40,0
+554012716,Too Felix,2004,M,1762,40,0
 554012724,Wambui Linet,2003,F,,0,0
 554012732,Wambui Melissa,2006,F,,0,0
 554012740,Wanjiku Hadassah,2008,F,,0,0
@@ -11265,7 +11265,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554012821,Titus Guthua Mejah,2001,M,,0,0
 554012830,Mugo Samuel,2001,M,,0,0
 554012848,Njuguna Collins Peterson Kigo,2003,M,,0,0
-554012856,Philemon Kiprono,2002,M,,0,0
+554012856,Philemon Kiprono,2002,M,1894,40,0
 554012864,Ezra Nyangaresi,2004,M,,0,0
 554012872,Benson Mwangi Irungu,2005,M,,0,0
 554012880,Amala Ranny,2003,M,,0,0
@@ -11285,7 +11285,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554013020,Sada Fenny,2010,F,,0,0
 554013038,Muthu kumaran Harish kumar,2018,M,,0,0
 554013046,Kahindi Silas Baraka,2009,M,,0,0
-554013054,Brandon Ben Mwangi Kuria,2010,M,,0,0
+554013054,Brandon Ben Mwangi Kuria,2010,M,1479,40,0
 554013062,Videlis Kiprop,2004,M,,0,0
 554013070,Nicholas Kiprotich,1997,M,,0,0
 554013089,Ethern Peter,2015,M,,0,0
@@ -11315,7 +11315,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554013321,Vidal Muigai,2015,M,,0,0
 554013330,Hemax Vipin Kandamparambil,2015,M,,0,0
 554013348,Hastin Vipin Kandamparambil,2017,M,,0,0
-554013356,Given Adriel Walunywa,2016,M,1594,40,0
+554013356,Given Adriel Walunywa,2016,M,1550,40,0
 554013364,Hassan Mangale,2016,M,,0,0
 554013372,Lekisha Vyas,2009,F,,0,0
 554013380,Tania Amor,2013,F,,0,0
@@ -11408,7 +11408,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554014255,Jeremy Munroe,2001,M,,0,0
 554014263,Nelson Atuti,1994,M,,0,0
 554014271,Stephen Nyariki Maronda,2004,M,,0,0
-554014280,Titus Morwani,2006,M,1839,40,0
+554014280,Titus Morwani,2006,M,1787,40,0
 554014298,William Waweru,2004,M,,0,0
 554014301,Ian Otieno Magus,2003,M,,0,0
 554014310,Allan Kimtai,2004,M,,0,0
@@ -11433,7 +11433,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554014506,Gloria Nekoye,2012,F,,0,0
 554014514,Hailey Hiether,2012,F,,0,0
 554014522,Yuvaan Shankar Mathur,2020,M,,0,0
-554014530,Neriah Olive,2018,F,,0,0
+554014530,Neriah Olive,2018,F,1426,40,0
 554014549,Reina Joy Jeptoo,2017,F,,0,0
 554014557,Dhruv Singh Bisht,2020,M,,0,0
 554014565,June Shokwei Kipkemoi,2017,F,,0,0
@@ -11524,7 +11524,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554015413,Mwangi Brian Kabiru,1997,M,1566,40,0
 554015421,Kevin Kamau Mburu,2001,M,1537,40,0
 554015430,Kimani Moses Mwangi,2002,M,,0,0
-554015448,Mark Mburu Gachoka,2007,M,1563,40,0
+554015448,Mark Mburu Gachoka,2007,M,1531,40,0
 554015456,Maya Denise,2014,F,,0,0
 554015464,Meer Patel,2006,M,,0,0
 554015472,Sannidha Nandy,2017,M,,0,0
@@ -11661,8 +11661,8 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554016789,Dhangdit Garang,2004,M,,0,0
 554016797,Daniel Nyaenya,2013,M,,0,0
 554016800,Barrack Odhiambo,2009,M,,0,0
-554016819,Alex Mwangi,2004,M,1591,40,0
-554016827,Nyaruaba Raphael,1992,M,1667,20,0
+554016819,Alex Mwangi,2004,M,1638,40,0
+554016827,Nyaruaba Raphael,1992,M,1686,20,0
 554016835,Adnan Ali,2007,M,,0,0
 554016843,Mutuku Peter,2008,M,,0,0
 554016851,Peter Mosogore,2009,M,,0,0
@@ -11681,7 +11681,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554016983,David Kiragu,2003,M,,0,0
 554016991,Derrick John,2007,M,,0,0
 554017009,Ian Gachanja Manjeru,2000,M,,0,0
-554017017,Jeff Mkenya Kangale,1999,M,,0,0
+554017017,Jeff Mkenya Kangale,1999,M,1637,40,0
 554017025,Kelvin Kimutai,2006,M,,0,0
 554017033,Lawrence Kemboi,2008,M,1580,40,0
 554017041,Michael Ngugi,2006,M,,0,0
@@ -11699,7 +11699,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554017165,Tumelo Ambar Lombado,2012,M,,0,0
 554017173,James Ndungu Muchiri,1990,M,,0,0
 554017181,Brian Kiprotich,1999,M,,0,0
-554017190,Finey Ahona,2000,M,1528,40,0
+554017190,Finey Ahona,2000,M,1553,40,0
 554017203,Mburu Carl Mwangi,2004,M,,0,0
 554017211,Stephen Kamau Nyaga,1986,M,,0,0
 554017220,Shaline Wambui Chege,2008,F,,0,0
@@ -11729,7 +11729,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554017467,Wayne Abok,2007,M,,0,0
 554017475,Yokwe Poni Hastin,2007,M,,0,0
 554017483,Denzel Kioko,2002,M,,0,0
-554017491,Viscount Ongori,2004,M,,0,0
+554017491,Viscount Ongori,2004,M,1559,40,0
 554017505,Justin Nyabuto,2003,M,,0,0
 554017513,Marcus Evance,2003,M,,0,0
 554017521,Abraham Odhiambo,2002,M,,0,0
@@ -11738,7 +11738,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554017556,Alex Mbugua,2002,M,1619,40,0
 554017564,Susan Wakoko,2006,F,,0,0
 554017572,Abigael Kerina,2008,F,,0,0
-554017580,Anne Wanjiru,2006,F,1463,40,0
+554017580,Anne Wanjiru,2006,F,1404,40,0
 554017599,Ndiangui Faith,2004,F,,0,0
 554017602,Shawn Samuel,2005,M,,0,0
 554017610,Samuel Ngaira,2004,M,1620,40,0
@@ -11817,7 +11817,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554018340,Samson Karanja,2004,M,,0,0
 554018358,Praise David,2005,M,,0,0
 554018366,Titus James,2015,M,,0,0
-554018374,Asaph Ndungu,2015,M,1484,40,0
+554018374,Asaph Ndungu,2015,M,1500,40,0
 554018382,Ndirangu James Maina,2004,M,1634,40,0
 554018390,Karl John,2016,M,,0,0
 554018404,Abubakar Kamau,2013,M,,0,0
@@ -12012,7 +12012,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554020298,Goodluck Love Opiyo,2013,M,1453,40,0
 554020301,Gabrielperez Lime Iganza,2013,M,,0,0
 554020310,Ethan Muia,2012,M,,0,0
-554020328,Ethan Baraka,2013,M,,0,0
+554020328,Ethan Baraka,2013,M,1524,40,0
 554020336,Eliud Oruru,2012,M,,0,0
 554020344,Duane Wainaina,2013,M,,0,0
 554020352,Delan Kipkorir,2013,M,,0,0
@@ -12222,7 +12222,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554022398,Joseph Mwaniki,1988,M,,0,0
 554022401,Josephat Ngovi,2003,M,,0,0
 554022410,Shafi Aden,1981,M,,0,0
-554022428,Grace Ndanu,2003,F,,0,0
+554022428,Grace Ndanu,2003,F,1521,40,0
 554022436,Racheal Maina,1991,M,,0,0
 554022444,Tamara Wambui,2012,F,,0,0
 554022452,Ryan Kiptoo,2009,M,,0,0
@@ -12641,7 +12641,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554026580,Adens Michieka,1991,M,1543,40,0
 554026598,Bornaface Onaire Odongo,2010,M,,0,0
 554026601,Denzel Omondi Ochieng,2004,M,,0,0
-554026610,Eliab Kipkoech,2006,M,1595,40,0
+554026610,Eliab Kipkoech,2006,M,1566,40,0
 554026628,Hussein Mathenge Maina,1969,M,,0,0
 554026636,Jamal Ali,1998,M,,0,0
 554026644,Kelvin Kazungu George,1999,M,,0,0
@@ -12660,12 +12660,12 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554026776,Charity Kaino Chebor,2006,F,,0,0
 554026784,Pius Karanja Ndekei,1997,M,,0,0
 554026792,James Bond,2003,M,,0,0
-554026806,Martine Fidel,2006,M,,0,0
-554026814,David Ochieng Onyango,2006,M,,0,0
+554026806,Martine Fidel,2006,M,1576,40,0
+554026814,David Ochieng Onyango,2006,M,1656,40,0
 554026822,Faith Adhiambo,2000,F,,0,0
-554026830,Dianloyd Titi Wandera,2005,M,,0,0
+554026830,Dianloyd Titi Wandera,2005,M,1588,40,0
 554026849,Emily Owino,1999,F,,0,0
-554026857,Kalawi Roggers,2006,M,1664,40,0
+554026857,Kalawi Roggers,2006,M,1668,40,0
 554026865,Njiru Nicasio,1987,F,,0,0
 554026873,Ryan Kipkoech Biwott,2017,M,,0,0
 554026881,Niah Waruiru,2019,F,,0,0
@@ -12705,7 +12705,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554027225,Cornelius Ngipuo,1986,M,,0,0
 554027233,Brian Makumi,1996,M,,0,0
 554027241,Malaso Koina,1998,F,,0,0
-554027250,Solomon Theuri,1985,M,,0,0
+554027250,Solomon Theuri,1985,M,1643,40,0
 554027268,Lucky Saint,2009,F,,0,0
 554027276,Deniss Gosho,2005,M,,0,0
 554027284,Lupita Atieno,2006,F,,0,0
@@ -12721,16 +12721,16 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554027381,Ivy Kuria,1997,F,,0,0
 554027390,Blessing Elyse,2005,F,,0,0
 554027403,Idaya Liz,1999,F,,0,0
-554027411,Isaac Muuo,2000,M,,0,0
+554027411,Isaac Muuo,2000,M,1663,40,0
 554027420,Brian Kariuki,1996,M,,0,0
-554027438,Kameru Daniel,2004,M,,0,0
+554027438,Kameru Daniel,2004,M,1590,40,0
 554027446,Jeevan Sehmi,2003,M,,0,0
 554027454,Nyel Achieck,1995,M,,0,0
 554027462,Lewis Kabuthia,2002,M,,0,0
 554027470,Chol Deng Chol,1998,M,,0,0
 554027489,Florence Katharine,2006,F,,0,0
 554027497,Lyn Jerop,2006,F,,0,0
-554027500,Onyango Ooko,2002,M,,0,0
+554027500,Onyango Ooko,2002,M,1702,40,0
 554027519,Joyce Wambui,2011,F,,0,0
 554027527,Wambui Veronicah Gathoni,2004,F,,0,0
 554027535,Allan Kingori,2008,M,,0,0
@@ -12760,7 +12760,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554027772,Liam Hera Odida,2016,M,,0,0
 554027780,Faith Bosire,2001,F,,0,0
 554027799,Alpha Kalya Bett,2015,M,,0,0
-554027802,Nathan Baraka Ngugi,2011,M,1535,40,0
+554027802,Nathan Baraka Ngugi,2011,M,1506,40,0
 554027810,Kyle Muchiri Mwaura,2021,M,,0,0
 554027829,Timothy Mwangi Maina,1981,M,,0,0
 554027837,Naftali Mbuto Njogu,2007,M,,0,0
@@ -12791,13 +12791,13 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554028086,Milan Kibiwott Kogo,2019,M,,0,0
 554028094,Rodgers Murrey,1982,M,,0,0
 554028108,Baraka Muthomi,2018,M,,0,0
-554028116,Malande Crispers,2001,M,,0,0
+554028116,Malande Crispers,2001,M,1472,40,0
 554028124,Gibson Gikara Okinyi,1999,M,1564,40,0
 554028132,Japheth Yumbi,1969,M,,0,0
 554028140,George Ngethe,1969,M,,0,0
 554028159,Martha Wambui Kingori,2006,F,,0,0
 554028167,Chris Muthoka,1992,M,,0,0
-554028175,Chrispine Wawire Wafula,1997,M,1674,40,0
+554028175,Chrispine Wawire Wafula,1997,M,1643,40,0
 554028183,Joseph Kitonga,2009,M,,0,0
 554028191,Douglas Mambo,2008,M,,0,0
 554028205,Joseph Mwongela,2010,M,,0,0
@@ -13006,7 +13006,7 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554030234,Mwangi Danisha Mukuhi,2013,F,,0,0
 554030242,Munene Evans Njogu,2017,M,,0,0
 554030250,Mwenda Ezra Munene,2012,M,,0,0
-554030269,Kariuki Jayden Kimathi,2014,M,1513,40,0
+554030269,Kariuki Jayden Kimathi,2014,M,1518,40,0
 554030277,Muranja Jayden Wahinya,2014,M,1418,40,0
 554030285,Kamotho Jimmy Gichimu,2014,M,,0,0
 554030293,Kirago Natasha Nyawira,2012,F,,0,0
@@ -13328,3 +13328,133 @@ fide_id,name,birth_year,sex,rating,k,inactive
 554033454,AJ Cade,1999,M,,0,0
 554033462,Clement Nzioki Mutugi,1989,M,,0,0
 554033470,William Musyimi,2008,M,,0,0
+554033489,Arthur Shikanda Mkhuwana,2013,M,,0,0
+554033497,Albert Njoroge Kimani,2015,M,,0,0
+554033500,Stephen Mutinda Mbiti,2005,M,,0,0
+554033519,Edwin Ojowi,1994,M,,0,0
+554033527,Edmund Cheruiyot,2001,M,,0,0
+554033535,Leticia Brytel Akidiva,2016,F,,0,0
+554033543,Damian Moses,2018,M,,0,0
+554033551,Gabriel James Kamia,2017,M,,0,0
+554033560,Felicity Murugi Kimani,2019,F,,0,0
+554033578,Miguel Matheka Nyamasyo,2017,M,,0,0
+554033586,Joseph Mulwa Ndeti,2011,M,,0,0
+554033594,Andrew Kimani Macharia,2013,M,,0,0
+554033608,Nicole Wanjiru Mwangi,2016,F,,0,0
+554033616,Jude Amos,2014,M,,0,0
+554033624,Goodclay Mulji,2013,M,,0,0
+554033632,Andy Bright Koech,2016,M,,0,0
+554033640,Paul Baraka,2016,M,,0,0
+554033659,James Ochieng,2002,M,,0,0
+554033667,Adeline Thairora Ngeera,1986,M,,0,0
+554033675,Barille Sharamo,1996,M,,0,0
+554033683,Brandon Magati,2007,M,,0,0
+554033691,Briyan Lentaano,2004,M,,0,0
+554033705,Bruce Gatahi,2006,M,,0,0
+554033713,Cyrus Chepchilat,1969,M,,0,0
+554033721,Daniel Shachile,2006,M,,0,0
+554033730,Dave Ochieng,2000,M,,0,0
+554033748,David Nyaribo Omayio,1999,M,,0,0
+554033756,David Nyamu,1983,M,,0,0
+554033764,Dennis Njoroge Kinuthia,1999,M,,0,0
+554033772,Derek Kiprop,2003,M,,0,0
+554033780,Ian Blair Kamau,2005,M,,0,0
+554033799,Geoffrey Ouma,1992,M,,0,0
+554033802,Gideon Kimathi,2006,M,,0,0
+554033810,John Nyangena Abere,1996,M,,0,0
+554033829,Mark Bosire,2005,M,,0,0
+554033837,Mitchell Elsheba,2009,F,,0,0
+554033845,Munyi Nyaga,1996,M,,0,0
+554033853,Muthiani Musau,2004,M,,0,0
+554033861,Teddy Odhiambo,2008,F,,0,0
+554033870,Vincent Ogalo,1999,M,,0,0
+554033888,Wycliffe Rima Apuke,1998,M,,0,0
+554033896,Zipporah Wanjiru,2007,F,,0,0
+554033900,Angel Muthoni Macharia,2012,F,,0,0
+554033918,Erick Njongoro,1974,M,,0,0
+554033926,Gemarya Gimor Rakwaro,2018,F,,0,0
+554033934,Geramie Gikwe Rakwaro,2012,M,,0,0
+554033942,Joshua Mungai Macharia,2015,M,,0,0
+554033950,Mitchelle Njoki Macharia,2018,F,,0,0
+554033969,Dwight Kingi,2021,M,,0,0
+554033977,Allen Murithi Kiogora,2015,M,,0,0
+554033985,Banabas Maundu Muendo,1996,M,,0,0
+554033993,Paul Leshan Naikuni,2013,M,,0,0
+554034000,Calvin Cherutoi,2013,M,,0,0
+554034019,Michael Macharia Mungai,1997,M,,0,0
+554034027,Roy Okatuch,2006,M,,0,0
+554034035,Imani Sasha,2009,F,,0,0
+554034043,Lincon Muchai Manyeki,2015,M,,0,0
+554034051,Samuel Wambugu Kiboi,2020,M,,0,0
+554034060,Nathan Gikonyo Mbui,2019,M,,0,0
+554034078,Gideon Munene Wangondu,2015,M,,0,0
+554034086,Lemuel Kamau,2015,M,,0,0
+554034094,Lennox Kamau,2019,M,,0,0
+554034108,Luke Kamau,2017,M,,0,0
+554034116,Colby Klaine Mbugua,2019,M,,0,0
+554034124,Naomi Jerotich,2012,F,,0,0
+554034132,Shirlyne Jeptoo Yego,2014,F,,0,0
+554034140,Mackenzie Marianida,2015,F,,0,0
+554034159,Darrell Kivutia Mumasi,2015,M,,0,0
+554034167,David Michael,2009,M,,0,0
+554034175,Ndethui Trevor Munene,2015,M,,0,0
+554034183,Mugambi Shalom Akwar,2017,F,,0,0
+554034191,Ngaemi Jesca Nadupoi,2010,F,,0,0
+554034205,Omuyula Dennis Sumba,2009,M,1778,40,0
+554034213,Langat Patrick Kiptoo,2000,M,1857,40,0
+554034221,Namangale Davis,2000,M,,0,0
+554034230,Ngaeni Levis,2000,M,,0,0
+554034248,Ogutu Mbasu,2000,M,,0,0
+554034256,Hope Muthoni Kariuki,2011,F,,0,0
+554034264,Danson Laured Ajega Malimwa,2008,M,,0,0
+554034272,Wafukan Timothy Wanyonyi,1978,M,,0,0
+554034280,Atika Augustine,2010,M,,0,0
+554034299,Creflo Nyoike Wanjeru,2010,M,,0,0
+554034302,Ingasiani Teresa,2006,F,,0,0
+554034310,Jecinta Nyawira,2004,F,,0,0
+554034329,Manase Purity,2006,F,,0,0
+554034337,Saidah Mohammed,2002,F,,0,0
+554034345,Broomfield Rashad,1982,M,,0,0
+554034353,Chane Musa Hatibu,2012,M,,0,0
+554034361,Mwihaki Alicia Kimberly,2008,F,,0,0
+554034370,Nyakundi Alvin,2009,M,,0,0
+554034388,Mulumba Fridah,2014,F,,0,0
+554034396,Mburu Gerishon Njeri,2013,M,,0,0
+554034400,Samei Jeremy,2014,M,,0,0
+554034418,Maxuel Lemayan,2014,M,,0,0
+554034426,Wanjiru Rebecca,2005,F,,0,0
+554034434,Zakara Stephen Wereva,2014,M,,0,0
+554034442,Hadji Mohammed Juma,2009,M,,0,0
+554034450,Eliam Kigen Tililio,2017,M,,0,0
+554034469,Francis Biwott Njiru,2017,M,,0,0
+554034477,Branson Kemboi Njiru,2019,M,,0,0
+554034485,Zahra Marie Odindo,2019,F,,0,0
+554034493,Lium Hudson,2015,M,,0,0
+554034507,Justin Kimani,2015,M,,0,0
+554034515,Nathan Kiptoo Sang,2017,M,,0,0
+554034523,Jayden Simon Kahuha,2015,M,,0,0
+554034531,Kieran Chege,2015,M,,0,0
+554034540,Leewell Njue,2008,M,,0,0
+554034558,Shayne Travis,2016,M,,0,0
+554034566,Maxvier Barasa,2011,M,,0,0
+554034574,Tyler Munene Mando,2015,M,,0,0
+554034582,Qaiser Saad Iqbal,2011,M,,0,0
+554034590,Iqbal Taimoor Qaiser,2013,M,,0,0
+554034604,David Mutuma,2013,M,,0,0
+554034612,Ochieng Opiyo Erick,2001,M,,0,0
+554034620,Elvis Kinyua,2000,M,,0,0
+554034639,Ronny Mundia,2001,M,,0,0
+554034647,RICHMOND MOINDI,2010,M,,0,0
+554034655,ETHAN LUMBA OMBONGI,2012,M,,0,0
+554034663,TRACIEMERCY KWAMBOKA OMONYO,2020,F,,0,0
+554034671,TRAVON MOMANYI OMONYO,2015,M,,0,0
+554034680,SCOTTNEY AMALIA ONUONGA,2020,F,,0,0
+554034698,GIFT NYANCHOKA MACHUKA,2017,F,,0,0
+554034701,NATASHA MORAANA OKEMWA,2018,F,,0,0
+554034710,MITCHELL BONARERI MONDA,2015,F,,0,0
+554034728,AUBREY IMANI SHAHIDI,2019,F,,0,0
+554034736,GRIFFINS OCHORI MIGOSI,2019,M,,0,0
+554034744,NINEL KERUBO OGECHA,2015,F,,0,0
+554034752,DARLYNE MAGOMA MAIRURA,2016,F,,0,0
+554034760,NATALIE INAMBALI,2011,F,,0,0
+554034779,DELANEY SASHA MORAA ONSOMU,2018,F,,0,0
