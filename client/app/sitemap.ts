@@ -31,7 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let tournamentRoutes: MetadataRoute.Sitemap = []
   
   try {
-    const tournaments = await getTournaments()
+    const tournaments = await getTournaments({ includeJuniors: true })
     tournamentRoutes = tournaments.map((tournament) => ({
       url: `${BASE_URL}/tournament/${tournament.id}`,
       lastModified: tournament.end_date ? new Date(tournament.end_date) : new Date(),

@@ -1,3 +1,4 @@
+import { QualifierBadge } from '@/components/rankings/qualifier-badge'
 import Link from 'next/link'
 import { Card } from '@/components/ui/card'
 import {
@@ -254,11 +255,8 @@ export async function RankingsPageContent({ searchParams }: RankingsPageProps) {
               <CustomTableHead className="min-w-[108px] sm:min-w-[140px]">
                 <SortableHeader column="name" label="Name" basePath={rankingsBasePath} className="w-full" />
               </CustomTableHead>
-              <CustomTableHead className="w-[40px] text-center sm:hidden">
-                <span className="sr-only">{showQualified ? 'Qualified' : 'Change'}</span>
-              </CustomTableHead>
-              <CustomTableHead className="w-[40px] text-center hidden sm:table-cell">
-                {showQualified ? 'Qualified' : 'Change'}
+              <CustomTableHead className="w-[40px] text-center">
+                <span className="sr-only sm:not-sr-only">{showQualified ? 'Qualified' : 'Change'}</span>
               </CustomTableHead>
               <CustomTableHead className="hidden sm:table-cell text-right">
                 <SortableHeader
@@ -333,16 +331,6 @@ export async function RankingsPageContent({ searchParams }: RankingsPageProps) {
                     {movement.label}
                   </span>
                 ) : null
-                const qualifierBadgeMobile = hasQualified ? (
-                  <span className="inline-block rounded-sm bg-green-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-green-700">
-                    Q
-                  </span>
-                ) : null
-                const qualifierBadgeDesktop = hasQualified ? (
-                  <span className="inline-flex h-5 items-center justify-center rounded-full border border-green-600 bg-green-50 px-2 text-[11px] font-semibold leading-tight text-green-700">
-                    Q
-                  </span>
-                ) : null
 
                 return (
                   <CustomTableRow
@@ -379,7 +367,7 @@ export async function RankingsPageContent({ searchParams }: RankingsPageProps) {
                       <div className="truncate">
                         {player.fide_id ? (
                           <Link
-                            href={`/player/${player.fide_id}${category === 'ladies' ? '?gender=f' : ''}`}
+                            href={`/player/${player.fide_id}?season=${season}${category === 'ladies' ? '&gender=f' : ''}`}
                             className={cn(
                               'font-medium group flex items-center gap-2',
                               isKenyaNumber1
@@ -417,33 +405,9 @@ export async function RankingsPageContent({ searchParams }: RankingsPageProps) {
                         )}
                       </div>
                     </CustomTableCell>
-                    {!showQualified ? (
-                      <>
-                        <CustomTableCell className="text-center sm:hidden">
-                          {movementBadge}
-                        </CustomTableCell>
-                        <CustomTableCell className="hidden sm:table-cell text-center">
-                          {movementBadge}
-                        </CustomTableCell>
-                      </>
-                    ) : (
-                      <>
-                        <CustomTableCell className="text-center sm:hidden">
-                          {movementBadge || qualifierBadgeMobile ? (
-                            <div className="flex items-center justify-center gap-1">
-                              {qualifierBadgeMobile || movementBadge}
-                            </div>
-                          ) : null}
-                        </CustomTableCell>
-                        <CustomTableCell className="hidden sm:table-cell text-center">
-                          {movementBadge || qualifierBadgeDesktop ? (
-                            <div className="flex items-center justify-center gap-1">
-                              {qualifierBadgeDesktop || movementBadge}
-                            </div>
-                          ) : null}
-                        </CustomTableCell>
-                      </>
-                    )}
+                    <CustomTableCell className="text-center">
+                      {showQualified && hasQualified ? <QualifierBadge /> : movementBadge}
+                    </CustomTableCell>
                     <CustomTableCell className="hidden sm:table-cell text-right tabular-nums">
                       {player.tournaments_played}
                     </CustomTableCell>

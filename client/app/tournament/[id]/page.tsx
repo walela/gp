@@ -17,6 +17,7 @@ import { CalendarDays, MapPin, Users, Trophy, ExternalLink, Star } from 'lucide-
 import { getShortTournamentName, formatTournamentDate, inferTournamentLocation } from '@/utils/tournament'
 import { ExportButton } from '@/components/ui/export-button'
 import { TrackedLink } from '@/components/tracked-link'
+import { JuniorStandings } from '@/components/tournament/junior-standings'
 import { SectionSelector } from '@/components/tournament/section-selector'
 import { Metadata } from 'next'
 import { pageMetadata, SITE_URL } from '@/lib/site'
@@ -236,6 +237,9 @@ export default async function TournamentPage({ params, searchParams }: Tournamen
       </div>
 
       <Card className="rounded-lg border-0 shadow-elevation-low overflow-hidden bg-white/95 backdrop-blur-sm p-0">
+        {tournament.is_junior ? (
+          <JuniorStandings tournament={tournament} />
+        ) : (
         <CustomTable className="h-full">
           <CustomTableHeader>
             <CustomTableRow className="bg-gray-50 border-b">
@@ -291,7 +295,7 @@ export default async function TournamentPage({ params, searchParams }: Tournamen
                   <div className="truncate">
                     {result.player.fide_id ? (
                       <Link
-                        href={`/player/${result.player.fide_id}`}
+                        href={`/player/${result.player.fide_id}${year ? `?season=${year}` : ''}`}
                         className="font-medium text-blue-600 hover:underline"
                         title={result.player.name}>
                         <span className="block max-w-[12rem] truncate sm:max-w-none">{result.player.name}</span>
@@ -347,6 +351,7 @@ export default async function TournamentPage({ params, searchParams }: Tournamen
             ))}
           </CustomTableBody>
         </CustomTable>
+        )}
       </Card>
 
       {tournament.total_pages > 1 && (

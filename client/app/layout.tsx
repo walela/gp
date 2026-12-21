@@ -13,6 +13,7 @@ import './themes.css'
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
 import { DesignThemeProvider } from '@/lib/design-theme-context'
+import { DEFAULT_THEME, DESIGN_THEMES, THEMED_PATHS, THEME_STORAGE_KEY } from '@/lib/design-themes'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import Script from 'next/script'
 import { SITE_NAME, SITE_URL } from '@/lib/site'
@@ -77,12 +78,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={fontVariables} suppressHydrationWarning>
       <body className={`${fontVariables} ${inter.className}`}>
-        {/* Apply the saved (or automatic) design theme before paint to avoid a
-            default-theme flash. Mirrors THEME_STORAGE_KEY, THEME_EXPIRY_KEY,
-            automaticTheme() and isThemedPath() in design-themes.ts. */}
+        {/* Apply the saved theme before paint to avoid a flash on reload. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var k='gp-design-theme';var x='gp-design-theme-expires';var t=localStorage.getItem(k);var valid=['default','neo-brutalist','brutalist','swiss','editorial','felt'];if(t&&(valid.indexOf(t)<0||!(Number(localStorage.getItem(x))>Date.now()))){localStorage.removeItem(k);localStorage.removeItem(x);t=null;}if(!t){var h=(new Date().getUTCHours()+3)%24;t=h>=20||h<6?'felt':'default';}if(t==='default')return;var p=location.pathname;var themed=p==='/'||['/rankings','/tournaments','/ladies','/insights','/tournament','/player'].some(function(x){return p===x||p.indexOf(x+'/')===0;});if(themed)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`,
+            __html: `(function () {
+              try {
+                var theme = localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});
+                var themes = ${JSON.stringify(DESIGN_THEMES.map(t => t.id))};
+                if (theme === ${JSON.stringify(DEFAULT_THEME)} || !themes.includes(theme)) return;
+                var paths = ${JSON.stringify(THEMED_PATHS)};
+                if (paths.some(function (p) {
+                  return location.pathname === p || (p !== '/' && location.pathname.startsWith(p + '/'));
+                })) document.documentElement.setAttribute('data-theme', theme);
+              } catch (e) {}
+            })();`,
           }}
         />
         {/* Neobrutalist background - subtle Kenyan palette undertones */}

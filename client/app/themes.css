@@ -991,3 +991,30 @@ html[data-theme='felt'] time[data-next] [data-month] {
 html[data-theme='felt'] time[data-next] .text-blue-700 {
   color: #14261f !important;
 }
+
+/* Keep junior events distinct from the zebra stripes after sorting. */
+html tbody tr[data-junior] {
+  --junior-row: var(--color-cyan-50);
+  --junior-hover: var(--color-cyan-100);
+  --junior-edge: var(--color-cyan-500);
+}
+html[data-theme='felt'] tbody tr[data-junior] {
+  --junior-row: #f3e4bd;
+  --junior-hover: #eedba9;
+  --junior-edge: var(--t-accent);
+}
+html[data-theme='felt'] tbody tr[data-junior] a {
+  color: var(--t-link);
+}
+html[data-theme='felt'] tbody tr[data-junior] a:hover {
+  color: var(--t-link-2);
+}
+html tbody tr[data-junior] > td {
+  background-color: var(--junior-row);
+}
+html tbody tr[data-junior]:hover > td {
+  background-color: var(--junior-hover);
+}
+html tbody tr[data-junior] > td:first-child {
+  box-shadow: inset 2px 0 var(--junior-edge);
+}

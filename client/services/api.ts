@@ -7,6 +7,7 @@ const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://gp-tracker-hidden-r
 // a results deployment or admin edit. The one-day TTL is a safety net in case
 // an invalidation webhook is ever missed.
 export interface Tournament {
+  is_junior?: boolean
   id: string
   name: string
   short_name?: string
@@ -38,12 +39,11 @@ export interface TournamentResult {
   result_status?: 'valid' | 'walkover' | 'incomplete' | 'withdrawn' | 'unknown' | string
 }
 
-export interface TournamentDetails {
+interface TournamentInfo {
   name: string
   short_name?: string
   id: string
   source_id?: string | null
-  results: TournamentResult[]
   total: number
   page: number
   total_pages: number
@@ -56,6 +56,21 @@ export interface TournamentDetails {
   avgTop10TPR?: number
   avgTop24Rating?: number
 }
+
+export interface JuniorStandingsDetails extends TournamentInfo {
+  is_junior: true
+  start_date: string
+  section: 'open' | 'ladies'
+  rounds: number
+  results: (Pick<JuniorResult, 'rank' | 'start_rank' | 'points' | 'tpr'> & {
+    player: TournamentPlayer & { profile_id: string }
+  })[]
+}
+
+export type TournamentDetails = JuniorStandingsDetails | (TournamentInfo & {
+  is_junior?: false
+  results: TournamentResult[]
+})
 
 export interface PlayerResult {
   tournament_id: string
@@ -74,9 +89,21 @@ export interface PlayerResult {
   section?: 'open' | 'ladies'
 }
 
+export interface JuniorResult {
+  tournament_id: string
+  section: 'open' | 'ladies'
+  start_rank: number
+  rank: number
+  points: number
+  rounds: number
+  tpr: number | null
+  player_card_url: string
+}
+
 export interface PlayerDetails {
+  junior_results?: JuniorResult[]
   name: string
-  fide_id: string
+  fide_id: string | null
   federation: string
   gender: string | null
   current_fide_rating: number | null
@@ -118,6 +145,7 @@ export async function getTournaments(
     dir?: 'asc' | 'desc'
     page?: number
     season?: number
+    includeJuniors?: boolean
   } = {}
 ): Promise<Tournament[]> {
   const searchParams = new URLSearchParams()
@@ -126,6 +154,7 @@ export async function getTournaments(
   if (params.page) searchParams.set('page', params.page.toString())
   if (params.season) searchParams.set('season', params.season.toString())
 
+  if (params.includeJuniors) searchParams.set('include_juniors', 'true')
   const response = await fetch(`${API_BASE}/tournaments?${searchParams}`, GP_DATA_CACHE)
   if (!response.ok) throw new Error('Failed to fetch tournaments')
   return response.json()
@@ -206,8 +235,8 @@ export async function getPlayer(id: string, params: { season?: number; gender?: 
   const queryString = searchParams.toString()
   const url = queryString ? `${API_BASE}/player/${id}?${queryString}` : `${API_BASE}/player/${id}`
   const res = await fetch(url, GP_DATA_CACHE)
-  const data = await res.json()
-  return data as PlayerDetails
+  if (!res.ok) throw new Error(res.status === 404 ? 'Player not found' : 'Failed to fetch player')
+  return res.json()
 }
 
 export async function getTournament(
@@ -377,8 +406,8 @@ export async function getInsights(season: number): Promise<InsightsResponse> {
   return res.json()
 }
 
-export async function getTournamentAllResults(id: string): Promise<TournamentResult[]> {
+export async function getTournamentAllResults(id: string): Promise<TournamentDetails['results']> {
   const res = await fetch(`${API_BASE}/tournament/${id}?all_results=true`, GP_DATA_CACHE)
   const data = await res.json()
-  return data.results as TournamentResult[]
+  return data.results
 }

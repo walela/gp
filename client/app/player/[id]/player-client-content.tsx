@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useState } from 'react'
 
-import { PlayerDetails, PlayerResult, PlayerRanking } from '@/services/api'
+import type { PlayerDetails, PlayerResult, PlayerRanking, JuniorResult } from '@/services/api'
 import { Trophy, CalendarDays, TrendingUp, Star, ExternalLink, ArrowDownIcon, ArrowUpIcon, ArrowUpDownIcon, Check, X } from 'lucide-react'
 import { getShortTournamentName } from '@/utils/tournament'
 import {
@@ -17,6 +17,8 @@ import {
 import { Card } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import { trackEvent } from '@/lib/analytics'
+import { QualifierBadge } from '@/components/rankings/qualifier-badge'
+import { getQualifierConfig } from '@/lib/qualifiers'
 import { SeasonSelector } from '@/components/season-selector'
 interface PlayerClientContentProps {
   player: PlayerDetails
@@ -38,7 +40,14 @@ export default function PlayerClientContent({
   const isFemale = player.gender === 'F'
   const isMemorialized = player.fide_id === '10814582'
   // Calculate performance metrics
-  const totalTournaments = player.results.length
+  const juniors = player.junior_results ?? []
+  const hasJuniorResults = juniors.length > 0
+  const juniorOnly = hasJuniorResults && !player.results.length
+  const juniorChampion = juniors.some(result =>
+    player.fide_id && player.fide_id === getQualifierConfig(currentSeason, result.section)?.juniorChampion
+  )
+  // One championship per season, even when a player appears in both sections.
+  const totalTournaments = player.results.length + Number(hasJuniorResults)
   const validTprResults = player.results.filter(r => r.tpr && (!r.result_status || r.result_status === 'valid'))
   const bestTpr = validTprResults.length > 0 ? Math.max(...validTprResults.map(r => r.tpr!)) : null
   const averageTpr =
@@ -124,9 +133,11 @@ export default function PlayerClientContent({
   return (
     <div className="w-full max-w-6xl mx-auto py-2 space-y-3">
       {/* Season Selector */}
-      <div className="flex justify-end">
-        <SeasonSelector seasons={seasons} currentSeason={currentSeason} />
-      </div>
+      {player.fide_id && (
+        <div className="flex justify-end">
+          <SeasonSelector seasons={seasons} currentSeason={currentSeason} />
+        </div>
+      )}
 
       {/* Player Header */}
       <div className="overflow-hidden rounded-lg border border-gray-200/60 bg-white/95 shadow-elevation-low sm:border-gray-200 sm:bg-white">
@@ -160,6 +171,7 @@ export default function PlayerClientContent({
                   (2007–2026)
                 </a>
               )}
+              {juniorChampion && <QualifierBadge title="Qualified as national junior champion" />}
             </h1>
 
             {player.fide_id && (
@@ -175,10 +187,11 @@ export default function PlayerClientContent({
           </div>
         </div>
 
+        {!juniorOnly && (
         <div className="grid grid-cols-3 gap-2.5 bg-gray-50/50 p-2.5 sm:grid-cols-5 sm:gap-4 sm:bg-gray-50 sm:p-4">
           <div className="flex flex-col items-center rounded border border-gray-100 bg-white px-2.5 py-3 sm:border-0 sm:bg-transparent sm:p-0">
             <Star className="mb-1 h-4 w-4 text-amber-500" />
-            <span className="text-xs uppercase tracking-wide text-muted-foreground">Best</span>
+            <span className="text-xs uppercase tracking-wide text-muted-foreground">{hasJuniorResults ? 'GP Best' : 'Best'}</span>
             <p className="flex items-center gap-1 text-lg font-semibold">
               {bestTpr ?? '-'}
               {bestTpr && bestTpr >= 2000 && <Trophy className="hidden h-3 w-3 text-amber-500 sm:block" />}
@@ -198,7 +211,7 @@ export default function PlayerClientContent({
 
           <div className="hidden flex-col items-center sm:flex">
             <TrendingUp className="mb-1 h-4 w-4 text-gray-500" />
-            <span className="text-xs uppercase tracking-wide text-muted-foreground">Avg</span>
+            <span className="text-xs uppercase tracking-wide text-muted-foreground">{hasJuniorResults ? 'GP Avg' : 'Avg'}</span>
             <p className="text-lg font-semibold">{averageTpr || '-'}</p>
           </div>
 
@@ -206,21 +219,29 @@ export default function PlayerClientContent({
             <CalendarDays className="mb-1 h-4 w-4 text-gray-500" />
             <span className="text-xs uppercase tracking-wide text-muted-foreground">Tournaments</span>
             <p className="text-lg font-semibold">{totalTournaments}</p>
+            {hasJuniorResults && (
+              <span className="text-[11px] text-muted-foreground">{player.results.length} GP · 1 NJC</span>
+            )}
           </div>
 
           <div className="flex flex-col items-center rounded border border-gray-100 bg-white px-2.5 py-3 sm:border-0 sm:bg-transparent sm:p-0">
             <Trophy className="mb-1 h-4 w-4 text-green-500" />
             <span className="text-xs uppercase tracking-wide text-muted-foreground">GP Ranking</span>
-            <p className="text-lg font-semibold">#{currentRank || '-'}</p>
+            <p className="text-lg font-semibold">{currentRank ? `#${currentRank}` : '—'}</p>
           </div>
         </div>
+        )}
       </div>
 
       {/* Tournament History */}
       <div className="space-y-2">
-        <h2 className="text-lg font-semibold">Tournament History</h2>
+        <h2 className="text-lg font-semibold">{hasJuniorResults ? 'Grand Prix' : 'Tournament History'}</h2>
 
-        {totalTournaments === 0 ? (
+        {juniorOnly ? (
+          <Card className="rounded-lg border border-gray-200/60 shadow-elevation-low bg-white/95 p-4 text-center text-sm text-muted-foreground">
+            No Grand Prix tournaments in {currentSeason}
+          </Card>
+        ) : player.results.length === 0 ? (
           <Card className="rounded-lg border border-gray-200/60 shadow-elevation-low overflow-hidden bg-white/95 p-0">
             <CustomTable>
               <CustomTableHeader>
@@ -346,16 +367,7 @@ export default function PlayerClientContent({
                       </CustomTableCell>
                       <CustomTableCell className="w-[28px] px-1 text-center sm:w-auto sm:px-4">
                         {result.player_card_url ? (
-                          <a
-                            href={result.player_card_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => trackEvent('Player card click')}
-                            className="inline-flex justify-center text-blue-600 hover:text-blue-800"
-                            aria-label="View player card on chess-results.com"
-                            title="View player card on chess-results.com">
-                            <ExternalLink className="h-4 w-4" />
-                          </a>
+                          <PlayerCardLink url={result.player_card_url} />
                         ) : (
                           <span className="text-gray-300">-</span>
                         )}
@@ -369,6 +381,75 @@ export default function PlayerClientContent({
         </div>
         )}
       </div>
+      {hasJuniorResults && <JuniorChampionship results={juniors} />}
+    </div>
+  )
+}
+
+function PlayerCardLink({ url }: { url: string }) {
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() => trackEvent('Player card click')}
+      className="inline-flex justify-center text-blue-600 hover:text-blue-800"
+      aria-label="View player card on chess-results.com"
+      title="View player card on chess-results.com">
+      <ExternalLink className="h-4 w-4" />
+    </a>
+  )
+}
+
+function JuniorChampionship({ results }: { results: JuniorResult[] }) {
+  const numericHead = 'px-2 text-right text-xs sm:px-4 sm:text-sm'
+  const numericCell = 'px-2 text-right text-sm tabular-nums sm:px-4 sm:text-base'
+
+  return (
+    <div className="space-y-2">
+      <h2 className="text-lg font-semibold">National Junior Championship</h2>
+      <Card className="rounded-lg border border-gray-200/60 shadow-elevation-low overflow-hidden bg-white/95 p-0">
+        <CustomTable>
+          <CustomTableHeader>
+            <CustomTableRow>
+              <CustomTableHead className="px-2 text-xs sm:px-4 sm:text-sm">Section</CustomTableHead>
+              <CustomTableHead className="hidden text-right sm:table-cell">Starting Rank</CustomTableHead>
+              <CustomTableHead className={cn(numericHead, 'sm:hidden')}>Points</CustomTableHead>
+              <CustomTableHead className={numericHead}>Rank</CustomTableHead>
+              <CustomTableHead className={cn(numericHead, 'hidden sm:table-cell')}>Points</CustomTableHead>
+              <CustomTableHead className={numericHead}>TPR</CustomTableHead>
+              <CustomTableHead className="w-[28px] px-1 text-center text-xs sm:w-auto sm:px-4 sm:text-sm">Link</CustomTableHead>
+            </CustomTableRow>
+          </CustomTableHeader>
+          <CustomTableBody>
+            {results.map(result => {
+              const points = `${result.points.toFixed(1)}/${result.rounds}`
+              return (
+                <CustomTableRow key={result.tournament_id}>
+                  <CustomTableCell className="px-2 text-sm sm:px-4 sm:text-base">
+                    <div className="flex items-center gap-1.5">
+                      <Link
+                        href={`/tournament/${result.tournament_id}`}
+                        className="font-medium text-blue-600 hover:text-blue-700 hover:underline underline-offset-4">
+                        {result.section === 'ladies' ? 'Ladies' : 'Open'}
+                      </Link>
+                      {result.rank === 1 && <Trophy className="h-4 w-4 text-amber-500" aria-label="National junior champion" />}
+                    </div>
+                  </CustomTableCell>
+                  <CustomTableCell className="hidden text-right tabular-nums sm:table-cell">{result.start_rank}</CustomTableCell>
+                  <CustomTableCell className={cn(numericCell, 'sm:hidden')}>{points}</CustomTableCell>
+                  <CustomTableCell className={numericCell}>{result.rank}</CustomTableCell>
+                  <CustomTableCell className={cn(numericCell, 'hidden sm:table-cell')}>{points}</CustomTableCell>
+                  <CustomTableCell className={numericCell}>{result.tpr ?? '—'}</CustomTableCell>
+                  <CustomTableCell className="w-[28px] px-1 text-center sm:w-auto sm:px-4">
+                    <PlayerCardLink url={result.player_card_url} />
+                  </CustomTableCell>
+                </CustomTableRow>
+              )
+            })}
+          </CustomTableBody>
+        </CustomTable>
+      </Card>
     </div>
   )
 }

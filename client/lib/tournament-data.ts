@@ -7,7 +7,7 @@ export interface TournamentWithStats extends Tournament {
 }
 
 export async function getTournamentData(season?: number): Promise<TournamentWithStats[]> {
-  const tournaments = await getTournaments({ season }) as TournamentWithStats[]
+  const tournaments = await getTournaments({ season, includeJuniors: true }) as TournamentWithStats[]
 
   // Group open/ladies sections into single rows
   const openMap = new Map<string, TournamentWithStats>()

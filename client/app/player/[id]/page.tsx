@@ -1,5 +1,6 @@
 import { getPlayer, PlayerDetails, getRankings, PlayerRanking, getSeasons } from '@/services/api'
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
 import PlayerClientContent from './player-client-content'
 import { Metadata } from 'next'
 import { pageMetadata, SITE_URL } from '@/lib/site'
@@ -52,7 +53,9 @@ export async function generateMetadata({ params, searchParams }: PlayerPageProps
 
     return pageMetadata({
       title: player.name,
-      description: `${player.name} (${ratingText}): ${played} Grand Prix ${played === 1 ? 'tournament' : 'tournaments'} in ${season}, with results, performance ratings and ranking.`,
+      description: player.junior_results?.length
+        ? `${player.name} — National Junior Championship${played ? ' and Grand Prix' : ''} results and performance ratings for ${season}.`
+        : `${player.name} (${ratingText}): ${played} Grand Prix ${played === 1 ? 'tournament' : 'tournaments'} in ${season}, with results, performance ratings and ranking.`,
       path: `/player/${id}`,
     })
   } catch {
@@ -90,7 +93,7 @@ export default async function PlayerPage({ params, searchParams }: PlayerPagePro
     }
 
     // Fallback: fetch ranking page if player ranking data is missing (e.g. legacy API)
-    if (!playerRanking) {
+    if (!playerRanking && loadedPlayer.fide_id && loadedPlayer.results.length) {
       try {
         const rankingsData = await getRankings({ sort: 'best_4', dir: 'desc', season })
         const rankingIndex = rankingsData.rankings.findIndex(r => r.fide_id === loadedPlayer.fide_id)
@@ -136,6 +139,13 @@ export default async function PlayerPage({ params, searchParams }: PlayerPagePro
     )
   }
 
+  // Old NJC links and alternate registrations open the same profile.
+  if (player.fide_id && id !== player.fide_id) {
+    const query = new URLSearchParams({ season: String(season) })
+    if (gender) query.set('gender', gender)
+    redirect(`/player/${player.fide_id}?${query}`)
+  }
+
   // Generate JSON-LD structured data
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -150,14 +160,14 @@ export default async function PlayerPage({ params, searchParams }: PlayerPagePro
     ...(player.current_fide_rating && {
       award: `FIDE Rating: ${player.current_fide_rating}`
     }),
-    identifier: {
-      '@type': 'PropertyValue',
-      name: 'FIDE ID',
-      value: player.fide_id
-    },
-    sameAs: [
-      `https://ratings.fide.com/profile/${player.fide_id}`
-    ]
+    ...(player.fide_id && {
+      identifier: {
+        '@type': 'PropertyValue',
+        name: 'FIDE ID',
+        value: player.fide_id
+      },
+      sameAs: [`https://ratings.fide.com/profile/${player.fide_id}`]
+    })
   }
 
   // Render the client component with the fetched data

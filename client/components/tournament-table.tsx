@@ -52,6 +52,7 @@ export function TournamentTable({ tournaments }: TournamentTableProps) {
         bValue = (b.location || inferTournamentLocation(b.name)).toLowerCase()
         break
       case 'players':
+        if (a.is_junior || b.is_junior) return Number(!!a.is_junior) - Number(!!b.is_junior)
         aValue = a.results
         bValue = b.results
         break
@@ -157,7 +158,7 @@ export function TournamentTable({ tournaments }: TournamentTableProps) {
           </CustomTableRow>
         </CustomTableHeader>
         <CustomTableBody>
-          {sortedTournaments.map((tournament, index) => {
+          {sortedTournaments.map(tournament => {
             const location = tournament.location || inferTournamentLocation(tournament.name)
             const rounds = tournament.rounds ?? 6
             const dates = formatTournamentDateCompact(tournament?.start_date, tournament?.end_date)
@@ -165,12 +166,16 @@ export function TournamentTable({ tournaments }: TournamentTableProps) {
             return (
               <CustomTableRow
                 key={tournament.id}
-                className={cn(index % 2 === 0 ? 'bg-white hover:bg-gray-200 transition-colors' : 'bg-gray-200/50 hover:bg-gray-200 transition-colors')}>
+                data-junior={tournament.is_junior || undefined}
+                className="transition-colors hover:bg-gray-200">
                 <CustomTableCell className="whitespace-nowrap">
                   <div className="flex flex-col gap-1">
                     <Link
                       href={`/tournament/${tournament.id}`}
-                      className="text-blue-600 hover:text-blue-700 hover:underline underline-offset-4 font-medium">
+                      className={cn(
+                        'hover:underline underline-offset-4 font-medium',
+                        tournament.is_junior ? 'text-cyan-700 hover:text-cyan-800' : 'text-blue-600 hover:text-blue-700'
+                      )}>
                       {tournament.short_name || tournament.name}
                     </Link>
                     <div
@@ -182,7 +187,7 @@ export function TournamentTable({ tournaments }: TournamentTableProps) {
                 </CustomTableCell>
                 <CustomTableCell className="whitespace-nowrap hidden sm:table-cell">{dates}</CustomTableCell>
                 <CustomTableCell className="hidden md:table-cell">{location}</CustomTableCell>
-                <CustomTableCell className="text-right tabular-nums hidden sm:table-cell">{tournament.results}</CustomTableCell>
+                <CustomTableCell className="text-right tabular-nums hidden sm:table-cell">{tournament.is_junior ? '—' : tournament.results}</CustomTableCell>
                 <CustomTableCell className="text-right tabular-nums hidden lg:table-cell">{rounds}</CustomTableCell>
                 <CustomTableCell className="text-right tabular-nums hidden sm:table-cell">
                   {tournament.avgTop10TPR || '-'}

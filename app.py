@@ -5,6 +5,8 @@ from chess_results import ChessResultsScraper
 from result_validator import ResultValidator
 from db import Database, show_averages, tied_averages
 from live_tracker import live_payload
+import junior_championships as juniors
+import player_profiles
 import sqlite3
 import os
 import logging
@@ -217,6 +219,9 @@ def tournaments():
         except Exception as e:
             logger.error(f"Error processing tournament from DB {t_data.get('id', 'N/A')}: {e}")
 
+    # GP-only consumers (including the forecast) use the default list.
+    if request.args.get("include_juniors") == "true":
+        tournament_list.extend(juniors.summaries(season))
     return jsonify(tournament_list)
 
 
@@ -227,6 +232,17 @@ def tournament(tournament_id):
     page = int(request.args.get("page", "1"))
     per_page = 25
     all_results = request.args.get("all_results", "false").lower() == "true"
+
+    if tournament_id in juniors.SECTIONS:
+        rows = juniors.standings(tournament_id, sort, dir)
+        start = (page - 1) * per_page
+        return jsonify({
+            **juniors.SECTIONS[tournament_id],
+            "results": rows if all_results else rows[start:start + per_page],
+            "total": len(rows),
+            "page": 1 if all_results else page,
+            "total_pages": 1 if all_results else (len(rows) + per_page - 1) // per_page,
+        })
 
     try:
         data = db.get_tournament(tournament_id)
@@ -240,7 +256,7 @@ def tournament(tournament_id):
         location = data.get("location")
         section = data.get("section", "open")
         source_id = data.get("source_id") or tournament_id
-        results = data["results"]
+        results = player_profiles.public_standings(tournament_id, data["results"])
         stats = db.get_tournament_stats(tournament_id)
 
         rounds = data.get("rounds") or infer_rounds(tournament_name)
@@ -364,6 +380,13 @@ def rankings():
     gender = request.args.get("gender")
 
     player_rankings = db.get_all_player_rankings(season=season, gender=gender)
+    if season == 2025 and gender != 'f':
+        with sqlite3.connect(db.db_file) as conn:
+            kitale_id = player_profiles.kitale_player_id(conn.cursor())
+        if kitale_id:
+            for row in player_rankings:
+                if row["player_id"] == kitale_id:
+                    row["fide_id"] = "554004454"
     tied = tied_averages(player_rankings)
     reverse = dir == "desc"
 
@@ -453,6 +476,7 @@ def rankings():
 @app.route("/api/player/<fide_id>")
 def player(fide_id):
     """Get player tournament history."""
+    fide_id = player_profiles.canonical_id(juniors.PROFILE_ALIASES.get(fide_id, fide_id))
     # Get season filter (default to current year)
     from datetime import datetime
     current_year = datetime.now().year
@@ -470,25 +494,17 @@ def player(fide_id):
         conn.row_factory = sqlite3.Row  # Return rows as dictionary-like objects
         c = conn.cursor()
 
-        # 1. Fetch player details
-        c.execute(
-            "SELECT name, fide_id, federation, gender FROM players WHERE fide_id = ?",
-            (fide_id,),
-        )
-        player_row = c.fetchone()
-
-        if not player_row:
-            # Return 404 or empty if player not found by FIDE ID
+        player_details, player_ids = player_profiles.gp_profile(c, fide_id)
+        junior = juniors.PLAYERS.get(fide_id)
+        if not player_details and not junior:
             return jsonify({"error": "Player not found"}), 404
 
-        player_details = dict(player_row)
-
-        # 2. Fetch tournament results for this player using the correct JOIN
-        # We join results -> players (on player_id) and results -> tournaments (on tournament_id)
-        # We filter by players.fide_id and season (year from start_date)
+        player_details = player_details or junior
+        junior_results = junior["seasons"].get(season, []) if junior else []
+        marks = ",".join("?" for _ in player_ids) or "NULL"
         try:
             c.execute(
-                """
+                f"""
                 SELECT
                     t.id as tournament_id,
                     COALESCE(t.short_name, t.name) as tournament_name,
@@ -504,20 +520,19 @@ def player(fide_id):
                     t.section,
                     COALESCE(t.source_id, t.id) as source_id
                 FROM results r
-                JOIN players p ON r.player_id = p.id
                 JOIN tournaments t ON r.tournament_id = t.id
-                WHERE p.fide_id = ?
+                WHERE r.player_id IN ({marks})
                 AND CAST(strftime('%Y', t.start_date) AS INTEGER) = ?
                 ORDER BY COALESCE(t.start_date, '0000-00-00') ASC, t.id ASC
             """,
-                (fide_id, season),
+                (*player_ids, season),
             )
         except sqlite3.OperationalError as e:
             # If start_rank column doesn't exist or can't be accessed, try without it
             if 'no such column: r.start_rank' in str(e):
                 logger.warning("start_rank column not found, using query without it")
                 c.execute(
-                    """
+                    f"""
                     SELECT
                         t.id as tournament_id,
                         COALESCE(t.short_name, t.name) as tournament_name,
@@ -530,19 +545,18 @@ def player(fide_id):
                         r.rating as rating_in_tournament,
                         r.result_status
                     FROM results r
-                    JOIN players p ON r.player_id = p.id
                     JOIN tournaments t ON r.tournament_id = t.id
-                    WHERE p.fide_id = ?
+                    WHERE r.player_id IN ({marks})
                     AND CAST(strftime('%Y', t.start_date) AS INTEGER) = ?
                     ORDER BY COALESCE(t.start_date, '0000-00-00') ASC, t.id ASC
                 """,
-                    (fide_id, season),
+                    (*player_ids, season),
                 )
             else:
                 raise
 
         results_rows = c.fetchall()
-        tournament_results = [dict(row) for row in results_rows]
+        tournament_results = player_profiles.played_entries([dict(row) for row in results_rows], profile_id=fide_id)
 
         # Fetch precomputed ranking data for the player (filtered by season and gender).
         # Female players default to the Ladies ranking — that's their primary standing
@@ -560,14 +574,16 @@ def player(fide_id):
             SELECT player_id, name, fide_id, rating, tournaments_played,
                    best_1, tournament_1, best_2, best_3, best_4, rank
             FROM player_rankings
-            WHERE fide_id = ? AND season = ? AND {gender_filter}
+            WHERE player_id IN ({marks}) AND season = ? AND {gender_filter}
+            ORDER BY rank LIMIT 1
             """,
-            (fide_id, season),
+            (*player_ids, season),
         )
         ranking_row = c.fetchone()
         if ranking_row:
             player_ranking = show_averages(dict(ranking_row))
             player_ranking.pop("player_id", None)
+            player_ranking["fide_id"] = fide_id
 
     if player_ranking:
         # Rank is stored directly in player_rankings
@@ -593,6 +609,7 @@ def player(fide_id):
             "current_fide_rating": player_ranking.get("rating") if player_ranking else None,
             "latest_tournament_rating": latest_tournament_rating,
             "ranking": player_ranking,
+            "junior_results": junior_results,
             "results": [
                 {
                     "tournament_id": result["tournament_id"],
@@ -622,13 +639,27 @@ def export_tournament(tournament_id):
     sort = request.args.get("sort", "points")
     dir = request.args.get("dir", "desc")
 
+    if tournament_id in juniors.SECTIONS:
+        output = io.StringIO()
+        writer = csv.writer(output)
+        writer.writerow(["Rank", "Name", "FIDE ID", "Starting Rank", "Points", "TPR"])
+        for row in juniors.standings(tournament_id, sort, dir):
+            writer.writerow([
+                row["rank"], row["player"]["name"],
+                row["player"].get("source_fide_id", row["player"]["fide_id"]),
+                row["start_rank"], row["points"], row["tpr"],
+            ])
+        return Response(output.getvalue(), content_type="text/csv", headers={
+            "Content-Disposition": f"attachment; filename=njc_{tournament_id}_results.csv"
+        })
+
     try:
         data = db.get_tournament(tournament_id)
         if not data:
             return jsonify({"error": "Tournament not found"}), 404
 
         tournament_name = data["name"]
-        results = data["results"]
+        results = player_profiles.public_standings(tournament_id, data["results"])
 
         # Sort results based on parameters
         if sort == "name":
@@ -770,29 +801,20 @@ def export_rankings():
 @app.route("/api/player/<fide_id>/export")
 def export_player(fide_id):
     """Export player tournament history as CSV."""
-    player_details = None
+    fide_id = player_profiles.canonical_id(juniors.PROFILE_ALIASES.get(fide_id, fide_id))
     tournament_results = []
-
     with sqlite3.connect(db.db_file) as conn:
         conn.row_factory = sqlite3.Row
         c = conn.cursor()
-
-        # Fetch player details
-        c.execute(
-            "SELECT name, fide_id, federation FROM players WHERE fide_id = ?",
-            (fide_id,),
-        )
-        player_row = c.fetchone()
-
-        if not player_row:
+        player_details, player_ids = player_profiles.gp_profile(c, fide_id)
+        if not player_details:
             return jsonify({"error": "Player not found"}), 404
 
-        player_details = dict(player_row)
-
+        marks = ",".join("?" for _ in player_ids)
         # Fetch tournament results
         try:
             c.execute(
-                """
+                f"""
                 SELECT
                     t.id as tournament_id,
                     t.name as tournament_name,
@@ -804,15 +826,14 @@ def export_player(fide_id):
                     r.start_rank,
                     r.result_status
                 FROM results r
-                JOIN players p ON r.player_id = p.id
                 JOIN tournaments t ON r.tournament_id = t.id
-                WHERE p.fide_id = ?
+                WHERE r.player_id IN ({marks})
                 ORDER BY t.id DESC
             """,
-                (fide_id,),
+                player_ids,
             )
             results_rows = c.fetchall()
-            tournament_results = [dict(row) for row in results_rows]
+            tournament_results = player_profiles.played_entries([dict(row) for row in results_rows], profile_id=fide_id)
         except Exception as e:
             logger.error(f"Error fetching player results: {e}")
 
