@@ -410,20 +410,6 @@ function PlayerCardLink({ url }: { url: string }) {
   )
 }
 
-function ChampionCup() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-[18px] shrink-0" role="img" aria-label="National junior champion">
-      <path d="M6 5H2c0 4 2 7 6 7m10-7h4c0 4-2 7-6 7" fill="none" stroke="#cf8308" strokeWidth="2" strokeLinejoin="round" />
-      <path fill="#da8b08" d="M10.5 14h3v2.5c0 1.5 1 2.3 3 2.5v1h-9v-1c2-.2 3-1 3-2.5z" />
-      <path fill="#ffbd23" d="M5 3h14c0 8-2.8 12.5-7 12.5S5 11 5 3" />
-      <path fill="#e49208" d="M16 3h3c0 8-2.8 12.5-7 12.5-1.5 0-2.8-.6-3.8-1.6C13 15 16 10 16 3" />
-      <path d="M8 6q.2 3 1.5 4.5" fill="none" stroke="#fff1ad" strokeWidth="1.8" strokeLinecap="round" />
-      <rect x="4" y="2" width="16" height="2" rx="1" fill="#efa20b" />
-      <rect x="6" y="19.5" width="12" height="2.5" rx="1" fill="#975615" />
-    </svg>
-  )
-}
-
 function JuniorChampionship({ results }: { results: JuniorResult[] }) {
   const numericHead = 'px-2 text-right text-xs sm:px-4 sm:text-sm'
   const numericCell = 'px-2 text-right text-sm tabular-nums sm:px-4 sm:text-base'
@@ -460,8 +446,8 @@ function JuniorChampionship({ results }: { results: JuniorResult[] }) {
                   <CustomTableCell className={cn(numericCell, 'sm:hidden')}>{points}</CustomTableCell>
                   <CustomTableCell className={numericCell}>
                     <span className="flex items-center justify-end gap-1">
-                      {result.rank === 1 && <ChampionCup />}
                       {result.rank}
+                      {result.rank === 1 && <span role="img" aria-label="National junior champion">🏆</span>}
                     </span>
                   </CustomTableCell>
                   <CustomTableCell className={cn(numericCell, 'hidden sm:table-cell')}>{points}</CustomTableCell>
