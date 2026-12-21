@@ -263,13 +263,13 @@ export default function PlayerClientContent({
         ) : (
         <div>
           <Card className="rounded-lg border border-gray-200/60 shadow-elevation-low overflow-hidden bg-white/95 p-0">
-            <CustomTable className="h-full">
+            <CustomTable className="h-full max-md:[&_:is(th,td)]:px-1 md:max-lg:[&_:is(th,td)]:px-1.5 max-[375px]:[&_th_svg]:size-3">
               <CustomTableHeader>
                 <CustomTableRow>
-                  <CustomTableHead className="w-[28px] px-1 text-center text-xs sm:w-[40px] sm:px-4">
+                  <CustomTableHead className="w-[28px] max-[360px]:w-6 px-1 text-center text-xs sm:w-[40px] sm:px-4">
                     <span className="sr-only">Counted</span>
                   </CustomTableHead>
-                  <CustomTableHead className="min-w-[120px] cursor-pointer select-none px-2 text-xs sm:min-w-[200px] sm:px-4 sm:text-sm" onClick={() => handleSort('tournament')}>
+                  <CustomTableHead className="cursor-pointer select-none text-xs md:min-w-[200px] sm:px-4 sm:text-sm" onClick={() => handleSort('tournament')}>
                     <div className="flex items-center gap-1">
                       <span>Tournament</span>
                       <span className="text-muted-foreground">
@@ -293,23 +293,23 @@ export default function PlayerClientContent({
                       </span>
                     </div>
                   </CustomTableHead>
-                  <CustomTableHead className="cursor-pointer select-none px-2 text-right text-xs sm:px-4 sm:text-sm" onClick={() => handleSort('points')}>
+                  <CustomTableHead className="cursor-pointer select-none max-sm:w-px text-right text-xs sm:px-4 sm:text-sm" onClick={() => handleSort('points')}>
                     <div className="flex items-center gap-1 justify-end">
                       <span>Points</span>
-                      <span className="text-muted-foreground">
+                      <span className={cn('text-muted-foreground', sortField !== 'points' && 'max-[360px]:hidden')}>
                         {getSortIcon("points")}
                       </span>
                     </div>
                   </CustomTableHead>
-                  <CustomTableHead className="cursor-pointer select-none px-2 text-right text-xs sm:px-4 sm:text-sm" onClick={() => handleSort('tpr')}>
+                  <CustomTableHead className="cursor-pointer select-none max-sm:w-px text-right text-xs sm:px-4 sm:text-sm" onClick={() => handleSort('tpr')}>
                     <div className="flex items-center gap-1 justify-end">
                       <span>TPR</span>
-                      <span className="text-muted-foreground">
+                      <span className={cn('text-muted-foreground', sortField !== 'tpr' && 'max-[360px]:hidden')}>
                         {getSortIcon("tpr")}
                       </span>
                     </div>
                   </CustomTableHead>
-                  <CustomTableHead className="w-[28px] px-1 text-center text-xs sm:w-auto sm:px-4 sm:text-sm">
+                  <CustomTableHead className="w-[28px] max-[360px]:w-6 px-1 text-center text-xs sm:w-auto sm:px-4 sm:text-sm">
                     <span className="sr-only sm:not-sr-only">Link</span>
                   </CustomTableHead>
                 </CustomTableRow>
@@ -317,6 +317,8 @@ export default function PlayerClientContent({
               <CustomTableBody>
                 {sortedResults.map((result: PlayerResult, index) => {
                   const isCounting = countingTournamentIds.has(result.tournament_id)
+                  const tournamentName = getShortTournamentName(result.tournament_name)
+                  const showSection = isFemale && result.has_ladies_section && result.section
                   const isInvalid = result.result_status && result.result_status !== 'valid'
 
                   return (
@@ -329,31 +331,33 @@ export default function PlayerClientContent({
                           : 'bg-white hover:bg-gray-50/50',
                         isInvalid ? 'opacity-70' : ''
                       )}>
-                      <CustomTableCell className="w-[28px] px-1 text-center sm:w-[40px] sm:px-4">
+                      <CustomTableCell className="w-[28px] max-[360px]:w-6 px-1 text-center sm:w-[40px] sm:px-4">
                         {isInvalid ? (
                           <div className="h-4 w-4 rounded-full bg-red-500 flex items-center justify-center mx-auto"><X className="h-2.5 w-2.5 text-white" strokeWidth={3} /></div>
                         ) : isCounting ? (
                           <div className="h-4 w-4 rounded-full bg-emerald-600 flex items-center justify-center mx-auto"><Check className="h-2.5 w-2.5 text-white" strokeWidth={3} /></div>
                         ) : null}
                       </CustomTableCell>
-                      <CustomTableCell className="px-2 text-sm sm:px-4 sm:text-base">
+                      <CustomTableCell className="text-sm max-[360px]:tracking-tight sm:px-4 sm:text-base">
                         <Link
                           href={`/tournament/${result.tournament_id}`}
                           className="font-medium text-blue-600 hover:text-blue-700 hover:underline underline-offset-4">
-                          {getShortTournamentName(result.tournament_name)}
+                          {showSection ? tournamentName.replace(/ Open$/, '') : tournamentName}
+                          {showSection && (
+                            <span className="text-xs uppercase tracking-wider text-gray-500">
+                              {result.section === 'open' ? ' Open' : ' Ladies'}
+                            </span>
+                          )}
                         </Link>
-                        {isFemale && result.section === 'open' && (
-                          <span className="block text-xs uppercase tracking-wider text-gray-500 mt-0.5">Open</span>
-                        )}
                       </CustomTableCell>
                       <CustomTableCell className="hidden text-right tabular-nums sm:table-cell">{result.start_rank ?? '-'}</CustomTableCell>
                       <CustomTableCell className="hidden text-right tabular-nums sm:table-cell">{result.rating_in_tournament}</CustomTableCell>
-                      <CustomTableCell className="px-2 text-right text-sm tabular-nums sm:px-4 sm:text-base">
+                      <CustomTableCell className="text-right text-sm tabular-nums sm:px-4 sm:text-base">
                         <span className={cn('font-medium', isCounting ? 'text-blue-700' : '')}>
                           {result.points.toFixed(1)}/{result.rounds}
                         </span>
                       </CustomTableCell>
-                      <CustomTableCell className="px-2 text-right text-sm tabular-nums sm:px-4 sm:text-base">
+                      <CustomTableCell className="text-right text-sm tabular-nums sm:px-4 sm:text-base">
                         {isInvalid ? (
                           <div className="flex items-center justify-end space-x-2">
                             <span className="text-gray-400 line-through">{result.tpr ?? '-'}</span>
@@ -365,7 +369,7 @@ export default function PlayerClientContent({
                           <span className={cn('font-medium', isCounting ? 'text-blue-700' : '')}>{result.tpr ?? '-'}</span>
                         )}
                       </CustomTableCell>
-                      <CustomTableCell className="w-[28px] px-1 text-center sm:w-auto sm:px-4">
+                      <CustomTableCell className="w-[28px] max-[360px]:w-6 px-1 text-center sm:w-auto sm:px-4">
                         {result.player_card_url ? (
                           <PlayerCardLink url={result.player_card_url} />
                         ) : (

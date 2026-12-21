@@ -107,7 +107,10 @@ def test_uncertain_names_stay_separate(client):
     ("554003296", "554004454", 2025, ["1220011"], ["1260744"]),
     ("10896953", "10849912", 2025, ["1095243", "1220011"], []),
     ("10896953", "10849912", 2026, ["1339853"], []),
-    ("554014697", "554018374", 2026, ["1406639", "1543893"], []),
+    ("554014697", "554018374", 2026, ["1406639", "1483831", "1543893"], []),
+    ("55400499", "554004799", 2025, ["1220011"], []),
+    ("55400499", "554004799", 2026, ["1458107"], []),
+    ("10838590", "10837590", 2025, ["1173578", "1173578_ladies"], ["1261123"]),
 ])
 def test_linked_registrations(client, alias, primary, season, gp, njc):
     profile = client.get(f"/api/player/{alias}?season={season}").get_json()
@@ -123,8 +126,27 @@ def test_ctc_no_show_is_not_a_second_appearance(client):
     asaph, = [r for r in rows if r["player"]["fide_id"] in ("554014697", "554018374")]
     assert (asaph["start_rank"], asaph["points"], asaph["tpr"]) == (78, 3.5, 1507)
     profile = client.get("/api/player/554014697?season=2026").get_json()
-    assert profile["ranking"]["tournaments_played"] == 2
-    assert profile["ranking"]["rank"] == 204
+    assert profile["ranking"]["tournaments_played"] == 3
+    assert profile["ranking"]["rank"] == 117
+
+
+def test_section_labels_and_separate_kiambu_results(client):
+    lucy = client.get("/api/player/10820914?season=2026").get_json()
+    nyeri, = [r for r in lucy["results"] if r["tournament_id"] == "1429665"]
+    assert nyeri["section"] == "open" and not nyeri["has_ladies_section"]
+
+    joy = client.get("/api/player/10837590?season=2025").get_json()
+    assert [(r["section"], r["result_status"]) for r in joy["results"]] == [
+        ("open", "walkover"), ("ladies", "valid")
+    ]
+    assert joy["results"][0]["has_ladies_section"]
+    assert joy["ranking"]["tournaments_played"] == 1
+
+
+def test_reconnected_results_do_not_change_gp_eligibility(client):
+    profile = client.get("/api/player/10891420?season=2025").get_json()
+    assert [r["tournament_id"] for r in profile["results"]] == ["1095243", "1220011", "1292319"]
+    assert profile["ranking"] is None
 
 
 def test_kitale_profile_from_rankings_and_standings(client):

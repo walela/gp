@@ -518,6 +518,12 @@ def player(fide_id):
                     r.start_rank,
                     r.result_status,
                     t.section,
+                    EXISTS (
+                        SELECT 1 FROM tournaments ladies
+                        WHERE ladies.section = 'ladies'
+                          AND ladies.short_name = t.short_name
+                          AND ladies.start_date = t.start_date
+                    ) AS has_ladies_section,
                     COALESCE(t.source_id, t.id) as source_id
                 FROM results r
                 JOIN tournaments t ON r.tournament_id = t.id
@@ -624,6 +630,7 @@ def player(fide_id):
                     "rounds": result.get("rounds") or infer_rounds(result["tournament_name"]),
                     "result_status": result.get("result_status", "valid"),
                     "section": result.get("section", "open"),
+                    "has_ladies_section": bool(result.get("has_ladies_section")),
                     "chess_results_url": f"https://chess-results.com/tnr{result['source_id']}.aspx?lan=1",
                     "player_card_url": f"https://chess-results.com/tnr{result['source_id']}.aspx?lan=1&art=9&snr={result.get('start_rank', '')}" if result.get("start_rank") else None
                 }

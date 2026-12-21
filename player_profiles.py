@@ -8,6 +8,8 @@ ALIASES = {
     "554003296": "554004454",  # Arthur Danstun -> Arthur Danstan, Kitale
     "10896953": "10849912",    # Jamar Gavril -> Gavril Jamar
     "554014697": "554018374",  # Asaph Ndungu, second CTC registration
+    "55400499": "554004799",   # Symon Sogomo, missing digit in old Kitale link
+    "10838590": "10837590",    # Joy Waruguru, old Kiambu Open link
 }
 
 

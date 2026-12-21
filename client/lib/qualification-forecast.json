@@ -6225,7 +6225,7 @@
      "p_junior_title": 0.0,
      "p_play": 0.0,
      "p_standings": 0.0,
-     "rank": 127,
+     "rank": 128,
      "status": "forecast",
      "tprs": [
       1839,
@@ -7835,7 +7835,7 @@
      ]
     },
     "10814078": {
-     "rank": 121,
+     "rank": 122,
      "status": "junior_champion"
     },
     "10814850": {
@@ -12015,7 +12015,7 @@
   }
  },
  "fingerprint": {
-  "data": "a4164b50620c6473",
+  "data": "701c46be185aff78",
   "events": "4f53cda18c2baa0c",
   "fide_bio": "d78bacc96de7040f",
   "fide_list": "dc8b6d4dca2f23e2",
