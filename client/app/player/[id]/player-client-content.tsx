@@ -317,8 +317,6 @@ export default function PlayerClientContent({
               <CustomTableBody>
                 {sortedResults.map((result: PlayerResult, index) => {
                   const isCounting = countingTournamentIds.has(result.tournament_id)
-                  const tournamentName = getShortTournamentName(result.tournament_name)
-                  const showSection = isFemale && result.has_ladies_section && result.section
                   const isInvalid = result.result_status && result.result_status !== 'valid'
 
                   return (
@@ -342,13 +340,11 @@ export default function PlayerClientContent({
                         <Link
                           href={`/tournament/${result.tournament_id}`}
                           className="font-medium text-blue-600 hover:text-blue-700 hover:underline underline-offset-4">
-                          {showSection ? tournamentName.replace(/ Open$/, '') : tournamentName}
-                          {showSection && (
-                            <span className="text-xs uppercase tracking-wider text-gray-500">
-                              {result.section === 'open' ? ' Open' : ' Ladies'}
-                            </span>
-                          )}
+                          {getShortTournamentName(result.tournament_name)}
                         </Link>
+                        {isFemale && result.section === 'open' && (
+                          <span className="mt-0.5 block text-xs uppercase tracking-wider text-gray-500">Open</span>
+                        )}
                       </CustomTableCell>
                       <CustomTableCell className="hidden text-right tabular-nums sm:table-cell">{result.start_rank ?? '-'}</CustomTableCell>
                       <CustomTableCell className="hidden text-right tabular-nums sm:table-cell">{result.rating_in_tournament}</CustomTableCell>

@@ -87,7 +87,6 @@ export interface PlayerResult {
   location?: string
   result_status?: 'valid' | 'walkover' | 'incomplete' | 'withdrawn' | string
   section?: 'open' | 'ladies'
-  has_ladies_section?: boolean
 }
 
 export interface JuniorResult {

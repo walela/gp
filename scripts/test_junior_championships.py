@@ -130,16 +130,16 @@ def test_ctc_no_show_is_not_a_second_appearance(client):
     assert profile["ranking"]["rank"] == 117
 
 
-def test_section_labels_and_separate_kiambu_results(client):
+def test_player_history_preserves_sections_and_tournament_names(client):
     lucy = client.get("/api/player/10820914?season=2026").get_json()
-    nyeri, = [r for r in lucy["results"] if r["tournament_id"] == "1429665"]
-    assert nyeri["section"] == "open" and not nyeri["has_ladies_section"]
+    assert [(r["tournament_name"], r["section"]) for r in lucy["results"]] == [
+        ("Quo Vadis Nyeri Open", "open"), ("Jumuiya Open", "ladies")
+    ]
 
     joy = client.get("/api/player/10837590?season=2025").get_json()
     assert [(r["section"], r["result_status"]) for r in joy["results"]] == [
         ("open", "walkover"), ("ladies", "valid")
     ]
-    assert joy["results"][0]["has_ladies_section"]
     assert joy["ranking"]["tournaments_played"] == 1
 
 
