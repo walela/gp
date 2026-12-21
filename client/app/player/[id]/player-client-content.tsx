@@ -29,6 +29,9 @@ interface PlayerClientContentProps {
 
 type SortField = 'date' | 'tournament' | 'start_rank' | 'rating' | 'points' | 'tpr'
 
+const resultsTable = 'max-md:[&_:is(th,td)]:px-1 md:max-lg:[&_:is(th,td)]:px-1.5'
+const linkColumn = 'w-[28px] max-[360px]:w-6 text-center sm:w-14 lg:w-24'
+
 export default function PlayerClientContent({
   player,
   playerRanking,
@@ -263,7 +266,7 @@ export default function PlayerClientContent({
         ) : (
         <div>
           <Card className="rounded-lg border border-gray-200/60 shadow-elevation-low overflow-hidden bg-white/95 p-0">
-            <CustomTable className="h-full max-md:[&_:is(th,td)]:px-1 md:max-lg:[&_:is(th,td)]:px-1.5 max-[375px]:[&_th_svg]:size-3">
+            <CustomTable className={cn(resultsTable, 'h-full max-[375px]:[&_th_svg]:size-3')}>
               <CustomTableHeader>
                 <CustomTableRow>
                   <CustomTableHead className="w-[28px] max-[360px]:w-6 px-1 text-center text-xs sm:w-[40px] sm:px-4">
@@ -279,39 +282,37 @@ export default function PlayerClientContent({
                   </CustomTableHead>
                   <CustomTableHead className="hidden cursor-pointer select-none text-right sm:table-cell" onClick={() => handleSort('start_rank')}>
                     <div className="flex items-center gap-1 justify-end">
-                      <span>Starting Rank</span>
                       <span className="text-muted-foreground">
                         {getSortIcon("start_rank")}
                       </span>
+                      <span>Starting Rank</span>
                     </div>
                   </CustomTableHead>
                   <CustomTableHead className="hidden cursor-pointer select-none text-right sm:table-cell" onClick={() => handleSort('rating')}>
                     <div className="flex items-center gap-1 justify-end">
-                      <span>Rating</span>
                       <span className="text-muted-foreground">
                         {getSortIcon("rating")}
                       </span>
+                      <span>Rating</span>
                     </div>
                   </CustomTableHead>
                   <CustomTableHead className="cursor-pointer select-none max-sm:w-px text-right text-xs sm:px-4 sm:text-sm" onClick={() => handleSort('points')}>
                     <div className="flex items-center gap-1 justify-end">
-                      <span>Points</span>
                       <span className={cn('text-muted-foreground', sortField !== 'points' && 'max-[360px]:hidden')}>
                         {getSortIcon("points")}
                       </span>
+                      <span>Points</span>
                     </div>
                   </CustomTableHead>
                   <CustomTableHead className="cursor-pointer select-none max-sm:w-px text-right text-xs sm:px-4 sm:text-sm" onClick={() => handleSort('tpr')}>
                     <div className="flex items-center gap-1 justify-end">
-                      <span>TPR</span>
                       <span className={cn('text-muted-foreground', sortField !== 'tpr' && 'max-[360px]:hidden')}>
                         {getSortIcon("tpr")}
                       </span>
+                      <span>TPR</span>
                     </div>
                   </CustomTableHead>
-                  <CustomTableHead className="w-[28px] max-[360px]:w-6 px-1 text-center text-xs sm:w-auto sm:px-4 sm:text-sm">
-                    <span className="sr-only sm:not-sr-only">Link</span>
-                  </CustomTableHead>
+                  <PlayerCardHeader />
                 </CustomTableRow>
               </CustomTableHeader>
               <CustomTableBody>
@@ -356,16 +357,16 @@ export default function PlayerClientContent({
                       <CustomTableCell className="text-right text-sm tabular-nums sm:px-4 sm:text-base">
                         {isInvalid ? (
                           <div className="flex items-center justify-end space-x-2">
-                            <span className="text-gray-400 line-through">{result.tpr ?? '-'}</span>
                             <span className="hidden items-center rounded-md border border-red-200 bg-red-100 px-2 py-1 text-xs font-medium text-red-800 sm:inline-flex">
                               Invalid
                             </span>
+                            <span className="text-gray-400 line-through">{result.tpr ?? '-'}</span>
                           </div>
                         ) : (
                           <span className={cn('font-medium', isCounting ? 'text-blue-700' : '')}>{result.tpr ?? '-'}</span>
                         )}
                       </CustomTableCell>
-                      <CustomTableCell className="w-[28px] max-[360px]:w-6 px-1 text-center sm:w-auto sm:px-4">
+                      <CustomTableCell className={linkColumn}>
                         {result.player_card_url ? (
                           <PlayerCardLink url={result.player_card_url} />
                         ) : (
@@ -383,6 +384,14 @@ export default function PlayerClientContent({
       </div>
       {hasJuniorResults && <JuniorChampionship results={juniors} />}
     </div>
+  )
+}
+
+function PlayerCardHeader() {
+  return (
+    <CustomTableHead className={cn(linkColumn, 'text-xs sm:text-sm')}>
+      <span className="sr-only sm:not-sr-only">Link</span>
+    </CustomTableHead>
   )
 }
 
@@ -409,7 +418,7 @@ function JuniorChampionship({ results }: { results: JuniorResult[] }) {
     <div className="space-y-2">
       <h2 className="text-lg font-semibold">National Junior Championship</h2>
       <Card className="rounded-lg border border-gray-200/60 shadow-elevation-low overflow-hidden bg-white/95 p-0">
-        <CustomTable>
+        <CustomTable className={resultsTable}>
           <CustomTableHeader>
             <CustomTableRow>
               <CustomTableHead className="px-2 text-xs sm:px-4 sm:text-sm">Section</CustomTableHead>
@@ -418,7 +427,7 @@ function JuniorChampionship({ results }: { results: JuniorResult[] }) {
               <CustomTableHead className={numericHead}>Rank</CustomTableHead>
               <CustomTableHead className={cn(numericHead, 'hidden sm:table-cell')}>Points</CustomTableHead>
               <CustomTableHead className={numericHead}>TPR</CustomTableHead>
-              <CustomTableHead className="w-[28px] px-1 text-center text-xs sm:w-auto sm:px-4 sm:text-sm">Link</CustomTableHead>
+              <PlayerCardHeader />
             </CustomTableRow>
           </CustomTableHeader>
           <CustomTableBody>
@@ -441,7 +450,7 @@ function JuniorChampionship({ results }: { results: JuniorResult[] }) {
                   <CustomTableCell className={numericCell}>{result.rank}</CustomTableCell>
                   <CustomTableCell className={cn(numericCell, 'hidden sm:table-cell')}>{points}</CustomTableCell>
                   <CustomTableCell className={numericCell}>{result.tpr ?? '—'}</CustomTableCell>
-                  <CustomTableCell className="w-[28px] px-1 text-center sm:w-auto sm:px-4">
+                  <CustomTableCell className={linkColumn}>
                     <PlayerCardLink url={result.player_card_url} />
                   </CustomTableCell>
                 </CustomTableRow>
