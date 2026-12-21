@@ -135,8 +135,10 @@ export async function RankingsPageContent({ searchParams }: RankingsPageProps) {
   const defaultSort = 'best_4'
   const qualifierSort = 'best_4'
 
-  const sort = params.sort || defaultSort
-  const dir = params.dir || 'desc'
+  // Bookmarked odds links should show the final Best 4 standings once the season ends.
+  const retiredOddsSort = showQualified && params.sort === 'odds'
+  const sort = retiredOddsSort ? defaultSort : params.sort || defaultSort
+  const dir = retiredOddsSort ? 'desc' : params.dir || 'desc'
   const page = Number(params.page || '1')
   const view = params.view || defaultSort
   const search = params.q || ''
@@ -168,7 +170,7 @@ export async function RankingsPageContent({ searchParams }: RankingsPageProps) {
       includeTop: !canReuseCurrentRankingsForTopPlayers,
       all: sortsByOdds
     }),
-    forecastMatchesResults(season),
+    showQualified ? false : forecastMatchesResults(season),
     showLive ? getLiveStandings() : null,
   ])
   const odds = getCategoryForecast(category, season, forecastCurrent)
