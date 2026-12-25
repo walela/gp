@@ -4,6 +4,24 @@
 
 - Do not add "Co-Authored-By" lines or any self-attribution in commit messages.
 
+## Keep the working tree clean
+
+- Keep shared agent instructions in `AGENTS.md` only. Don't add tool-specific instruction files or
+  redirects. Keep this file focused on reusable workflows, not individual tournament updates.
+- Check `git status --short` before and after each task. Leave only intentional project changes.
+  Remove your own scratch files, even if ignored. Never delete pre-existing files without permission.
+- Keep one-off scripts, scrape previews, simulations, screenshots, audits and logs outside the repo.
+  Use `mktemp -d` or Python's `TemporaryDirectory()` and clean up when done. Don't create repo-local
+  `tmp/`, `backups/`, `.private/` or other scratch folders, or hide them with `.gitignore`.
+- For committed snapshots of `gp_tracker.db` and forecast files, use Git history. If you need to preserve
+  uncommitted data, save a dated copy under `~/.local/share/gp/backups/` and report its path.
+  Use SQLite's `.backup` for a live database. Never create `gp_tracker.db.backup-*` in the repo.
+- Reuse `.venv`; don't create a second environment. For one-off checks use `python3 -B` and
+  `pytest -p no:cacheprovider`. Keep logs in the terminal, as `./dev.sh` does.
+- Keep backend modules in `server/`, frontend code in `client/`, reusable tools in `scripts/` and
+  lasting documentation in `docs/`. Don't make project code or documentation depend on scratch files.
+  Run backend commands from the repository root (`.venv/bin/python -B -m server.app` for Flask alone).
+
 ## Tournament Update Workflow
 
 When a Grand Prix event is finished, update it in this order:
@@ -11,7 +29,7 @@ When a Grand Prix event is finished, update it in this order:
 1. Scrape the finished event from Chess-Results.
    - Use the numeric Chess-Results tournament ID from `tnr<id>.aspx`.
    - Check available sections first. Open and Ladies sections may have different source tournament IDs.
-   - The backend/admin scrape flow lives in `app.py`:
+   - The backend/admin scrape flow lives in `server/app.py`:
      - `/api/admin/scrape/sections`
      - `/api/admin/scrape/preview`
      - `/api/admin/scrape/validate`
@@ -19,12 +37,12 @@ When a Grand Prix event is finished, update it in this order:
    - The admin UI for this flow is `client/app/admin/scrape/page.tsx`.
 
 2. Validate results before committing rankings.
-   - Validation uses `ResultValidator` in `result_validator.py`.
+   - Validation uses `ResultValidator` in `server/tournaments/result_validator.py`.
    - It sets `result_status` values such as `valid`, `walkover`, `incomplete`, and `withdrawn`.
    - Rankings only count Kenyan players whose result status is `valid` or `NULL`.
 
 3. Save tournament data through `Database.save_tournament(...)`.
-   - Main persistence logic is in `db.py`.
+   - Main persistence logic is in `server/db.py`.
    - Ladies sections should use `section='ladies'`.
    - Ladies tournament rows usually use an ID like `<open_id>_ladies` when stored under the open event family.
    - Preserve `source_id` when the Chess-Results source ID differs from the stored DB ID.
@@ -51,7 +69,7 @@ When a Grand Prix event is finished, update it in this order:
    - Kenya #1 is the top active Kenyan (top active Kenyan woman for Ladies) on the FIDE list named by
      `kenyaNumber1List`; until that list is in `data/fide_list.json`, `kenyaNumber1` is only the current leader and
      the forecast simulates the race. When that list is imported, set `kenyaNumber1` to its actual #1.
-   - New events get default forecast settings; add an `EVENT_PARAMS` entry in `qualification_model.py` when the
+   - New events get default forecast settings; add an `EVENT_PARAMS` entry in `server/forecasting/qualification_model.py` when the
      format, draw or chance of a Ladies section is known.
    - Player pages show each odds change from the forecast published before the latest event, read from the existing
  `client/lib/qualification-forecast.json`; reruns after the same event keep that baseline. If the file was already
@@ -90,25 +108,13 @@ When a Grand Prix event is finished, update it in this order:
 - If the Fly API has new data but rendered pages do not, suspect the Next.js tagged Data Cache first. If static upcoming data changed but completed results did not, that is especially strong evidence that the frontend build deployed while the data cache remained stale.
 - When adding or rotating this secret, redeploy Vercel so the route receives the new environment value. Also update GitHub Actions; the next Fly deployment will stage the same value on Fly.
 
-## Sataranji Context
-
-As of April 20, 2026:
-
-- `Sataranji Africa Chess Festival - Grand Prix` was scraped and removed from `client/lib/active-tournaments.ts`.
-- Open source/storage ID: `1393501`.
-- Ladies source ID: `1396283`; stored as `1393501_ladies`.
-- Dates were set manually to `2026-04-18` through `2026-04-19` because the scraped details page returned a bad start date.
-- Location was set to `USIU Africa, USIU Road`.
-- Open validation counts at update time: 66 valid, 26 walkover.
-- Ladies validation counts at update time: 24 valid, 3 walkover.
-
 ## Known Footguns
 
 - Some CLI scrape scripts currently have broken multiline string literals and may not compile:
-  - `scripts/scrape_tournament.py`
+  - `scripts/rescrape_all_tournaments.py`
   - `scripts/scrape_2026_tournaments.py`
   - `scripts/backfill_ladies_2025.py`
-- The admin scrape path in `app.py` is the more reliable source of truth for the current workflow.
+- The admin scrape path in `server/app.py` is the more reliable source of truth for the current workflow.
 - A production database update can be correct while the public site remains stale. Compare the direct Fly API with cache-busted rendered pages and confirm that the revalidation workflow did not skip or redirect.
 
 ## Quick Checks
@@ -118,5 +124,6 @@ Useful local checks after an update:
 ```bash
 sqlite3 -header -column gp_tracker.db "select id, name, short_name, start_date, end_date, location, rounds, section, source_id from tournaments order by start_date desc, name desc;"
 sqlite3 -header -column gp_tracker.db "select season, count(*) from player_rankings group by season order by season desc;"
-python3 -B -m py_compile app.py db.py chess_results.py result_validator.py
+.venv/bin/python -B -m pytest -q -p no:cacheprovider scripts/
+python3 -B scripts/update_forecast.py --check
 ```

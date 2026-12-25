@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from app import app
+from server.app import app
 
 
 @pytest.fixture

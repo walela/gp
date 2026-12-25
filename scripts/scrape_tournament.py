@@ -10,9 +10,9 @@ Example: python scrape_tournament.py 1234567 "Nairobi Open 2025"
 import sys
 import logging
 from typing import Optional
-from chess_results import ChessResultsScraper
-from db import Database
-from result_validator import ResultValidator
+from server.tournaments.chess_results import ChessResultsScraper
+from server.db import Database
+from server.tournaments.result_validator import ResultValidator
 
 # Set up logging
 logging.basicConfig(level=logging.INFO)
@@ -182,7 +182,7 @@ def main():
         print(f"Kenyan players: {result['kenyan_players']}")
         print(f"  - Valid results: {result['valid_kenyan']}")
         print(f"  - Invalid results: {result['invalid_kenyan']}")
-        print("Don't forget to add this tournament to TOURNAMENT_NAMES in app.py:")
+        print("Don't forget to add this tournament to TOURNAMENT_NAMES in server/app.py:")
         print(f'    "{tournament_id}": "{result["name"]}",')
 
 if __name__ == "__main__":

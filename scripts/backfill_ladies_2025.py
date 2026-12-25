@@ -14,9 +14,9 @@ For each 2025 tournament:
 
 import logging
 import sqlite3
-from chess_results import ChessResultsScraper
-from db import Database
-from result_validator import ResultValidator
+from server.tournaments.chess_results import ChessResultsScraper
+from server.db import Database
+from server.tournaments.result_validator import ResultValidator
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

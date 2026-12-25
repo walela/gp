@@ -1,11 +1,11 @@
 # Forecast model ideas
 
-Refinements to try in `qualification_model.py`. Check each against the 2025–26 data before adopting it, and ship
+Refinements to try in `server/forecasting/qualification_model.py`. Check each against the 2025–26 data before adopting it, and ship
 it with the next event update (see the forecast workflow in `AGENTS.md`).
 
 ## Tested and rejected (Oct 2026)
 
-`tmp/attendance_refinements.py` replays every 2025–26 event (through KCB 2026) and predicts each contender's entry
+The attendance experiment replayed every 2025–26 event (through KCB 2026) and predicted each contender's entry
 from their history before it with the production attendance rule: season-plus-stretch rate, regional multiplier,
 bubble boost, and the event's turnout as its draw factor. Scored by log-loss over 1,000 Open and 760 Ladies
 player-events (production: 0.5605 Open, 0.5156 Ladies). For scale, dropping the regional rates costs +0.027 /

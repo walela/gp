@@ -13,7 +13,7 @@ Test cases:
 
 import pytest
 from unittest.mock import patch, MagicMock
-from result_validator import ResultValidator
+from server.tournaments.result_validator import ResultValidator
 
 
 # === HTML fixtures from real chess-results.com pages ===

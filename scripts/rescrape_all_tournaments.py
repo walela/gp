@@ -8,9 +8,9 @@ import logging
 import re
 import requests
 from bs4 import BeautifulSoup
-from chess_results import ChessResultsScraper
-from result_validator import ResultValidator
-from db import Database
+from server.tournaments.chess_results import ChessResultsScraper
+from server.tournaments.result_validator import ResultValidator
+from server.db import Database
 
 # Set up logging
 logging.basicConfig(level=logging.INFO)

@@ -3,8 +3,6 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-LOG_DIR="${ROOT_DIR}/.logs"
-BACKEND_LOG="${LOG_DIR}/backend.log"
 BACKEND_HOST="${BACKEND_HOST:-127.0.0.1}"
 BACKEND_PORT="${BACKEND_PORT:-5004}"
 FRONTEND_HOST="${FRONTEND_HOST:-localhost}"
@@ -24,8 +22,6 @@ if ! command -v npm >/dev/null 2>&1; then
   exit 1
 fi
 
-mkdir -p "${LOG_DIR}"
-
 cd "${ROOT_DIR}"
 
 if [[ ! -d ".venv" ]]; then
@@ -34,9 +30,9 @@ if [[ ! -d ".venv" ]]; then
 fi
 
 REQ_STAMP="${ROOT_DIR}/.venv/.req-stamp"
-if [[ ! -f "${REQ_STAMP}" || "${ROOT_DIR}/requirements.txt" -nt "${REQ_STAMP}" ]]; then
+if [[ ! -f "${REQ_STAMP}" || "${ROOT_DIR}/server/requirements.txt" -nt "${REQ_STAMP}" ]]; then
   echo "Syncing Python dependencies..."
-  uv pip install -r requirements.txt >/dev/null
+  uv pip install -r server/requirements.txt >/dev/null
   touch "${REQ_STAMP}"
 fi
 
@@ -123,9 +119,9 @@ if [[ ! -f "${NPM_STAMP}" || "${ROOT_DIR}/client/package-lock.json" -nt "${NPM_S
   touch "${NPM_STAMP}"
 fi
 
-echo "Starting Flask API (logs -> ${BACKEND_LOG})..."
+echo "Starting Flask API..."
 cd "${ROOT_DIR}"
-ADMIN_DEBUG_LOGIN="${ADMIN_DEBUG_LOGIN}" PORT="${BACKEND_PORT}" "${PYTHON_BIN}" "${ROOT_DIR}/app.py" >"${BACKEND_LOG}" 2>&1 &
+ADMIN_DEBUG_LOGIN="${ADMIN_DEBUG_LOGIN}" PORT="${BACKEND_PORT}" "${PYTHON_BIN}" -B -m server.app &
 BACKEND_PID=$!
 
 cleanup() {
@@ -139,13 +135,12 @@ trap cleanup EXIT INT TERM
 
 sleep 1
 if ! kill -0 "${BACKEND_PID}" 2>/dev/null; then
-  echo "Error: Flask API failed to start. Last log lines:" >&2
-  tail -n 40 "${BACKEND_LOG}" >&2 || true
+  echo "Error: Flask API failed to start." >&2
   exit 1
 fi
 
 echo "Starting Next.js dev server..."
-echo "Backend: http://${BACKEND_HOST}:${BACKEND_PORT} (tail -f ${BACKEND_LOG})"
+echo "Backend: http://${BACKEND_HOST}:${BACKEND_PORT}"
 echo "Frontend: ${FRONTEND_URL}"
 echo "API env: NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}"
 cd "${ROOT_DIR}/client"

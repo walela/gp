@@ -31,15 +31,15 @@ import re
 import sqlite3
 import statistics
 
-from db import Database, round_half_up
-from player_eligibility import is_gp_eligible_player
+from server import REPO_ROOT
+from server.db import Database, round_half_up
+from server.players.player_eligibility import is_gp_eligible_player
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
-DB_FILE = os.path.join(ROOT, "gp_tracker.db")
-FIDE_BIO = os.path.join(ROOT, "data", "fide_bio_ken.csv")
-FIDE_LIST = os.path.join(ROOT, "data", "fide_list.json")
-QUALIFIERS = os.path.join(ROOT, "client", "lib", "qualifiers.json")
-ACTIVE_TOURNAMENTS = os.path.join(ROOT, "client", "lib", "active-tournaments.ts")
+DB_FILE = REPO_ROOT / "gp_tracker.db"
+FIDE_BIO = REPO_ROOT / "data" / "fide_bio_ken.csv"
+FIDE_LIST = REPO_ROOT / "data" / "fide_list.json"
+QUALIFIERS = REPO_ROOT / "client" / "lib" / "qualifiers.json"
+ACTIVE_TOURNAMENTS = REPO_ROOT / "client" / "lib" / "active-tournaments.ts"
 
 # Only for dates before the stored FIDE list (backtests): events within this many days before a
 # rating was seen, at that rating, are assumed not to be on the list it came from.

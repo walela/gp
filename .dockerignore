@@ -1,17 +1,8 @@
-__pycache__
-*.pyc
-*.pyo
-*.pyd
-.Python
-venv/
-.venv/
-env/
-ENV/
-.git
-.gitignore
-*.md
-client/
-.logs/
-*.db-journal
-*.db-wal
-dev.sh
+# Only send the backend and its runtime data to the remote builder.
+*
+!server/
+!data/
+!gp_tracker.db
+**/__pycache__/
+**/*.py[cod]
+**/.env*

@@ -1,12 +1,6 @@
 from flask import Flask, jsonify, request, g
 from flask_compress import Compress
 from flask_cors import CORS
-from chess_results import ChessResultsScraper
-from result_validator import ResultValidator
-from db import Database, show_averages, tied_averages
-from live_tracker import live_payload
-import junior_championships as juniors
-import player_profiles
 import sqlite3
 import os
 import logging
@@ -21,10 +15,18 @@ from pathlib import Path
 from flask import Response
 from dotenv import load_dotenv
 
-from tournament_metadata import infer_location, infer_rounds
-from player_names import name_matches_query
+from server import REPO_ROOT
+from server.db import Database, show_averages, tied_averages
+from server.players import player_profiles
+from server.players.player_names import name_matches_query
+from server.tournaments import junior_championships as juniors
+from server.tournaments.chess_results import ChessResultsScraper
+from server.tournaments.live_tracker import live_payload
+from server.tournaments.result_validator import ResultValidator
+from server.tournaments.tournament_metadata import infer_location, infer_rounds
 
-load_dotenv(os.path.join(os.path.dirname(__file__), "backend", ".env"))
+load_dotenv(Path(__file__).with_name(".env"))
+load_dotenv(REPO_ROOT / "backend" / ".env")
 
 logger = logging.getLogger(__name__)
 
@@ -1295,7 +1297,7 @@ def admin_login():
 @require_admin
 def admin_chess_kenya_open_2026_audit():
     """Compare Chess Kenya Open and Ladies CSVs against the local tracker."""
-    from chess_kenya_audit import (
+    from server.audits.chess_kenya_audit import (
         DEFAULT_CHESS_KENYA_LADIES_2026_CSV,
         DEFAULT_CHESS_KENYA_OPEN_2026_CSV,
         build_chess_kenya_open_2026_audit,

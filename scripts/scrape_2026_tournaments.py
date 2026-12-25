@@ -7,8 +7,8 @@ Scrape 2026 tournaments including both Open and Ladies sections.
 """
 
 import logging
-from chess_results import ChessResultsScraper
-from db import Database
+from server.tournaments.chess_results import ChessResultsScraper
+from server.db import Database
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

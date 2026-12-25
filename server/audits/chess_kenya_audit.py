@@ -10,10 +10,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Optional
 
-from player_eligibility import is_gp_eligible_player
+from server import REPO_ROOT
+from server.players.player_eligibility import is_gp_eligible_player
 
 
-REPO_ROOT = Path(__file__).resolve().parent
 DEFAULT_CHESS_KENYA_OPEN_2026_CSV = REPO_ROOT / "data" / "audits" / "chess-kenya-open-2026.csv"
 DEFAULT_CHESS_KENYA_LADIES_2026_CSV = REPO_ROOT / "data" / "audits" / "chess-kenya-ladies-2026.csv"
 

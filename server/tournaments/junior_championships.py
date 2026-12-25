@@ -1,9 +1,9 @@
 """Historical junior titles are a separate qualification route from GP results."""
 
 import json
-from pathlib import Path
 
-from player_profiles import canonical_id
+from server import REPO_ROOT
+from server.players.player_profiles import canonical_id
 
 
 def _average(rows, field, count):
@@ -13,7 +13,7 @@ def _average(rows, field, count):
 
 def _load_archive():
     # Keep these out of the GP database, including its validity and forecast queries.
-    archive = Path(__file__).parent / "data" / "junior_championships.json"
+    archive = REPO_ROOT / "data" / "junior_championships.json"
     sections = {}
     players = {}
     aliases = {}

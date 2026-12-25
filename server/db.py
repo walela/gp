@@ -5,9 +5,10 @@ import os
 from collections import defaultdict
 from typing import Dict, List, Optional, Tuple, Any
 
-from player_eligibility import is_gp_eligible_player
-from player_names import clean_player_name, format_player_name, player_name_key
-from tournament_metadata import infer_location, infer_rounds, infer_short_name
+from server import REPO_ROOT
+from server.players.player_eligibility import is_gp_eligible_player
+from server.players.player_names import clean_player_name, format_player_name, player_name_key
+from server.tournaments.tournament_metadata import infer_location, infer_rounds, infer_short_name
 
 logger = logging.getLogger(__name__)
 
@@ -51,7 +52,7 @@ class Database:
     def __init__(self, db_file: str = None):
         # Use DB_PATH env var if set (for Fly.io), otherwise use default
         if db_file is None:
-            db_file = os.environ.get('DB_PATH', 'gp_tracker.db')
+            db_file = os.environ.get('DB_PATH', str(REPO_ROOT / 'gp_tracker.db'))
         self.db_file = db_file
         self._init_db()
     

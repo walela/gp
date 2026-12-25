@@ -14,9 +14,8 @@ season insights.
 - Beautiful Soup and Requests for Chess-Results scraping
 - Gunicorn on Fly.io with a persistent `/data/gp_tracker.db` volume
 
-The backend entry point is `app.py`. Persistence and ranking calculations live
-in `db.py`; Chess-Results parsing lives in `chess_results.py`; per-player result
-validation lives in `result_validator.py`.
+The backend entry point is `server/app.py`. Persistence and ranking calculations
+live in `server/db.py`. The scraper and result validator live in `server/tournaments/`.
 
 ### Frontend
 
@@ -46,7 +45,8 @@ This creates or refreshes `.venv`, installs dependencies when needed, and starts
 
 - Flask API: http://127.0.0.1:5004
 - Next.js frontend: http://localhost:3000
-- Backend log: `.logs/backend.log`
+
+Both servers log to the terminal.
 
 Useful overrides:
 
@@ -55,13 +55,15 @@ OPEN_BROWSER=0 ./dev.sh
 BACKEND_PORT=5014 FRONTEND_PORT=3014 ./dev.sh
 ```
 
-For a manual setup:
+For a manual setup, run the backend from the repository root:
 
 ```bash
 uv venv
-uv pip install -r requirements.txt
-uv run python app.py
+uv pip install -r server/requirements.txt
+.venv/bin/python -B -m server.app
 ```
+
+Start the frontend in a second terminal:
 
 ```bash
 cd client
@@ -95,7 +97,8 @@ Ranking rules:
 - Rankings use the average of a player's best one, two, three, or four TPRs, prioritizing players with more qualifying tournaments.
 
 Some old CLI maintenance scripts are not the canonical scrape path.
-`scripts/scrape_2026_tournaments.py` and `scripts/backfill_ladies_2025.py`
+`scripts/scrape_2026_tournaments.py`, `scripts/rescrape_all_tournaments.py`
+and `scripts/backfill_ladies_2025.py`
 currently contain broken multiline string literals; use the admin flow instead.
 
 ## Public API
@@ -140,8 +143,8 @@ secret configured.
 Backend checks:
 
 ```bash
-python3 -B -m py_compile app.py db.py chess_results.py result_validator.py
-.venv/bin/python -m pytest -q scripts/test_result_validator.py
+.venv/bin/python -B -m pytest -q -p no:cacheprovider scripts/
+python3 -B scripts/update_forecast.py --check
 ```
 
 Frontend checks:
@@ -163,12 +166,17 @@ sqlite3 -header -column gp_tracker.db "select season, count(*) from player_ranki
 
 ```text
 .
-├── app.py                         # Flask routes and admin API
-├── chess_results.py               # Chess-Results scraper
-├── result_validator.py            # Walkover/incomplete/withdrawn validation
-├── player_eligibility.py          # GP eligibility exclusions
-├── tournament_metadata.py         # Metadata inference helpers
-├── db.py                          # SQLite schema, queries, and rankings
+├── server/
+│   ├── app.py                     # Flask routes and admin API
+│   ├── db.py                      # SQLite schema, queries, and rankings
+│   ├── tournaments/               # Scraping, validation, live and junior results
+│   ├── players/                   # Eligibility, names and profile links
+│   ├── forecasting/               # Qualification model
+│   ├── audits/                    # Chess Kenya standings comparisons
+│   ├── requirements.txt           # Python dependencies
+│   └── start.sh                   # Fly volume sync and Gunicorn startup
+├── data/                          # FIDE lists, junior results and audit inputs
+├── docs/                          # Design notes and proposals
 ├── gp_tracker.db                  # Versioned data snapshot deployed to Fly
 ├── scripts/                       # Maintenance and verification utilities
 ├── client/

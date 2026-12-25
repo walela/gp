@@ -9,4 +9,4 @@ if [ ! -f /data/gp_tracker.db ] || [ /app/gp_tracker.db -nt /data/gp_tracker.db 
 fi
 
 # Start gunicorn with moderate concurrency for shared-1x-cpu@512MB
-exec gunicorn --bind 0.0.0.0:8080 --workers 2 --threads 4 app:app
+exec gunicorn --bind 0.0.0.0:8080 --workers 2 --threads 4 server.app:app

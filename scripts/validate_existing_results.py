@@ -7,8 +7,8 @@ Script to validate existing tournament results and update their status.
 """
 import sqlite3
 import logging
-from result_validator import ResultValidator
-from db import Database
+from server.tournaments.result_validator import ResultValidator
+from server.db import Database
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

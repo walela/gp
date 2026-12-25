@@ -9,9 +9,9 @@ import requests
 from bs4 import BeautifulSoup
 from typing import List, Optional, Tuple, Dict, Any
 from dataclasses import dataclass
-from db import Database
-from player_eligibility import is_gp_eligible_player
-from tournament_metadata import infer_location
+from server.db import Database
+from server.players.player_eligibility import is_gp_eligible_player
+from server.tournaments.tournament_metadata import infer_location
 
 # Set up logging
 logging.basicConfig(level=logging.INFO)

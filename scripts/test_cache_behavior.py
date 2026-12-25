@@ -1,4 +1,4 @@
-import app as app_module
+from server import app as app_module
 
 
 def test_public_api_requires_http_revalidation(monkeypatch):

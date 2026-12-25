@@ -9,14 +9,12 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from chess_results import ChessResultsScraper
-from db import Database
-
-DB_FILE = os.environ.get("DB_PATH", "gp_tracker.db")
+from server.tournaments.chess_results import ChessResultsScraper
+from server.db import Database
 
 if __name__ == "__main__":
-    Database(DB_FILE)  # adds the column if missing
-    con = sqlite3.connect(DB_FILE)
+    db = Database()  # adds the column if missing
+    con = sqlite3.connect(db.db_file)
     rows = con.execute(
         """SELECT r.tournament_id, r.player_id, COALESCE(t.source_id, t.id), r.start_rank
            FROM results r

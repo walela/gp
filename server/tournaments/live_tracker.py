@@ -15,8 +15,8 @@ from typing import Dict, List, Optional
 
 from bs4 import BeautifulSoup
 
-from chess_results import ChessResultsScraper
-from db import Database, round_half_up
+from server.tournaments.chess_results import ChessResultsScraper
+from server.db import Database, round_half_up
 
 logger = logging.getLogger(__name__)
 

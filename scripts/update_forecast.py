@@ -2,7 +2,7 @@
 
 Run after every results update (scrape, validation fix, rankings recalculation), after changing
 upcoming events in client/lib/active-tournaments.ts or client/lib/qualifiers.json, and after
-editing qualification_model.py:
+editing server/forecasting/qualification_model.py:
 
     python3 scripts/update_forecast.py            # rewrite client/lib/qualification-forecast.json
     python3 scripts/update_forecast.py --check    # exit 1 if the published forecast is stale
@@ -34,7 +34,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-import qualification_model as model  # noqa: E402
+from server.forecasting import qualification_model as model  # noqa: E402
 
 OUTPUT = os.path.join(ROOT, "client", "lib", "qualification-forecast.json")
 
